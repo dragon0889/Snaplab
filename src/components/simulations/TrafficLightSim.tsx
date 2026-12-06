@@ -6,6 +6,7 @@ import { useBlockProgram } from "@/hooks/use-block-program";
 import { useSimTelemetry } from "@/hooks/use-sim-telemetry";
 import { blocks as B, demoProgram, type SerializedWorkspace } from "@/lib/blockly/interpreter";
 import type { SimTelemetry } from "@/lib/lesson";
+import { MicrobitLedPreview } from "./MicrobitLedPreview";
 import { ProgramBar } from "./ProgramBar";
 
 const SIZE = 600;
@@ -187,6 +188,8 @@ export function TrafficLightSim({
         )}
         {beeping && <text x="300" y="580" textAnchor="middle" fontSize="20" fontWeight="800" fill="#1d2b4f">Bíp!</text>}
       </svg>
+
+      <MicrobitLedPreview signal={a} />
 
       <div className="rounded-2xl bg-sky/10 p-3">
         <label htmlFor="car-speed" className="flex items-center justify-between font-bold">

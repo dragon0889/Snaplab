@@ -71,15 +71,15 @@ def set_servo(port, angle):
 `,
   },
 
+  // Ma trận LED 5x5 của micro:bit chỉ có màu đỏ: mỗi tín hiệu là một hình (xem src/lib/microbit/led-patterns.ts)
   rgb: {
     microbit: `def set_rgb(color):
-    # micro:bit không có đèn RGB: dùng ma trận LED 5x5 để thể hiện màu
     if color == "RED":
-        display.show(Image.NO)
+        display.show(Image.NO)             # dấu ✕: dừng
     elif color == "GREEN":
-        display.show(Image.YES)
+        display.show(Image.ARROW_N)        # mũi tên ↑: đi
     elif color == "YELLOW":
-        display.show(Image.DIAMOND_SMALL)
+        display.show(Image.DIAMOND_SMALL)  # hình thoi nhỏ: chậm lại
     else:
         display.clear()
 `,

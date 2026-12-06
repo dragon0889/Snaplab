@@ -11,10 +11,10 @@ const dropdown = (name: string, options: [string, string][]) => ({ type: "field_
 /** Vietnamese definitions for every custom block the curriculum can reference. */
 const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: Record<string, unknown> }> = {
   snaplab_set_rgb: {
-    label: "Đặt đèn RGB",
+    label: "Đặt đèn tín hiệu",
     json: {
-      message0: "Đặt đèn RGB màu %1",
-      args0: [dropdown("COLOR", [["Đỏ", "RED"], ["Xanh lá", "GREEN"], ["Vàng", "YELLOW"], ["Tắt", "OFF"]])],
+      message0: "Đặt đèn tín hiệu %1",
+      args0: [dropdown("COLOR", [["Đỏ ✕ (dừng)", "RED"], ["Xanh ↑ (đi)", "GREEN"], ["Vàng ◇ (chậm lại)", "YELLOW"], ["Tắt", "OFF"]])],
       previousStatement: null, nextStatement: null, colour: 20,
     },
   },

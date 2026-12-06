@@ -208,7 +208,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     level: 1,
     levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
     titleVi: 'Đèn tín hiệu giao thông thông minh',
-    subtitleVi: 'Điều khiển nhịp điệu đèn LED RGB và còi báo cho ngã tư an toàn',
+    subtitleVi: 'Điều khiển nhịp điệu đèn LED và còi báo cho ngã tư an toàn',
     estimatedMinutes: 15,
     steamConceptsVi: ['Tư duy tuần tự (Sequential Logic)', 'Đo lường thời gian (Delay)', 'Tín hiệu thị giác & âm thanh'],
     simulationType: 'ui-motion',
@@ -217,7 +217,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       {
         port: 'ONBOARD',
         component: 'onboard_rgb',
-        labelVi: 'Đèn tín hiệu: ma trận LED 5×5 của micro:bit (hiện hình thay cho màu đèn)',
+        labelVi: 'Đèn tín hiệu: ma trận LED 5×5 của micro:bit. Mạch chỉ có đèn đỏ nên mỗi màu là một hình: ✕ dừng, ↑ đi, ◇ chậm lại',
         cableType: 'Built-in',
         pinInfo: { microbit: 'Không cần nối' },
       },
@@ -232,7 +232,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     defaultBlocklyBlocks: ['snaplab_set_rgb', 'snaplab_wait_seconds', 'snaplab_play_beep', 'controls_repeat_ext'],
     winCondition: {
       type: 'sequence_complete',
-      descriptionVi: 'Hoàn thành đúng chu kỳ đèn Đỏ (5s) -> Xanh (5s) kèm 3 tiếng bíp đếm ngược -> Vàng (2s).',
+      descriptionVi: 'Hoàn thành đúng chu kỳ: Đỏ ✕ (5s) -> Xanh ↑ (5s) kèm 3 tiếng bíp đếm ngược -> Vàng ◇ (2s).',
       targetMetric: 'traffic_light_sequence',
       operator: 'sequence',
       targetValue: ['RED_5S', 'GREEN_5S_BEEP', 'YELLOW_2S'],
