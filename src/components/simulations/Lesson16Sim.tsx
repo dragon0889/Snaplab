@@ -8,6 +8,7 @@ import { blocks as B, demoProgram, type BlockNode, type SerializedWorkspace } fr
 import type { SimTelemetry } from "@/lib/lesson";
 import { ValueWatcher } from "@/lib/sim/watch";
 import { ProgramBar } from "./ProgramBar";
+import { MicrobitLedPreview } from "./MicrobitLedPreview";
 
 const W = 720;
 const H = 340;
@@ -279,6 +280,7 @@ export function Lesson16Sim({
           />
         </div>
       </div>
+      <MicrobitLedPreview signal={program.outputs.rgb} />
       <ProgramBar program={program} label="Bật radar" />
     </div>
   );

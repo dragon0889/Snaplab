@@ -9,6 +9,7 @@ import { blocks as B, demoProgram, type SerializedWorkspace } from "@/lib/blockl
 import type { SimTelemetry } from "@/lib/lesson";
 import { cn } from "@/lib/utils";
 import { ProgramBar } from "./ProgramBar";
+import { MicrobitLedMatrix } from "./MicrobitLedPreview";
 
 const MIN_C = 15;
 const MAX_C = 45;
@@ -67,7 +68,6 @@ export function TempAlarmSim({
 
   const hot = temp > ALARM_C;
   const fill = ((temp - MIN_C) / (MAX_C - MIN_C)) * 100;
-  const ledColor = { RED: "#ff4d4d", GREEN: "#2fd6a0", YELLOW: "#ffc83d", OFF: "#9aa6c4" }[program.outputs.rgb];
   const buzzing = Date.now() < program.outputs.beepUntil;
 
   return (
@@ -119,7 +119,7 @@ export function TempAlarmSim({
           </p>
           <div className="flex items-center gap-4 rounded-2xl bg-white/80 p-3">
             <div className="flex flex-col items-center gap-1 text-xs font-bold">
-              <span className="h-8 w-8 rounded-full border-4 border-ink/70" style={{ background: ledColor }} />
+              <MicrobitLedMatrix signal={program.outputs.rgb} className="h-12 w-12" />
               Đèn tín hiệu
             </div>
             <div className="flex flex-col items-center gap-1 text-xs font-bold">

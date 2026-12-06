@@ -9,6 +9,7 @@ import { blocks as B, demoProgram, type SerializedWorkspace } from "@/lib/blockl
 import type { SimTelemetry } from "@/lib/lesson";
 import { cn } from "@/lib/utils";
 import { ProgramBar } from "./ProgramBar";
+import { MicrobitLedMatrix } from "./MicrobitLedPreview";
 
 const MIN_C = 15;
 const MAX_C = 45;
@@ -36,7 +37,6 @@ const DEMO = demoProgram(
   }),
 );
 
-const LED_COLOR = { RED: "#ff4d4d", GREEN: "#2fd6a0", YELLOW: "#ffc83d", OFF: "#9aa6c4" } as const;
 const LED_LABEL = { RED: "Đỏ", GREEN: "Xanh lá", YELLOW: "Vàng", OFF: "Tắt" } as const;
 
 function skyColor(light: number, temp: number) {
@@ -119,7 +119,7 @@ export function Lesson18Sim({
         </div>
         <div className="flex items-center gap-4 rounded-2xl bg-white/85 p-3">
           <div className="flex flex-col items-center gap-1 text-xs font-bold">
-            <span className="h-10 w-10 rounded-full border-4 border-ink/70" style={{ background: LED_COLOR[rgb] }} />
+            <MicrobitLedMatrix signal={rgb} className="h-14 w-14" />
             Đèn: {LED_LABEL[rgb]}
           </div>
           <div className="flex flex-col items-center gap-1 text-xs font-bold">

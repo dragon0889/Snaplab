@@ -11,6 +11,7 @@ import { blocks as B, demoProgram, type BlockNode, type Outputs, type Serialized
 import type { SimTelemetry } from "@/lib/lesson";
 import { cn } from "@/lib/utils";
 import { ProgramBar } from "./ProgramBar";
+import { MicrobitLedPreview } from "./MicrobitLedPreview";
 
 const W = 720;
 const H = 360;
@@ -331,6 +332,7 @@ export function Lesson15Sim({
           <Lightbulb className="h-5 w-5 shrink-0" aria-hidden /> Đèn: {LIGHT_LABEL[rgb]}
         </p>
       </div>
+      <MicrobitLedPreview signal={rgb} />
 
       {/* Talking to the house */}
       <div className="flex flex-col gap-2 rounded-2xl bg-sky/10 p-3">
