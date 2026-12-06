@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { motion } from "motion/react";
 import { Cable } from "lucide-react";
 import {
@@ -8,9 +7,8 @@ import {
   type HardwarePortType,
   type PortMapping,
 } from "@/lib/lessons-data/curriculum";
-import { cn } from "@/lib/utils";
+import { BOARD_LABEL, type MicrobitBoard } from "@/lib/hardware/boards";
 
-type Board = "esp32" | "microbit";
 
 /** Physical sockets on the SnapLab PH2.0 shield, laid out as on the board. */
 const SOCKETS: { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC">; x: number; y: number; short: string }[] = [
@@ -40,8 +38,7 @@ const CABLE_LABEL: Record<PortMapping["cableType"], string> = {
   "Browser-Media": "Dùng thiết bị của trình duyệt",
 };
 
-export function PortDiagram({ ports }: { ports: PortMapping[] }) {
-  const [board, setBoard] = useState<Board>("esp32");
+export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: MicrobitBoard }) {
   const wired = new Map(ports.filter((p) => p.port in SNAPLAB_PORT_REFERENCE).map((p) => [p.port, p]));
   const extras = ports.filter((p) => !(p.port in SNAPLAB_PORT_REFERENCE));
 
@@ -51,24 +48,13 @@ export function PortDiagram({ ports }: { ports: PortMapping[] }) {
         <p className="flex items-center gap-2 font-extrabold">
           <Cable className="h-5 w-5 text-sky" aria-hidden /> Sơ đồ cắm cổng PH2.0
         </p>
-        <div role="group" aria-label="Chọn loại mạch" className="flex rounded-2xl bg-ink/5 p-1 text-sm font-bold">
-          {(["esp32", "microbit"] as const).map((b) => (
-            <button
-              key={b}
-              onClick={() => setBoard(b)}
-              aria-pressed={board === b}
-              className={cn("cursor-pointer rounded-xl px-3 py-1", board === b ? "bg-white shadow" : "text-ink/60")}
-            >
-              {b === "esp32" ? "ESP32" : "micro:bit"}
-            </button>
-          ))}
-        </div>
+        <span className="rounded-full bg-ink/5 px-3 py-1 text-sm font-bold">{BOARD_LABEL[board]}</span>
       </div>
 
       <svg viewBox="0 0 400 290" className="w-full rounded-2xl bg-sky/10" role="img" aria-label="Sơ đồ các cổng trên mạch mở rộng SnapLab">
         <rect x="80" y="14" width="240" height="262" rx="22" fill="#1d2b4f" />
         <text x="200" y="150" textAnchor="middle" fill="#fffaf0" fontSize="15" fontWeight="800">
-          {board === "esp32" ? "ESP32" : "micro:bit"}
+          {BOARD_LABEL[board]}
         </text>
         <text x="200" y="170" textAnchor="middle" fill="#9ad4ff" fontSize="11" fontWeight="700">
           Mạch mở rộng SnapLab
@@ -127,7 +113,7 @@ export function PortDiagram({ ports }: { ports: PortMapping[] }) {
                 </p>
                 <p className="text-ink/70">{CABLE_LABEL[p.cableType]}</p>
                 <p className="font-mono text-xs text-ink/70">
-                  {board === "esp32" ? p.pinInfo.esp32 : p.pinInfo.microbit}
+                  {p.pinInfo.microbit}
                   {ref ? ` · ${ref.voltage}` : ""}
                 </p>
               </div>

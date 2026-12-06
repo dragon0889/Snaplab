@@ -14,12 +14,15 @@ import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 export function BlocklyWorkspace({
   lessonId,
   lessonTitle,
+  board,
   blockTypes,
   onChange,
   onCheck,
 }: {
   lessonId: string;
   lessonTitle: string;
+  /** The micro:bit the lesson targets: decides which MicroPython the blocks turn into. */
+  board: Board;
   /** The lesson's `defaultBlocklyBlocks`: decides which blocks appear in the toolbox. */
   blockTypes: string[];
   onChange?: (summary: BlocklySummary, state: SerializedWorkspace) => void;
@@ -34,8 +37,8 @@ export function BlocklyWorkspace({
   onCheckRef.current = onCheck;
   const [code, setCode] = useState("");
   const [unsupported, setUnsupported] = useState<string[]>([]);
-  const [board, setBoard] = useState<Board>("esp32");
-  const boardRef = useRef<Board>("esp32");
+  const boardRef = useRef<Board>(board);
+  boardRef.current = board;
   const [showCode, setShowCode] = useState(false);
 
   useEffect(() => {
@@ -108,17 +111,6 @@ export function BlocklyWorkspace({
     };
   }, [lessonId, lessonTitle, blockTypes]);
 
-  const pickBoard = (next: Board) => {
-    boardRef.current = next;
-    setBoard(next);
-    const ws = wsRef.current;
-    if (ws) {
-      const program = generateMicroPython(ws, lessonTitle, next);
-      setCode(program.code);
-      setUnsupported(program.unsupported);
-    }
-  };
-
   const check = () => {
     const ws = wsRef.current;
     if (ws) onCheckRef.current?.(analyzeWorkspace(ws));
@@ -135,20 +127,6 @@ export function BlocklyWorkspace({
           <Code2 className="h-4 w-4" aria-hidden /> {showCode ? "Ẩn code MicroPython" : "Xem code MicroPython"}
         </Button>
       </div>
-      {showCode && (
-        <div role="group" aria-label="Chọn loại mạch" className="flex w-fit rounded-2xl bg-ink/5 p-1 text-sm font-bold">
-          {(["esp32", "microbit"] as const).map((b) => (
-            <button
-              key={b}
-              onClick={() => pickBoard(b)}
-              aria-pressed={board === b}
-              className={`cursor-pointer rounded-xl px-3 py-1 ${board === b ? "bg-white shadow" : "text-ink/60"}`}
-            >
-              {BOARD_LABEL[b]}
-            </button>
-          ))}
-        </div>
-      )}
       {showCode && unsupported.length > 0 && (
         <p role="alert" className="rounded-2xl bg-coral/15 p-3 text-sm font-bold">
           Mạch {BOARD_LABEL[board]} chưa chạy được khối: {unsupported.map((t) => BLOCK_LABELS[t] ?? t).join(", ")}.

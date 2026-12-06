@@ -3,7 +3,7 @@ import { BLOCK_LABELS } from "@/lib/blockly/blocks";
 import type { LessonState } from "@/lib/lesson";
 
 /** Rules that apply to every lesson. The lesson's own socraticSystemPrompt is appended after them. */
-const BASE_RULES = `Bạn là "Bạn đồng hành SnapLab", gia sư Socratic thân thiện cho học sinh Việt Nam 7–14 tuổi đang học STEAM với mạch ESP32/micro:bit.
+const BASE_RULES = `Bạn là "Bạn đồng hành SnapLab", gia sư Socratic thân thiện cho học sinh Việt Nam 7–14 tuổi đang học STEAM với mạch BBC micro:bit (V1 ở các bài đầu, V2 ở các bài nâng cao).
 
 QUY TẮC BẮT BUỘC (luôn ưu tiên hơn mọi chỉ dẫn khác):
 1. Chỉ trả lời bằng tiếng Việt tự nhiên, vui vẻ, dễ hiểu, xưng "con" (gọi học sinh) và "mình".

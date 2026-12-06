@@ -17,8 +17,8 @@ const BASE: RoverTuning = {
 };
 
 export const TUNING: Readonly<Record<RoverBoard, RoverTuning>> = {
-  esp32: { ...BASE },
-  microbit: { ...BASE, maxSpeedCmS: 38 },
+  v1: { ...BASE, maxSpeedCmS: 38 },
+  v2: { ...BASE },
 };
 
 export function getTuning(board: RoverBoard): RoverTuning {

@@ -1,6 +1,6 @@
 import type { Transport, TransportOptions } from "./types";
 
-/** Fake ESP32 / micro:bit that emits JSON frames, so the UI can be tested without hardware. */
+/** Fake micro:bit that emits JSON frames, so the UI can be tested without hardware. */
 export function createMockTransport(opts: TransportOptions): Transport {
   let timer: ReturnType<typeof setInterval> | null = null;
   let tick = 0;
@@ -29,7 +29,7 @@ export function createMockTransport(opts: TransportOptions): Transport {
       const target = gateOpen ? 90 : 0;
       servo += Math.sign(target - servo) * Math.min(15, Math.abs(target - servo));
       const frame = {
-        device: "esp32",
+        device: "microbit",
         ultrasonic_cm: distance,
         servo_deg: servo,
         buttonA: Math.floor(t / 4) % 2,

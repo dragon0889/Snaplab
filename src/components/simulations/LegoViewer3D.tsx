@@ -26,7 +26,7 @@ const STEPS = [
   { title: "Bước 1: Dựng khung", text: "Ghép các thanh Technic thành khung vững chắc nhé!" },
   { title: "Bước 2: Gắn cảm biến siêu âm", text: "Hai “mắt” của cảm biến phải nhìn về phía xe đang tới." },
   { title: "Bước 3: Gắn servo SG90", text: "Servo sẽ xoay cánh tay barie lên xuống." },
-  { title: "Bước 4: Nối dây", text: "Nối mạch ESP32 với cảm biến và servo bằng dây màu." },
+  { title: "Bước 4: Nối dây", text: "Nối mạch micro:bit với cảm biến và servo bằng dây màu." },
 ] as const;
 
 function Beam({ holes, position, rotation = [0, 0, 0], color = C.gray }: {
@@ -131,7 +131,7 @@ function Model({ current }: { current: number }) {
         <Beam holes={6} position={[-1.2, 2.75, 0]} rotation={[0, Math.PI / 6, 0]} color={C.yellow} />
       </StepGroup>
 
-      {/* Step 4: ESP32 board and wires */}
+      {/* Step 4: micro:bit board and wires */}
       <StepGroup step={4} current={current}>
         <mesh position={[-3.2, 1.55, 0]} castShadow>
           <boxGeometry args={[1.4, 0.2, 2.4]} />

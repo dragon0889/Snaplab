@@ -1,7 +1,7 @@
 import * as Blockly from "blockly";
 import { Order, pythonGenerator } from "blockly/python";
 import type { BlocklySummary } from "@/lib/lesson";
-import { buildPrelude, LOOP_TRIGGERS, UNSUPPORTED, type Board } from "./helpers";
+import { BOARD_LABEL, buildPrelude, LOOP_TRIGGERS, UNSUPPORTED, type Board } from "./helpers";
 
 const MARKER = "# __SNAPLAB_BODY__";
 let generatorReady = false;
@@ -59,7 +59,7 @@ export interface GeneratedProgram {
 }
 
 /** Turns the workspace into a complete MicroPython program for the chosen board. */
-export function generateMicroPython(workspace: Blockly.Workspace, lessonTitle: string, board: Board = "esp32"): GeneratedProgram {
+export function generateMicroPython(workspace: Blockly.Workspace, lessonTitle: string, board: Board = "v2"): GeneratedProgram {
   setupGenerator();
   const types = new Set(workspace.getAllBlocks(false).map((b) => b.type));
   const helpers = buildPrelude(board, types);
@@ -76,7 +76,7 @@ export function generateMicroPython(workspace: Blockly.Workspace, lessonTitle: s
       : main
     : "# Con hãy kéo thả khối lệnh để tạo chương trình nhé!";
 
-  const boardName = board === "esp32" ? "ESP32" : "micro:bit";
+  const boardName = BOARD_LABEL[board];
   return {
     code: `# SnapLab - ${lessonTitle} (MicroPython, ${boardName})\n${helpers}\n\n${defs ? `${defs}\n\n` : ""}${program}\n`,
     unsupported: [...types].filter((t) => UNSUPPORTED[board].has(t)),

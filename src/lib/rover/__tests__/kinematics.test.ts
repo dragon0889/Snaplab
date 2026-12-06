@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { angleDiffDeg, classifyDrive, forwardVector, normalizeDeg, stepCar, wheelSpeedsCmS } from "../kinematics";
 import { getTuning } from "../tuning";
 
-const tuning = getTuning("esp32"); // 42 cm/s at 100 %, track 18 cm
+const tuning = getTuning("v2"); // 42 cm/s at 100 %, track 18 cm
 
 describe("angles", () => {
   it("wraps headings into [0, 360)", () => {

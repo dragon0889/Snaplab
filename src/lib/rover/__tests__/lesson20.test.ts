@@ -129,7 +129,7 @@ const speedLevels = (frames: TelemetryFrame[]) => {
   return levels;
 };
 
-const BOARDS: RoverBoard[] = ["esp32", "microbit"];
+const BOARDS: RoverBoard[] = ["v1", "v2"];
 const SEEDS = Array.from({ length: 25 }, (_, i) => i + 1);
 
 describe("lesson 20 data", () => {
@@ -201,7 +201,7 @@ describe("lesson 20 sample program wins headless (noise on, 150-400 ms reaction 
 
 describe("the first frames are never reported as a parking mistake", () => {
   it("a car that has not moved yet reads about 124 cm and gets no mistake code", () => {
-    const run = runProgram(ROVER_DEMOS["lesson-20"], { board: "esp32", seed: 1, maxSimS: 0.5 });
+    const run = runProgram(ROVER_DEMOS["lesson-20"], { board: "v2", seed: 1, maxSimS: 0.5 });
     expect(run.frames.length).toBeGreaterThan(0);
     const first = run.frames[0].data!;
     expect(first.ultrasonic_cm as number).toBeGreaterThan(120);
@@ -212,14 +212,14 @@ describe("the first frames are never reported as a parking mistake", () => {
 
   it("a program that waits 4 s before moving is not parked either", () => {
     const wait = { blocks: { blocks: [{ type: "snaplab_wait_ms", fields: { MS: 4000 }, next: { block: { type: "snaplab_drive_motors", fields: { DIR: "FORWARD" } } } }] } } as SerializedWorkspace;
-    const run = runProgram(wait, { board: "esp32", seed: 1, maxSimS: 3.5 });
+    const run = runProgram(wait, { board: "v2", seed: 1, maxSimS: 3.5 });
     expect(run.frames.every((f) => f.data!.drive === "STOP")).toBe(true);
     expect(run.final.mistakeCode).toBeUndefined();
     expect(run.final.status).not.toBe("passed");
   });
 
   it("an empty program that has ended while the car stands far away is PARKED_TOO_FAR", () => {
-    const run = runProgram({ blocks: { blocks: [] } }, { board: "esp32", seed: 1, maxSimS: 3 });
+    const run = runProgram({ blocks: { blocks: [] } }, { board: "v2", seed: 1, maxSimS: 3 });
     expect(run.programEnded).toBe(true);
     expect(run.final.mistakeCode).toBe("PARKED_TOO_FAR");
   });
@@ -267,14 +267,14 @@ describe("wrong programs are recognised", () => {
   });
 
   it("stopping too early is PARKED_TOO_FAR", () => {
-    const run = runProgram(parkingProgram({ stopCm: 40, midCm: 60, farCm: 100 }), { board: "esp32", seed: 2, runToEnd: true, maxSimS: 30 });
+    const run = runProgram(parkingProgram({ stopCm: 40, midCm: 60, farCm: 100 }), { board: "v2", seed: 2, runToEnd: true, maxSimS: 30 });
     expect(run.final.status).not.toBe("passed");
     expect(run.final.mistakeCode).toBe("PARKED_TOO_FAR");
   });
 
   it("one speed all the way, stopping inside the window, is SINGLE_SPEED_APPROACH", () => {
     // 25% is slow enough to stop inside the window with no reaction delay.
-    const run = runProgram(singleSpeedParkingProgram(25, 100, 12), { board: "esp32", seed: 4, runToEnd: true, maxSimS: 40 });
+    const run = runProgram(singleSpeedParkingProgram(25, 100, 12), { board: "v2", seed: 4, runToEnd: true, maxSimS: 40 });
     expect(longestInWindowMs(run.frames)).toBeGreaterThanOrEqual(1500);
     expect(run.collisions).toBe(0);
     expect(run.final.status).not.toBe("passed");
@@ -282,10 +282,10 @@ describe("wrong programs are recognised", () => {
   });
 
   it("the same single-speed run is not blamed for speed on a real car (secondary is sim-only)", () => {
-    const run = runProgram(singleSpeedParkingProgram(25, 100, 12), { board: "esp32", seed: 4, runToEnd: true, maxSimS: 40 });
+    const run = runProgram(singleSpeedParkingProgram(25, 100, 12), { board: "v2", seed: 4, runToEnd: true, maxSimS: 40 });
     const hardware: TelemetryFrame[] = run.frames.map((f) => {
       const { ultrasonic_cm, drive } = f.data as Record<string, unknown>;
-      const data = { device: "esp32", ultrasonic_cm, drive };
+      const data = { device: "microbit", ultrasonic_cm, drive };
       return { id: f.id, receivedAt: f.receivedAt, raw: JSON.stringify(data), data };
     });
     const result = evaluateWinCondition(win, hardware);
@@ -314,7 +314,7 @@ describe("lesson 20 blocks turn into MicroPython", () => {
     const ws = new Blockly.Workspace();
     try {
       Blockly.serialization.workspaces.load({ blocks: { languageVersion: 0, blocks: ROVER_DEMOS["lesson-20"].blocks!.blocks } }, ws);
-      for (const board of ["esp32", "microbit"] as const) {
+      for (const board of ["v1", "v2"] as const) {
         const { code } = generateMicroPython(ws, lesson.titleVi, board);
         expect(code).toContain("while not read_distance_cm() <= 13:");
         expect(code).toMatch(/if read_distance_cm\(\) > 60:/);

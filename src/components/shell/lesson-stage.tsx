@@ -168,6 +168,7 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
           <RoverArenaSim
             lessonId={lesson.id}
             rover={roverConfig}
+            board={lesson.board}
             program={step === "intro" ? null : program}
             onTelemetry={onSimTelemetry}
             onRunStart={onSimRunStart}
@@ -193,11 +194,12 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
         <ComingSoon title="Lắp ráp 3D" note={`Mô hình ${lesson.legoStepCount ?? "?"} bước của bài này đang được xây dựng.`} />
       );
     }
-    if (step === "wiring") return <PortDiagram ports={lesson.hardwarePorts} />;
+    if (step === "wiring") return <PortDiagram ports={lesson.hardwarePorts} board={lesson.board} />;
     return (
       <BlocklyWorkspace
         lessonId={lesson.id}
         lessonTitle={lesson.titleVi}
+        board={lesson.board}
         blockTypes={lesson.defaultBlocklyBlocks}
         onChange={onBlocksChange}
         onCheck={onBlocksCheck}

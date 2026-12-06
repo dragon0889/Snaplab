@@ -4,7 +4,7 @@ import { getTuning } from "../tuning";
 import type { Obstacle } from "../types";
 import { emptyArena } from "./helpers";
 
-const tuning = getTuning("esp32"); // car 22 long x 14 wide
+const tuning = getTuning("v2"); // car 22 long x 14 wide
 const arenaWith = (...obstacles: Obstacle[]) => emptyArena(100, 100, { obstacles });
 
 describe("carCorners", () => {

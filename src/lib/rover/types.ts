@@ -61,7 +61,8 @@ export interface Arena {
   goals: readonly GoalZone[];
 }
 
-export type RoverBoard = "esp32" | "microbit";
+/** Same values as `MicrobitBoard` in src/lib/hardware/boards.ts (this folder imports nothing from the app). */
+export type RoverBoard = "v1" | "v2";
 
 /** Hardware-dependent constants. Values are placeholders until the calibration lesson measures real cars. */
 export interface RoverTuning {

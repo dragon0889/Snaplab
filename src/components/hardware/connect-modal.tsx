@@ -28,7 +28,7 @@ export function ConnectModal({
     {
       kind: "serial",
       title: "Cổng Serial (khuyên dùng)",
-      hint: "ESP32 và micro:bit",
+      hint: "micro:bit",
       icon: <Cable className="h-8 w-8" aria-hidden />,
       disabled: !support.serial,
     },

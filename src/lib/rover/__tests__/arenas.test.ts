@@ -6,7 +6,7 @@ import { getTuning } from "../tuning";
 import type { ArenaId, Vec2 } from "../types";
 import { drive, emptyArena, followWaypoints, makeWorld } from "./helpers";
 
-const tuning = getTuning("esp32");
+const tuning = getTuning("v2");
 /** Corridors must be at least 1.5 x the car width (rover-lesson skill). */
 const MIN_CORRIDOR_CM = 1.5 * tuning.carWidthCm;
 

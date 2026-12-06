@@ -1,5 +1,6 @@
 "use client";
 
+import type { MicrobitBoard } from "@/lib/hardware/boards";
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -52,8 +53,8 @@ interface Sim {
 
 // A fixed seed: the first HUD reading is rendered on the server and again on the client, so it must not depend on the clock
 // (a Date.now() seed caused a hydration mismatch). The noise still changes from reading to reading as the generator advances.
-function createSim(rover: RoverLessonConfig): Sim {
-  const world = createWorld({ arena: getArena(rover.arena), start: rover.start, board: "esp32", sonarNoise: true, seed: 1 });
+function createSim(rover: RoverLessonConfig, board: MicrobitBoard): Sim {
+  const world = createWorld({ arena: getArena(rover.arena), start: rover.start, board, sonarNoise: true, seed: 1 });
   return {
     world,
     outputs: { motorA: 0, motorB: 0, servoDeg: 90 },
@@ -282,18 +283,21 @@ function draw(ctx: CanvasRenderingContext2D, s: Sim, rover: RoverLessonConfig, v
 export function RoverArenaSim({
   lessonId,
   rover,
+  board,
   program: workspace,
   onTelemetry,
   onRunStart,
 }: {
   lessonId: string;
   rover: RoverLessonConfig;
+  /** The micro:bit of the lesson: sets the car's speed constants. */
+  board: MicrobitBoard;
   program: SerializedWorkspace | null;
   onTelemetry?: (data: SimTelemetry) => void;
   onRunStart?: () => void;
 }) {
   const simRef = useRef<Sim | null>(null);
-  if (!simRef.current) simRef.current = createSim(rover);
+  if (!simRef.current) simRef.current = createSim(rover, board);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const viewRef = useRef<View>({ w: 0, h: 0, dpr: 1 });
   const colorsRef = useRef<ThemeColors | null>(null);

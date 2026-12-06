@@ -4,7 +4,7 @@ import { getTuning } from "../tuning";
 import type { Obstacle } from "../types";
 import { emptyArena, makeWorld } from "./helpers";
 
-const tuning = getTuning("esp32");
+const tuning = getTuning("v2");
 const START = { x: 100, y: 100, headingDeg: 0 };
 // Sensor origin for this start: the nose at (100, 111).
 const worldWith = (heading = 0, ...obstacles: Obstacle[]) =>

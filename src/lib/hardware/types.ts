@@ -16,7 +16,7 @@ export type BaudRate = (typeof BAUD_RATES)[number];
  */
 export type FrameSource = "demo" | "student" | "hardware";
 
-/** A parsed telemetry frame, e.g. {"device":"esp32","ultrasonic_cm":24.5}. */
+/** A parsed telemetry frame, e.g. {"device":"microbit","ultrasonic_cm":24.5}. */
 export interface TelemetryFrame {
   id: number;
   receivedAt: number;

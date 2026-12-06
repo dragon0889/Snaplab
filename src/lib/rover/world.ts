@@ -42,7 +42,7 @@ export function createWorld(options: CreateWorldOptions): RoverWorld {
   const { arena } = options;
   return {
     arena,
-    tuning: options.tuning ?? getTuning(options.board ?? "esp32"),
+    tuning: options.tuning ?? getTuning(options.board ?? "v2"),
     car: { ...(options.start ?? arena.start) },
     servoDeg: 90,
     stats: freshStats(),

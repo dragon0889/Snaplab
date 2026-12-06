@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 import { BAUD_RATES, type BaudRate } from "@/lib/hardware";
 
 const BAUD_LABEL: Record<BaudRate, string> = {
-  115200: "115200 (ESP32 / micro:bit V2)",
+  115200: "115200 (micro:bit)",
   9600: "9600 (micro:bit V1)",
 };
 
