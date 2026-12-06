@@ -16,6 +16,9 @@
   "dependencies": {
     "@base-ui/react": "^1.9.0",
     "@formkit/auto-animate": "^0.10.2",
+    "@microbit/microbit-connection": "^1.0.3",
+    "@microbit/microbit-fs": "^0.11.0",
+    "@microbit/microbit-universal-hex": "^0.3.1",
     "@radix-ui/react-dialog": "^1.3.1",
     "@radix-ui/react-slot": "^1.5.0",
     "@react-three/drei": "^10.7.9",

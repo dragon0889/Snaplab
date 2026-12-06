@@ -1,5 +1,6 @@
 "use client";
 
+import type { Flasher } from "@/components/hardware/flash-panel";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlaskConical } from "lucide-react";
 import Link from "next/link";
@@ -37,6 +38,19 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
   const [tutorEvent, setTutorEvent] = useState<TutorEvent | null>(null);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [tutorUnread, setTutorUnread] = useState(false);
+  // Only a WebUSB link can flash. From any other link the student is moved over to WebUSB with one click.
+  const flasher: Flasher = {
+    connected: hw.status === "connected",
+    canFlash: hw.canFlash,
+    boardVersion: hw.boardVersion,
+    connectUsb: () => {
+      void (async () => {
+        await hw.disconnect();
+        await hw.connect("usb");
+      })();
+    },
+    flash: hw.flash,
+  };
   const patch = (p: Partial<LessonState>) => setProgress((l) => ({ ...l, ...p }));
   const raise = (trigger: TutorEvent["trigger"]) => setTutorEvent((e) => ({ id: (e?.id ?? 0) + 1, trigger }));
 
@@ -221,6 +235,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
                   setLegoReached((reached) => Math.max(reached, legoStep));
                 }}
                 program={program}
+                flasher={flasher}
                 onBlocksChange={(blocks, state) => {
                   patch({ blocks });
                   setProgram(state);

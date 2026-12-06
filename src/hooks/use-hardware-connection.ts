@@ -11,8 +11,11 @@ import {
   type TelemetryFrame,
   type Transport,
   type TransportKind,
+  type FlashProgress,
   HardwareError,
 } from "@/lib/hardware";
+import type { MicrobitBoard } from "@/lib/hardware/boards";
+import { createProgramSource } from "@/lib/microbit/build-hex";
 import { createSerialTransport } from "@/lib/hardware/serial-transport";
 import { createUsbTransport } from "@/lib/hardware/usb-transport";
 import { createMockTransport } from "@/lib/hardware/mock-transport";
@@ -49,6 +52,12 @@ export interface UseHardwareConnection {
   setMockMode: (enabled: boolean) => Promise<void>;
   mockMode: boolean;
   send: (text: string) => Promise<void>;
+  /** Which micro:bit is plugged in; known after connecting over WebUSB. */
+  boardVersion: MicrobitBoard | null;
+  /** True when the link can flash a program (only WebUSB can). */
+  canFlash: boolean;
+  /** Writes the MicroPython program to the board. Throws a HardwareError the UI can explain. */
+  flash: (python: string, onProgress: (p: FlashProgress) => void) => Promise<void>;
   clearFrames: () => void;
 }
 
@@ -61,6 +70,7 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
   const [reconnectAttempt, setReconnectAttempt] = useState(0);
   const [frames, setFrames] = useState<TelemetryFrame[]>([]);
   const [history, setHistory] = useState<TelemetryFrame[]>([]);
+  const [boardVersion, setBoardVersion] = useState<MicrobitBoard | null>(null);
 
   // Simulation-style state lives in refs so streams never re-render per byte.
   const transportRef = useRef<Transport | null>(null);
@@ -119,6 +129,7 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
         if (userClosedRef.current || transportRef.current !== current) return;
         try {
           await current.reopen();
+          setBoardVersion(current.getBoardVersion?.() ?? null);
           setStatus("connected");
           setError(null);
           setReconnectAttempt(0);
@@ -169,6 +180,7 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
       try {
         await transport.open();
         if (userClosedRef.current) return;
+        setBoardVersion(transport.getBoardVersion?.() ?? null);
         setStatus("connected");
       } catch (e) {
         transportRef.current = null;
@@ -182,7 +194,9 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
         setError(
           e instanceof HardwareError && e.code === "busy"
             ? "Cổng đang được chương trình khác dùng. Con hãy đóng các tab khác rồi thử lại nhé!"
-            : "Chưa kết nối được với mạch. Con thử kiểm tra cáp USB nhé!",
+            : e instanceof HardwareError && e.code === "firmware-update"
+              ? "Phần mềm bên trong micro:bit hơi cũ. Con nhờ thầy cô cập nhật micro:bit rồi thử lại nhé!"
+              : "Chưa kết nối được với mạch. Con thử kiểm tra cáp USB nhé!",
         );
       }
     },
@@ -194,6 +208,7 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
     await releaseTransport();
     setStatus("disconnected");
     setTransportKind(null);
+    setBoardVersion(null);
     setReconnectAttempt(0);
     setError(null);
   }, [releaseTransport]);
@@ -216,6 +231,12 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
     const current = transportRef.current;
     if (!current) throw new HardwareError("failed", "Not connected");
     await current.write(text.endsWith("\n") ? text : `${text}\n`);
+  }, []);
+
+  const flash = useCallback(async (python: string, onProgress: (p: FlashProgress) => void) => {
+    const current = transportRef.current;
+    if (!current?.flash) throw new HardwareError("unsupported", "This link cannot flash");
+    await current.flash(createProgramSource(python), onProgress);
   }, []);
 
   const clearFrames = useCallback(() => {
@@ -263,6 +284,9 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
     setMockMode,
     mockMode: transportKind === "mock" && status !== "disconnected" && status !== "error",
     send,
+    boardVersion,
+    canFlash: transportKind === "usb" && status === "connected",
+    flash,
     clearFrames,
   };
 }

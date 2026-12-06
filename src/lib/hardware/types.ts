@@ -1,3 +1,5 @@
+import type { MicrobitBoard } from "./boards";
+
 export type TransportKind = "serial" | "usb" | "mock";
 
 export type ConnectionStatus =
@@ -36,6 +38,16 @@ export interface TransportOptions extends TransportCallbacks {
   baudRate: BaudRate;
 }
 
+/** Where a flash is: the board is being reached, or the program is being written (partial = only changed pages). */
+export interface FlashProgress {
+  stage: "connecting" | "partial" | "full";
+  /** 0..1 while writing; absent while connecting. */
+  fraction?: number;
+}
+
+/** Gives the hex for the board that is actually plugged in (V1 and V2 need different runtimes). */
+export type FlashSource = (board: "V1" | "V2") => Promise<string>;
+
 export interface Transport {
   /** Opens the link. The first call may show a browser permission picker (needs a user gesture). */
   open(): Promise<void>;
@@ -44,11 +56,15 @@ export interface Transport {
   close(): Promise<void>;
   write(data: string): Promise<void>;
   isAlive(): boolean;
+  /** Only the WebUSB link can flash: it talks to the micro:bit's DAPLink chip. */
+  flash?(source: FlashSource, onProgress: (p: FlashProgress) => void): Promise<void>;
+  /** Which micro:bit is plugged in, known once connected over WebUSB. */
+  getBoardVersion?(): MicrobitBoard | null;
 }
 
 export class HardwareError extends Error {
   constructor(
-    public code: "unsupported" | "cancelled" | "busy" | "failed",
+    public code: "unsupported" | "cancelled" | "busy" | "failed" | "firmware-update" | "disconnected",
     message: string,
   ) {
     super(message);

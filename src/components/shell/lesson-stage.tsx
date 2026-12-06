@@ -1,5 +1,6 @@
 "use client";
 
+import type { Flasher } from "@/components/hardware/flash-panel";
 import dynamic from "next/dynamic";
 import { AnimatePresence, motion } from "motion/react";
 import { Button } from "@/components/ui/button";
@@ -138,12 +139,14 @@ export interface LessonStageProps {
   onLegoStep?: (step: number) => void;
   /** The student's saved Blockly program, used by the simulations. */
   program?: SerializedWorkspace | null;
+  /** The link to the micro:bit, so the code editor can flash the program. */
+  flasher?: Flasher;
   onBlocksChange?: (summary: BlocklySummary, state: SerializedWorkspace) => void;
   onBlocksCheck?: (summary: BlocklySummary) => void;
 }
 
 /** The big stage on the left: shows what the current step is about. The steps themselves live in the step rail. */
-export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRunStart, onLegoStep, program = null, onBlocksChange, onBlocksCheck }: LessonStageProps) {
+export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRunStart, onLegoStep, program = null, flasher, onBlocksChange, onBlocksCheck }: LessonStageProps) {
   const isSim = step === "intro" || step === "sim";
   const sceneLabel = isSim ? SIM_LABEL[lesson.simulationType] : STEP_SCENE_LABEL[step];
   const blockSim = BLOCK_SIMS[lesson.id]?.type === lesson.simulationType ? BLOCK_SIMS[lesson.id] : null;
@@ -200,6 +203,7 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
         lessonId={lesson.id}
         lessonTitle={lesson.titleVi}
         board={lesson.board}
+        flasher={flasher}
         blockTypes={lesson.defaultBlocklyBlocks}
         onChange={onBlocksChange}
         onCheck={onBlocksCheck}

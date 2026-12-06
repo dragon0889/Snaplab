@@ -8,6 +8,7 @@ import { buildToolbox, registerSnapLabBlocks } from "@/lib/blockly/blocks";
 import { analyzeWorkspace, generateMicroPython } from "@/lib/blockly/python";
 import { BOARD_LABEL, type Board } from "@/lib/blockly/helpers";
 import { BLOCK_LABELS } from "@/lib/blockly/blocks";
+import { FlashPanel, type Flasher } from "@/components/hardware/flash-panel";
 import type { BlocklySummary } from "@/lib/lesson";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 
@@ -15,6 +16,7 @@ export function BlocklyWorkspace({
   lessonId,
   lessonTitle,
   board,
+  flasher,
   blockTypes,
   onChange,
   onCheck,
@@ -23,6 +25,8 @@ export function BlocklyWorkspace({
   lessonTitle: string;
   /** The micro:bit the lesson targets: decides which MicroPython the blocks turn into. */
   board: Board;
+  /** Lets the student load the program onto a real micro:bit. */
+  flasher?: Flasher;
   /** The lesson's `defaultBlocklyBlocks`: decides which blocks appear in the toolbox. */
   blockTypes: string[];
   onChange?: (summary: BlocklySummary, state: SerializedWorkspace) => void;
@@ -127,6 +131,9 @@ export function BlocklyWorkspace({
           <Code2 className="h-4 w-4" aria-hidden /> {showCode ? "Ẩn code MicroPython" : "Xem code MicroPython"}
         </Button>
       </div>
+      {flasher && (
+        <FlashPanel code={code} lessonBoard={board} unsupported={unsupported.map((t) => BLOCK_LABELS[t] ?? t)} flasher={flasher} />
+      )}
       {showCode && unsupported.length > 0 && (
         <p role="alert" className="rounded-2xl bg-coral/15 p-3 text-sm font-bold">
           Mạch {BOARD_LABEL[board]} chưa chạy được khối: {unsupported.map((t) => BLOCK_LABELS[t] ?? t).join(", ")}.
