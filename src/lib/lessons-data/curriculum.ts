@@ -281,7 +281,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P0' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_light', 'snaplab_map_value', 'snaplab_play_tone_hz'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_light', 'snaplab_map_value', 'snaplab_play_tone_hz'],
     winCondition: {
       type: 'hardware_telemetry',
       descriptionVi: 'Thay đổi độ sáng qua cảm biến để phát ra ít nhất 4 tần số âm thanh khác nhau trong khoảng 262Hz – 523Hz.',
@@ -341,7 +341,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P0' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_temp', 'controls_if', 'logic_compare', 'snaplab_set_rgb', 'snaplab_play_beep'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_temp', 'controls_if', 'logic_compare', 'snaplab_set_rgb', 'snaplab_play_beep'],
     winCondition: {
       type: 'sensor_threshold',
       descriptionVi: 'Khi nhiệt độ > 32°C đèn chuyển Đỏ và kêu bíp; khi <= 32°C đèn chuyển Xanh lá và tắt còi.',
@@ -387,7 +387,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P0 (Trig), P1 (Echo)' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_ultrasonic_cm', 'snaplab_display_dashboard_value', 'controls_whileUntil'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_ultrasonic_cm', 'snaplab_display_dashboard_value', 'controls_whileUntil'],
     winCondition: {
       type: 'sequence_complete',
       descriptionVi: 'Đặt vật cản trước cảm biến siêu âm để đo chính xác lần lượt 3 mốc khoảng cách: 10cm, 20cm và 30cm (±1cm).',
@@ -452,7 +452,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P0' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_ultrasonic_cm', 'controls_if', 'snaplab_set_servo_angle', 'snaplab_wait_seconds'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_ultrasonic_cm', 'controls_if', 'snaplab_set_servo_angle', 'snaplab_wait_seconds'],
     winCondition: {
       type: 'sequence_complete',
       descriptionVi: 'Khi khoảng cách < 15cm, thanh chắn mở góc 90°, đợi 3 giây cho xe qua rồi hạ về 0°.',
@@ -613,7 +613,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P8' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_temp', 'snaplab_map_value', 'snaplab_set_dc_motor_speed', 'snaplab_set_servo_angle'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_temp', 'snaplab_map_value', 'snaplab_set_dc_motor_speed', 'snaplab_set_servo_angle'],
     winCondition: {
       type: 'hardware_telemetry',
       descriptionVi: 'Tốc độ Motor DC tự điều chỉnh trong khoảng PWM 100–255 theo nhiệt độ, đồng thời Servo đảo góc qua lại.',
@@ -663,7 +663,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P15' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_light', 'controls_if', 'snaplab_set_servo_angle'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_light', 'controls_if', 'snaplab_set_servo_angle'],
     winCondition: {
       type: 'sequence_complete',
       descriptionVi: 'Tự động mở rèm khi ánh sáng > 700 và đóng rèm khi ánh sáng < 200.',
@@ -786,6 +786,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       },
     ],
     defaultBlocklyBlocks: [
+      'snaplab_forever',
       'snaplab_read_ultrasonic_cm',
       'controls_if',
       'snaplab_set_servo_angle',
@@ -853,7 +854,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'Motor CH-B' },
       },
     ],
-    defaultBlocklyBlocks: ['procedures_defnoreturn', 'snaplab_on_gamepad_key', 'snaplab_drive_motors'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'procedures_defnoreturn', 'snaplab_on_gamepad_key', 'snaplab_drive_motors'],
     winCondition: {
       type: 'sequence_complete',
       descriptionVi: 'Định nghĩa đủ 4 hàm Tiến, Lùi, Rẽ Trái, Rẽ Phải và điều khiển xe hoàn thành sa bàn chữ Z.',
@@ -910,7 +911,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P0, P1' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_ultrasonic_cm', 'controls_if', 'snaplab_drive_motors', 'snaplab_wait_seconds'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_ultrasonic_cm', 'controls_if', 'snaplab_drive_motors', 'snaplab_wait_seconds'],
     winCondition: {
       type: 'hardware_telemetry',
       descriptionVi: 'Xe tự chạy thẳng và thực hiện thành công ít nhất 3 lần tránh vật cản (< 20cm) mà không va chạm.',
@@ -974,7 +975,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P0' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_read_ultrasonic_cm', 'controls_if', 'logic_operation', 'snaplab_drive_motors', 'snaplab_play_beep'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_ultrasonic_cm', 'controls_if', 'logic_operation', 'snaplab_drive_motors', 'snaplab_play_beep'],
     winCondition: {
       type: 'sequence_complete',
       descriptionVi: 'Kiểm chứng đủ 3 vùng phản ứng: < 10cm lùi lại, 10–20cm đứng yên phát tiếng kêu, > 20cm tiến theo.',
@@ -1038,7 +1039,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'Button A' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_on_button_pressed', 'snaplab_set_servo_angle', 'snaplab_drive_motors', 'snaplab_wait_seconds'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_on_button_pressed', 'snaplab_set_servo_angle', 'snaplab_drive_motors', 'snaplab_wait_seconds'],
     winCondition: {
       type: 'sequence_complete',
       descriptionVi: 'Hạ gầu xúc vừa chạm sàn (góc an toàn), đẩy vật cản về đích trong 3 giây rồi nâng gầu lên.',
@@ -1099,7 +1100,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'Motor CH-B' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_ai_hand_gesture_is', 'controls_if', 'snaplab_drive_motors'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_ai_hand_gesture_is', 'controls_if', 'snaplab_drive_motors'],
     winCondition: {
       type: 'ai_intent_match',
       descriptionVi: 'Điều khiển robot thật phản hồi chính xác 3 cử chỉ tay: Xòe bàn tay (Tiến), Nắm tay (Dừng), Giơ 1 ngón (Rẽ phải).',
@@ -1163,7 +1164,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         pinInfo: { microbit: 'P15' },
       },
     ],
-    defaultBlocklyBlocks: ['snaplab_ai_speech_contains', 'controls_if', 'snaplab_set_rgb', 'snaplab_set_dc_motor_speed', 'snaplab_set_servo_angle'],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_ai_speech_contains', 'controls_if', 'snaplab_set_rgb', 'snaplab_set_dc_motor_speed', 'snaplab_set_servo_angle'],
     winCondition: {
       type: 'ai_intent_match',
       descriptionVi: 'Ra lệnh bằng giọng nói tiếng Việt kích hoạt thành công cả 3 lệnh: "mở cửa", "bật quạt" và "tắt hết".',
@@ -1221,6 +1222,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       },
     ],
     defaultBlocklyBlocks: [
+      'snaplab_forever',
       'snaplab_read_light',
       'snaplab_read_temp',
       'controls_if',
@@ -1294,6 +1296,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       },
     ],
     defaultBlocklyBlocks: [
+      'snaplab_forever',
       'snaplab_ai_hand_gesture_is',
       'snaplab_read_ultrasonic_cm',
       'controls_if',
@@ -1384,6 +1387,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       },
     ],
     defaultBlocklyBlocks: [
+      'snaplab_forever',
       'controls_whileUntil',
       'snaplab_read_ultrasonic_cm',
       'controls_if',

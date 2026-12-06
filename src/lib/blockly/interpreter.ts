@@ -248,6 +248,14 @@ function* execChain(first: BlockNode | undefined, ctx: ExecContext, guard: { ops
         }
         break;
       }
+      case "snaplab_forever": {
+        // Stops only when the student presses Dừng. The pause keeps the page responsive.
+        for (;;) {
+          yield* execChain(input(node, "DO"), ctx, guard);
+          yield 20;
+          guard.ops = 0;
+        }
+      }
       case "controls_repeat_ext": {
         const times = Math.min(1000, Math.max(0, Math.floor(toNum(evalValue(input(node, "TIMES"), ctx)))));
         for (let i = 0; i < times; i++) {

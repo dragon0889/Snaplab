@@ -31,6 +31,9 @@ function setupGenerator() {
     `show_value(${str(b, "LABEL")}, ${val(g, b, "VALUE", Order.NONE)})\n`;
 
   const body = (b: Blockly.Block, g: typeof pythonGenerator) => g.statementToCode(b, "DO") || `${g.INDENT}pass\n`;
+  f.snaplab_forever = (b, g) => `while True:
+${body(b, g)}${g.INDENT}wait_ms(20)
+`;
   f.snaplab_on_button_pressed = (b, g) => `if button_pressed(${str(b, "BTN")}):\n${body(b, g)}`;
   f.snaplab_on_gamepad_key = (b, g) => `if browser_event() == "gamepad:${b.getFieldValue("KEY")}":\n${body(b, g)}`;
 
@@ -69,7 +72,8 @@ export function generateMicroPython(workspace: Blockly.Workspace, lessonTitle: s
   const defs = at >= 0 ? raw.slice(0, at).trim() : "";
   const main = (at >= 0 ? raw.slice(at + MARKER.length) : raw).trim();
 
-  const looping = [...types].some((t) => LOOP_TRIGGERS.has(t));
+  // A "lặp mãi mãi" block is already the loop: wrapping it again would only hide the student's own structure.
+  const looping = [...types].some((t) => LOOP_TRIGGERS.has(t)) && !types.has("snaplab_forever");
   const program = main
     ? looping
       ? `while True:\n${indent(main)}\n    wait_ms(50)`

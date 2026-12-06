@@ -18,6 +18,15 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
       previousStatement: null, nextStatement: null, colour: 20,
     },
   },
+  snaplab_forever: {
+    label: "Lặp mãi mãi",
+    json: {
+      message0: "lặp mãi mãi",
+      message1: "thực hiện %1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      previousStatement: null, colour: 120,
+    },
+  },
   snaplab_wait_seconds: {
     label: "Chờ (giây)",
     json: {
@@ -122,15 +131,20 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
   snaplab_map_value: {
     label: "Chuyển đổi khoảng giá trị",
     json: {
-      message0: "Chuyển %1 từ [%2 đến %3] sang [%4 đến %5]",
-      args0: [
-        { type: "input_value", name: "VALUE", check: "Number" },
+      // Three short rows instead of one 570 px line, which hardly fit in the workspace.
+      message0: "Chuyển %1",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }],
+      message1: "từ %1 đến %2",
+      args1: [
         { type: "field_number", name: "IN_MIN", value: 0 },
         { type: "field_number", name: "IN_MAX", value: 1023 },
+      ],
+      message2: "sang %1 đến %2",
+      args2: [
         { type: "field_number", name: "OUT_MIN", value: 200 },
         { type: "field_number", name: "OUT_MAX", value: 1000 },
       ],
-      inputsInline: true, output: "Number", colour: 230,
+      inputsInline: false, output: "Number", colour: 230,
     },
   },
   snaplab_ai_hand_gesture_is: {
@@ -212,7 +226,7 @@ type CategoryId = (typeof CATEGORIES)[number]["id"];
 
 const CATEGORY_OF: Record<string, CategoryId> = {
   controls_if: "control", controls_repeat_ext: "control", controls_for: "control", controls_whileUntil: "control",
-  logic_compare: "control", logic_operation: "control", snaplab_wait_seconds: "control", snaplab_wait_ms: "control",
+  snaplab_forever: "control", logic_compare: "control", logic_operation: "control", snaplab_wait_seconds: "control", snaplab_wait_ms: "control",
   snaplab_read_light: "sensing", snaplab_read_temp: "sensing", snaplab_read_ultrasonic_cm: "sensing",
   snaplab_on_button_pressed: "sensing", snaplab_on_gamepad_key: "sensing",
   snaplab_ai_hand_gesture_is: "sensing", snaplab_ai_speech_contains: "sensing",
