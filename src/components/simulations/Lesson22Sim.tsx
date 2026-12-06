@@ -28,12 +28,17 @@ export function Lesson22Sim({
 }) {
   const [tilt, setTilt] = useState(12);
   const tiltRef = useRef(12);
+  /** Set once the micro:bit has shown something other than ✓ while the table was tilted. */
+  const rejectedTiltRef = useRef(false);
 
   const program = useBlockProgram({
     program: workspace,
     demo: DEMO,
     getInputs: () => ({ light: 0, temp: 0, distance: 0, tiltX: tiltRef.current }),
-    onStart: onRunStart,
+    onStart: () => {
+      rejectedTiltRef.current = false;
+      onRunStart?.();
+    },
   });
   const outRef = useRef(program.outputs);
   outRef.current = program.outputs;
@@ -43,8 +48,10 @@ export function Lesson22Sim({
     () => {
       const d = outRef.current.display;
       const flat = Math.abs(tiltRef.current) <= FLAT_DEG;
-      // The level only counts when the micro:bit itself says "flat": the student's blocks must make the picture.
-      return { tilt_x_deg: tiltRef.current, level_ok: flat && d.kind === "icon" && d.value === "CHECK" ? 1 : 0 };
+      const ticked = d.kind === "icon" && d.value === "CHECK";
+      // A program that always shows ✓ must not pass: the micro:bit has to say "not flat" while the table is tilted too.
+      if (!flat && !ticked) rejectedTiltRef.current = true;
+      return { tilt_x_deg: tiltRef.current, level_ok: flat && ticked && rejectedTiltRef.current ? 1 : 0 };
     },
     onTelemetry,
   );

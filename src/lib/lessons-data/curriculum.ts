@@ -1575,7 +1575,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_tilt_x', 'snaplab_show_icon', 'controls_if', 'logic_compare', 'logic_operation'],
     winCondition: {
       type: 'sensor_threshold',
-      descriptionVi: 'Giữ mặt bàn phẳng (nghiêng trong khoảng -3° đến 3°) trong 2 giây và micro:bit hiện ✓.',
+      descriptionVi: 'Khi bàn nghiêng, micro:bit không hiện ✓; giữ mặt bàn phẳng (nghiêng trong khoảng -3° đến 3°) trong 2 giây thì micro:bit hiện ✓.',
       targetMetric: 'level_ok',
       operator: '==',
       targetValue: 1,
