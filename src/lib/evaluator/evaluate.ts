@@ -36,7 +36,7 @@ const TOKEN_LABEL_VI: Record<string, string> = {
   ONE_FINGER_RIGHT: "Giơ 1 ngón: Rẽ phải",
   RADAR_LEFT_END: "Radar quét tới mép trái (0°)",
   RADAR_RIGHT_END: "Radar quét tới mép phải (180°)",
-  RADAR_TARGET_LOCKED: "Thấy vật lạ < 30 cm: đèn đỏ",
+  RADAR_TARGET_LOCKED: "Thấy vật lạ < 30 cm: đèn hiện ✕",
   HAND_NEAR: "Bàn tay đến gần (< 10 cm)",
   CAM_PUSH: "Cam đẩy kẹo ra hết hành trình",
   CANDY_DROPPED: "Một viên kẹo rơi xuống khay",

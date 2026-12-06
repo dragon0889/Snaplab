@@ -120,7 +120,7 @@ export function TempAlarmSim({
           <div className="flex items-center gap-4 rounded-2xl bg-white/80 p-3">
             <div className="flex flex-col items-center gap-1 text-xs font-bold">
               <span className="h-8 w-8 rounded-full border-4 border-ink/70" style={{ background: ledColor }} />
-              Đèn RGB
+              Đèn tín hiệu
             </div>
             <div className="flex flex-col items-center gap-1 text-xs font-bold">
               {buzzing ? <Bell className="h-8 w-8 text-coral" aria-hidden /> : <BellOff className="h-8 w-8 text-ink/40" aria-hidden />}
