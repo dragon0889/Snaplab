@@ -31,7 +31,7 @@ export function HardwareConnectionBar({
         </Button>
       ) : (
         <Button variant="solid" onClick={onConnectClick}>
-          <Plug className="h-4 w-4" aria-hidden /> Kết nối xe
+          <Plug className="h-4 w-4" aria-hidden /> Kết nối micro:bit
         </Button>
       )}
       <Button variant="soft" size="icon-lg" onClick={onOpenSettings} aria-label="Cài đặt">

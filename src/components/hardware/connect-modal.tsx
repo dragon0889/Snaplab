@@ -55,7 +55,7 @@ export function ConnectModal({
         <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-lg -translate-x-1/2 -translate-y-1/2 rounded-2xl bg-white p-6 shadow-xl">
           <div className="flex items-start justify-between">
             <div>
-              <Dialog.Title className="text-xl font-extrabold">Kết nối mạch của con</Dialog.Title>
+              <Dialog.Title className="text-xl font-extrabold">Kết nối micro:bit của con</Dialog.Title>
               <Dialog.Description className="mt-1 text-ink/70">
                 Cắm cáp USB rồi chọn cách kết nối nhé!
               </Dialog.Description>
