@@ -1,0 +1,179 @@
+import { describe, expect, it } from "vitest";
+import { SNAPLAB_CURRICULUM, getLessonById } from "@/lib/lessons-data/curriculum";
+import {
+  DEFAULT_KIT,
+  enabledKits,
+  isKitVisible,
+  isSuperkitEnabled,
+  kitFilterOptions,
+  nextLessonInKit,
+  parseKitFilter,
+  visibleLessons,
+  type KitId,
+} from "@/lib/lessons-data/kits";
+import { stepStatus, type StepProgress } from "@/lib/lesson-steps";
+
+const OFF = enabledKits(false);
+const ON = enabledKits(true);
+
+const lesson = (id: string, kit: KitId) => ({ id, kit });
+const SAMPLE = [lesson("a", "snaplab"), lesson("sk-1", "yahboom-superkit"), lesson("b", "snaplab"), lesson("sk-2", "yahboom-superkit")];
+
+describe("which kits are enabled", () => {
+  it("shows only the default kit while the flag is off", () => {
+    expect(OFF).toEqual(["snaplab"]);
+  });
+
+  it("adds the Super Kit when the flag is on, after the default kit", () => {
+    expect(ON).toEqual(["snaplab", "yahboom-superkit"]);
+  });
+
+  it("reads NEXT_PUBLIC_ENABLE_SUPERKIT: only the exact value 1 turns it on", () => {
+    const original = process.env.NEXT_PUBLIC_ENABLE_SUPERKIT;
+    try {
+      for (const [value, expected] of [["1", true], ["0", false], ["true", false], ["", false], [undefined, false]] as const) {
+        if (value === undefined) delete process.env.NEXT_PUBLIC_ENABLE_SUPERKIT;
+        else process.env.NEXT_PUBLIC_ENABLE_SUPERKIT = value;
+        expect(isSuperkitEnabled(), String(value)).toBe(expected);
+        expect(enabledKits().includes("yahboom-superkit"), String(value)).toBe(expected);
+      }
+    } finally {
+      if (original === undefined) delete process.env.NEXT_PUBLIC_ENABLE_SUPERKIT;
+      else process.env.NEXT_PUBLIC_ENABLE_SUPERKIT = original;
+    }
+  });
+});
+
+describe("parseKitFilter reads ?kit=", () => {
+  it("accepts an enabled kit", () => {
+    expect(parseKitFilter("yahboom-superkit", ON)).toBe("yahboom-superkit");
+    expect(parseKitFilter("snaplab", ON)).toBe("snaplab");
+  });
+
+  it("ignores unknown values and means 'all' (null)", () => {
+    for (const value of ["nope", "", undefined, null]) expect(parseKitFilter(value, ON)).toBeNull();
+  });
+
+  it("a kit that is switched off cannot be selected through the URL", () => {
+    expect(parseKitFilter("yahboom-superkit", OFF)).toBeNull();
+  });
+
+  it("takes the first value when the parameter is repeated", () => {
+    expect(parseKitFilter(["snaplab", "yahboom-superkit"], ON)).toBe("snaplab");
+  });
+});
+
+describe("visibleLessons", () => {
+  const ids = (lessons: { id: string }[]) => lessons.map((l) => l.id);
+
+  it("hides Super Kit lessons while the flag is off, keeping the order", () => {
+    expect(ids(visibleLessons(SAMPLE, OFF))).toEqual(["a", "b"]);
+  });
+
+  it("shows every lesson when the flag is on and no filter is chosen", () => {
+    expect(ids(visibleLessons(SAMPLE, ON))).toEqual(["a", "sk-1", "b", "sk-2"]);
+  });
+
+  it("narrows to one kit when the flag is on", () => {
+    expect(ids(visibleLessons(SAMPLE, ON, "yahboom-superkit"))).toEqual(["sk-1", "sk-2"]);
+    expect(ids(visibleLessons(SAMPLE, ON, "snaplab"))).toEqual(["a", "b"]);
+  });
+
+  it("never leaks a hidden kit through the filter", () => {
+    expect(visibleLessons(SAMPLE, OFF, "yahboom-superkit")).toEqual([]);
+  });
+});
+
+describe("kitFilterOptions (the chips above the list)", () => {
+  it("has no chips at all while there is only one kit, so a student never sees the Super Kit", () => {
+    expect(kitFilterOptions(OFF, null)).toEqual([]);
+  });
+
+  it("offers 'Tất cả' plus every enabled kit when the flag is on", () => {
+    const options = kitFilterOptions(ON, null);
+    expect(options.map((o) => o.label)).toEqual(["Tất cả", "SnapLab", "Super Kit"]);
+    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=snaplab", "/lessons?kit=yahboom-superkit"]);
+  });
+
+  it("marks exactly the active chip", () => {
+    expect(kitFilterOptions(ON, null).map((o) => o.active)).toEqual([true, false, false]);
+    expect(kitFilterOptions(ON, "yahboom-superkit").map((o) => o.active)).toEqual([false, false, true]);
+  });
+
+  it("every href round-trips through parseKitFilter", () => {
+    for (const option of kitFilterOptions(ON, null)) {
+      const value = new URL(option.href, "http://x").searchParams.get("kit");
+      expect(parseKitFilter(value, ON)).toBe(option.kit);
+    }
+  });
+});
+
+describe("nextLessonInKit (the 'Bài tiếp' button)", () => {
+  it("stays inside the kit: the next SnapLab lesson skips Super Kit lessons in between", () => {
+    expect(nextLessonInKit(SAMPLE, SAMPLE[0], ON)?.id).toBe("b");
+    expect(nextLessonInKit(SAMPLE, SAMPLE[1], ON)?.id).toBe("sk-2");
+  });
+
+  it("is null at the end of a kit", () => {
+    expect(nextLessonInKit(SAMPLE, SAMPLE[2], ON)).toBeNull();
+    expect(nextLessonInKit(SAMPLE, SAMPLE[3], ON)).toBeNull();
+  });
+
+  it("is null for a lesson of a kit that is switched off", () => {
+    expect(nextLessonInKit(SAMPLE, SAMPLE[1], OFF)).toBeNull();
+  });
+});
+
+describe("the real curriculum", () => {
+  it("lessons 1-20 are all 'snaplab' and nothing else is", () => {
+    const snaplab = SNAPLAB_CURRICULUM.filter((l) => l.kit === DEFAULT_KIT);
+    // The array is grouped by level, so lessons 16 and 17 sit after lesson 9: compare as a set.
+    expect(snaplab.map((l) => l.id).sort()).toEqual(Array.from({ length: 20 }, (_, i) => `lesson-${String(i + 1).padStart(2, "0")}`));
+    expect(SNAPLAB_CURRICULUM.filter((l) => l.kit !== DEFAULT_KIT).map((l) => l.id)).toEqual(["superkit-pretty-car"]);
+  });
+
+  it("with the flag off, students see exactly lessons 1-20 and the Super Kit lesson is not found", () => {
+    const visible = visibleLessons(SNAPLAB_CURRICULUM, OFF);
+    expect(visible).toHaveLength(20);
+    expect(visible.some((l) => l.id === "superkit-pretty-car")).toBe(false);
+    const draft = getLessonById("superkit-pretty-car")!;
+    expect(isKitVisible(draft.kit, OFF)).toBe(false);
+    expect(isKitVisible(draft.kit, ON)).toBe(true);
+  });
+
+  it("the last SnapLab lesson has no 'Bài tiếp' even though the Super Kit lesson follows it in the array", () => {
+    const last = getLessonById("lesson-20")!;
+    expect(nextLessonInKit(SNAPLAB_CURRICULUM, last, OFF)).toBeNull();
+    expect(nextLessonInKit(SNAPLAB_CURRICULUM, last, ON)).toBeNull();
+  });
+});
+
+describe("the draft lesson superkit-pretty-car", () => {
+  const draft = getLessonById("superkit-pretty-car")!;
+  const nothing: StepProgress = {
+    visited: new Set(["intro", "lego3d", "wiring", "blockly", "sim"]),
+    legoStepReached: 99,
+    wiringConfirmed: true,
+    blockCount: 9,
+    blocksChecked: true,
+    completed: true,
+  };
+
+  it("is a Super Kit draft with the 10 build steps of the manual", () => {
+    expect(draft.kit).toBe("yahboom-superkit");
+    expect(draft.draft).toBe(true);
+    expect(draft.legoStepCount).toBe(10);
+  });
+
+  it("every step except 'Hiểu' is 'Sắp có' and can never be ticked, whatever the student does", () => {
+    for (const step of ["lego3d", "wiring", "blockly", "sim"] as const) {
+      expect(stepStatus(step, draft, nothing), step).toBe("soon");
+    }
+  });
+
+  it("a finished lesson is not a draft: the same lesson without the flag ticks its steps", () => {
+    const real = { ...draft, draft: undefined };
+    expect(stepStatus("wiring", real, nothing)).toBe("done");
+    expect(stepStatus("sim", real, nothing)).toBe("done");
+  });
+});

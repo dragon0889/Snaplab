@@ -37,6 +37,9 @@ export function parseTutorRequest(body: unknown): TutorRequest | null {
   const tab = TABS.includes(s.tab as WorkspaceTab) ? (s.tab as WorkspaceTab) : null;
   if (!tab || typeof s.lessonId !== "string" || !getLessonById(s.lessonId)) return null;
 
+  const lesson = getLessonById(s.lessonId)!;
+  const mistake =
+    typeof s.mistake === "string" && lesson.aiTutor.commonMistakes.some((m) => m.conditionCode === s.mistake) ? s.mistake : undefined;
   const sim = s.sim as Record<string, unknown> | null | undefined;
   const outcome: SimOutcome | null = sim?.outcome === "passed" || sim?.outcome === "crashed" ? sim.outcome : null;
   const state: LessonState = {
@@ -48,6 +51,7 @@ export function parseTutorRequest(body: unknown): TutorRequest | null {
     blocks: parseBlocks(s.blocks),
     completed: s.completed === true,
     progress: num(s.progress, 0, 1) ?? 0,
+    mistake,
   };
   const message = typeof b.message === "string" ? b.message.slice(0, 300).trim() : undefined;
   return { trigger: b.trigger, state, message: message || undefined, attempt: num(b.attempt, 0, 50) ?? 0 };

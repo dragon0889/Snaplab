@@ -168,6 +168,14 @@ const BUILTIN_TOOLBOX: Record<string, { label: string; extra?: Record<string, un
   procedures_defnoreturn: { label: "Định nghĩa hàm" },
 };
 
+/**
+ * Flyout overrides for one lesson: the same block type, but pre-shaped for the exercise.
+ * Lesson 20 needs a three-way split by distance, so its "if" comes with one "else if" and an "else".
+ */
+const LESSON_BLOCK_PRESETS: Record<string, Record<string, Record<string, unknown>>> = {
+  "lesson-20": { controls_if: { extraState: { elseIfCount: 1, hasElse: true } } },
+};
+
 export const BLOCK_LABELS: Record<string, string> = {
   ...Object.fromEntries(Object.entries(CUSTOM_BLOCKS).map(([k, v]) => [k, v.label])),
   ...Object.fromEntries(Object.entries(BUILTIN_TOOLBOX).map(([k, v]) => [k, v.label])),
@@ -189,11 +197,16 @@ export function registerSnapLabBlocks() {
 }
 
 /** Builds the flyout from a lesson's `defaultBlocklyBlocks`. Unknown ids are skipped. */
-export function buildToolbox(blockTypes: string[], procedureNames: string[] = []): Blockly.utils.toolbox.ToolboxDefinition {
+export function buildToolbox(
+  blockTypes: string[],
+  procedureNames: string[] = [],
+  lessonId?: string,
+): Blockly.utils.toolbox.ToolboxDefinition {
   const contents: Record<string, unknown>[] = [];
+  const presets = (lessonId && LESSON_BLOCK_PRESETS[lessonId]) || {};
   for (const type of blockTypes) {
-    if (CUSTOM_BLOCKS[type]) contents.push({ kind: "block", type, ...CUSTOM_BLOCKS[type].toolbox });
-    else if (BUILTIN_TOOLBOX[type]) contents.push({ kind: "block", type, ...BUILTIN_TOOLBOX[type].extra });
+    if (CUSTOM_BLOCKS[type]) contents.push({ kind: "block", type, ...CUSTOM_BLOCKS[type].toolbox, ...presets[type] });
+    else if (BUILTIN_TOOLBOX[type]) contents.push({ kind: "block", type, ...BUILTIN_TOOLBOX[type].extra, ...presets[type] });
   }
   // A call block is offered for every function the student has defined.
   for (const name of procedureNames) {

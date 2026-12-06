@@ -57,6 +57,11 @@ export function ProgressCard({ evaluation, onReset }: { evaluation: UseLessonEva
       )}
 
       <p className="mt-3 text-xs text-ink-soft">{completed ? "Con có thể thử lại để luyện tập thêm nhé!" : result.messageVi}</p>
+      {!completed && evaluation.hintVi && (
+        <p role="status" className="mt-2 rounded-control border border-line bg-surface p-3 text-sm font-bold">
+          {evaluation.hintVi}
+        </p>
+      )}
       {completed && (
         <button
           onClick={onReset ?? resetCompletion}

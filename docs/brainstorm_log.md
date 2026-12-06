@@ -13,3 +13,5 @@
 - Lỗi thường gặp: lệnh tay được xét sau cảm biến nên đè lệnh dừng; sim nhắc khi xe vẫn tiến sát vật cản.
 
 Ghi chú: bước Brainstorm/Review do chính trợ lý thực hiện trực tiếp (không dùng subagent) theo yêu cầu "thêm lesson 18, 19".
+
+- 2026-11-23: lesson-20 đổi pinInfo buzzer micro:bit thành loa tích hợp V2 (không dùng P0 vì trùng Trig siêu âm PH2.0-1). Cần sửa đồng bộ pinInfo buzzer micro:bit ở bài 5 và bài 12. micro:bit V1 không có loa, bài 1/2/3/5/12/18 cần quyết định chung.

@@ -18,6 +18,7 @@ import { emptyLessonState, type LessonState, type SimTelemetry, type WorkspaceTa
 import { useLessonEvaluator } from "@/hooks/use-lesson-evaluator";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
+import { DEFAULT_KIT, KIT_LABEL, enabledKits, nextLessonInKit } from "@/lib/lessons-data/kits";
 import { getSteps, parseStep, stepStatus, type StepProgress } from "@/lib/lesson-steps";
 import { CompletionCard } from "./completion-card";
 import { LessonStage } from "./lesson-stage";
@@ -97,7 +98,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
   }, [lesson.id]);
   const clearSimFrames = useCallback(() => setSimFrames([]), []);
   const history = useMemo(() => (hw.status === "connected" ? hw.history : simFrames), [hw.status, hw.history, simFrames]);
-  const evaluation = useLessonEvaluator(lesson.winCondition, history, { lessonId: lesson.id });
+  const evaluation = useLessonEvaluator(lesson.winCondition, history, { lessonId: lesson.id, hints: lesson.aiTutor.commonMistakes });
 
   // Lesson passed: let the result show for a moment, stop the program, then congratulate.
   const [showDone, setShowDone] = useState(false);
@@ -136,6 +137,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
     hardwareConnected: hw.status === "connected",
     completed: evaluation.completed,
     progress: evaluation.completed ? 1 : evaluation.result.progress,
+    mistake: evaluation.completed ? undefined : evaluation.result.mistakeCode,
   };
 
   const onConnectClick = () => {
@@ -171,8 +173,8 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
     setTutorUnread(false);
   };
 
-  const lessonIndex = SNAPLAB_CURRICULUM.findIndex((l) => l.id === lesson.id);
-  const nextLesson = SNAPLAB_CURRICULUM[lessonIndex + 1] ?? null;
+  // "Bài tiếp" stays inside the lesson's own kit, and never leads to a kit that is switched off.
+  const nextLesson = nextLessonInKit(SNAPLAB_CURRICULUM, lesson, enabledKits());
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
@@ -185,7 +187,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
             <span className="font-display text-2xl font-extrabold tracking-tight">SnapLab</span>
           </Link>
           <p className="hidden min-w-0 truncate rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-bold md:block">
-            Bài {lesson.lessonNumber} · {lesson.titleVi}
+            {lesson.kit !== DEFAULT_KIT && `${KIT_LABEL[lesson.kit]} · `}Bài {lesson.lessonNumber} · {lesson.titleVi}
           </p>
         </div>
         <HardwareConnectionBar

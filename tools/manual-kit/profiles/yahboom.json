@@ -1,0 +1,18 @@
+{
+  "description": "Yahboom Building:bit manuals: light-blue parts-list boxes above light-blue framed step panels. Colours measured on the 3248×2480 page images of 1.2 Pretty car (pages 13–15).",
+  "refWidth": 3248,
+  "callout": {
+    "fillColor": [194, 230, 244],
+    "tol": 8,
+    "minW": 150,
+    "minH": 80,
+    "tiles": { "tolBg": 20, "mergeGap": 12, "minTileW": 30, "pad": 6, "maxQtyW": 80 }
+  },
+  "panel": {
+    "borderColor": [165, 217, 237],
+    "tol": 14,
+    "minW": 400,
+    "minH": 300,
+    "rowTol": 60
+  }
+}

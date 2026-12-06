@@ -7,8 +7,8 @@
 export interface BlockNode {
   type: string;
   fields?: Record<string, unknown>;
-  /** Blockly stores a procedure call's target name here. */
-  extraState?: { name?: string };
+  /** Blockly stores a procedure call's target name here, and the shape of a mutated `controls_if`. */
+  extraState?: { name?: string; elseIfCount?: number; hasElse?: boolean };
   inputs?: Record<string, { block?: BlockNode; shadow?: BlockNode }>;
   next?: { block?: BlockNode };
   x?: number;

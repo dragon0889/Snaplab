@@ -47,7 +47,7 @@ export function BlocklyWorkspace({
       // Self-hosted icons (public/blockly-media): the default CDN is slow or blocked on school networks.
       media: "/blockly-media/",
       sounds: false,
-      toolbox: buildToolbox(blockTypes),
+      toolbox: buildToolbox(blockTypes, [], lessonId),
       renderer: "zelos",
       trashcan: true,
       grid: { spacing: 24, length: 2, colour: "#d6e4f5", snap: true },
@@ -73,7 +73,7 @@ export function BlocklyWorkspace({
       const key = names.join("\u0000");
       if (key === procKey) return;
       procKey = key;
-      ws.updateToolbox(buildToolbox(blockTypes, names));
+      ws.updateToolbox(buildToolbox(blockTypes, names, lessonId));
     };
 
     const refresh = () => {

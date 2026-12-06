@@ -1,4 +1,6 @@
 import type { WinCondition } from "@/lib/lessons-data/curriculum";
+import { compare } from "./compare";
+import { evaluateStopInWindow, isStopInWindowCondition } from "./parking";
 import { AGGREGATES, hasField, num, REQUIRED_FIELDS, runSteps, STEP_MACHINES, str, type Row } from "./metrics";
 import type { EvalResult, EvalStep, TelemetryFrame } from "./types";
 
@@ -62,19 +64,7 @@ function toRows(history: TelemetryFrame[]): Row[] {
   return rows;
 }
 
-export function compare(op: WinCondition["operator"], value: number, target: WinCondition["targetValue"]): boolean {
-  if (op === "between" && Array.isArray(target) && typeof target[0] === "number") {
-    return value >= target[0] && value <= (target[1] as number);
-  }
-  if (typeof target !== "number") return false;
-  switch (op) {
-    case ">": return value > target;
-    case ">=": return value >= target;
-    case "<": return value < target;
-    case "==": return value === target;
-    default: return false;
-  }
-}
+export { compare };
 
 function progressOf(op: WinCondition["operator"], value: number, target: WinCondition["targetValue"]): number {
   if (compare(op, value, target)) return 1;
@@ -199,6 +189,8 @@ export function evaluateWinCondition(win: WinCondition, history: TelemetryFrame[
     case "ai_intent_match":
       return evaluateSequence(win, rows);
     case "sensor_threshold":
+      if (isStopInWindowCondition(win, rows)) return evaluateStopInWindow(win, rows);
+      return evaluateNumeric(win, rows);
     case "servo_angle":
     case "hardware_telemetry":
       return evaluateNumeric(win, rows);

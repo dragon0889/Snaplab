@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Box, Clock, FlaskConical } from "lucide-react";
 import { CompletionBadge } from "@/components/interactive/ProgressCard";
-import { getLessonsByLevel, type LessonConfig } from "@/lib/lessons-data/curriculum";
+import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
+import { DEFAULT_KIT, KIT_LABEL, enabledKits, kitFilterOptions, parseKitFilter, visibleLessons } from "@/lib/lessons-data/kits";
 
 export const metadata: Metadata = {
   title: "Bài học · SnapLab",
@@ -27,6 +28,10 @@ function LessonCard({ lesson }: { lesson: LessonConfig }) {
         <span className="flex items-center gap-2 text-sm font-extrabold text-ink/60">
           <span className="grid h-8 w-8 place-items-center rounded-2xl bg-sun text-ink">{lesson.lessonNumber}</span>
           Bài {lesson.lessonNumber}
+          {lesson.kit !== DEFAULT_KIT && (
+            <span className="rounded-full bg-ink/10 px-2 py-0.5 text-xs font-extrabold text-ink/70">{KIT_LABEL[lesson.kit]}</span>
+          )}
+          {lesson.draft && <span className="rounded-full border border-line px-2 py-0.5 text-xs font-bold text-ink-soft">Sắp có</span>}
           <CompletionBadge lessonId={lesson.id} />
         </span>
         <h3 className="text-lg font-extrabold leading-snug">{lesson.titleVi}</h3>
@@ -49,7 +54,12 @@ function LessonCard({ lesson }: { lesson: LessonConfig }) {
   );
 }
 
-export default function LessonsPage() {
+export default async function LessonsPage({ searchParams }: { searchParams: Promise<{ kit?: string | string[] }> }) {
+  const enabled = enabledKits();
+  const activeKit = parseKitFilter((await searchParams).kit, enabled);
+  const lessons = visibleLessons(SNAPLAB_CURRICULUM, enabled, activeKit);
+  const filterOptions = kitFilterOptions(enabled, activeKit);
+
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
       <header className="mb-6 flex items-center gap-3">
@@ -62,17 +72,34 @@ export default function LessonsPage() {
         </div>
       </header>
 
+      {filterOptions.length > 0 && (
+        <nav aria-label="Lọc bài học theo bộ kit" className="mb-6 flex flex-wrap gap-2">
+          {filterOptions.map((option) => (
+            <Link
+              key={option.kit ?? "all"}
+              href={option.href}
+              aria-current={option.active ? "page" : undefined}
+              className={`rounded-full border px-4 py-2 text-sm font-extrabold transition focus-visible:outline-2 focus-visible:outline-sky ${
+                option.active ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:border-ink"
+              }`}
+            >
+              {option.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+
       <div className="flex flex-col gap-8">
         {LEVELS.map((level) => {
-          const lessons = getLessonsByLevel(level);
-          if (lessons.length === 0) return null;
+          const levelLessons = lessons.filter((l) => l.level === level);
+          if (levelLessons.length === 0) return null;
           return (
             <section key={level} aria-labelledby={`level-${level}`}>
               <h2 id={`level-${level}`} className={`mb-3 inline-block rounded-2xl px-4 py-2 text-lg font-extrabold ${LEVEL_COLOR[level]}`}>
-                {lessons[0].levelTitleVi}
+                {levelLessons[0].levelTitleVi}
               </h2>
               <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {lessons.map((l) => (
+                {levelLessons.map((l) => (
                   <LessonCard key={l.id} lesson={l} />
                 ))}
               </ul>

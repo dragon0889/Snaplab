@@ -22,4 +22,6 @@ export interface EvalResult {
   measurable: boolean;
   /** Short Vietnamese status line for the student. */
   messageVi: string;
+  /** A `commonMistakes[].conditionCode` the telemetry shows right now (e.g. "COLLISION"); the UI turns it into a hint. */
+  mistakeCode?: string;
 }

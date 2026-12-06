@@ -15,3 +15,7 @@ shots/
 
 # Official LDraw parts library (large, downloaded by the designer; see docs/ldraw-pipeline.md)
 vendor/ldraw/
+work/
+assets-src/manuals/*/
+# Third-party bundle, 147 MB (over the GitHub 100 MB file limit)
+vendor/complete.zip

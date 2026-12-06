@@ -57,7 +57,13 @@ export function StepPanel({
         <p className="flex items-center gap-1.5 text-xs font-medium text-ink-soft">
           <Clock className="h-3.5 w-3.5" aria-hidden /> Bài {lesson.lessonNumber} · khoảng {lesson.estimatedMinutes} phút
         </p>
-        <ProgressCard evaluation={evaluation} onReset={onReset} />
+        {lesson.draft ? (
+          <p className="rounded-2xl border border-dashed border-line px-4 py-3 text-sm font-bold text-ink-soft">
+            Bài này đang được chuẩn bị. Con quay lại sau nhé!
+          </p>
+        ) : (
+          <ProgressCard evaluation={evaluation} onReset={onReset} />
+        )}
       </section>
 
       {step.id === "wiring" && (

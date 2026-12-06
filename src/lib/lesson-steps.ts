@@ -63,7 +63,13 @@ export interface StepProgress {
 /** `soon`: the step exists but its content does not yet, so it can never be ticked. */
 export type StepStatus = "done" | "todo" | "soon";
 
-export function stepStatus(step: WorkspaceTab, lesson: Pick<LessonConfig, "id" | "legoStepCount" | "assembly">, p: StepProgress): StepStatus {
+export function stepStatus(
+  step: WorkspaceTab,
+  lesson: Pick<LessonConfig, "id" | "legoStepCount" | "assembly"> & { draft?: boolean },
+  p: StepProgress,
+): StepStatus {
+  // A draft lesson has nothing to wire, program or simulate yet: those steps are placeholders and never tick.
+  if (lesson.draft && (step === "wiring" || step === "blockly" || step === "sim")) return "soon";
   switch (step) {
     case "intro":
       return p.visited.has("intro") ? "done" : "todo";

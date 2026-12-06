@@ -4,6 +4,11 @@
  * Hardware compatibility: SnapLab PH2.0 Shield (ESP32-C3/S3 & BBC micro:bit V1/V2)
  */
 
+import type { ArenaId, Pose } from '@/lib/rover/types';
+import type { KitId } from '@/lib/lessons-data/kits';
+
+export type { KitId };
+
 export type HardwarePortType =
   | 'PH2.0-1'
   | 'PH2.0-2'
@@ -46,7 +51,17 @@ export type SimulationType =
   | 'matter-2d'
   | 'r3f-3d'
   | 'ai-vision'
-  | 'ai-speech';
+  | 'ai-speech'
+  | 'rover-arena';
+
+/** An extra requirement next to the main win condition (e.g. a metric only the simulator can measure). */
+export interface SecondaryWinCondition {
+  targetMetric: string;
+  operator: '>' | '>=' | '<' | '==' | 'between';
+  targetValue: number | [number, number];
+  /** `sim-only`: real boards cannot report this metric, so it is skipped when the frames come from hardware. */
+  measurable: 'both' | 'sim-only';
+}
 
 export interface WinCondition {
   type:
@@ -60,6 +75,21 @@ export interface WinCondition {
   operator: '>' | '>=' | '<' | '==' | 'between' | 'sequence';
   targetValue: number | [number, number] | string[];
   holdDurationMs?: number;
+  secondary?: SecondaryWinCondition;
+}
+
+/** Setup of a Rover Arena lesson (`simulationType: 'rover-arena'`). Lengths are in cm. */
+export interface RoverLessonConfig {
+  arena: ArenaId;
+  /** Overrides the arena's default start pose. */
+  start?: Pose;
+  showSonarBeam: boolean;
+  /** The ultrasonic head sits on SERVO-1 and can be turned by the program. */
+  sensorOnServo: boolean;
+  /** Draw the arena's goal zones (default true). */
+  showGoals?: boolean;
+  /** Parking window as distances [min, max] between the nose sensor and the wall: drawn as a painted line. */
+  parkWindowCm?: [number, number];
 }
 
 export interface CommonMistakeHint {
@@ -84,6 +114,13 @@ export interface AssemblyConfig {
 export interface LessonConfig {
   id: string;
   lessonNumber: number;
+  /** The hardware kit the lesson is built for. Lessons 1-20 are "snaplab"; Super Kit lessons stay hidden unless NEXT_PUBLIC_ENABLE_SUPERKIT=1. */
+  kit: KitId;
+  /**
+   * A lesson whose wiring, programming and simulation do not exist yet: those steps show "Sắp có" and can never be ticked.
+   * Remove the flag once the lesson is real.
+   */
+  draft?: boolean;
   level: 1 | 2 | 3 | 4;
   levelTitleVi: string;
   titleVi: string;
@@ -91,6 +128,8 @@ export interface LessonConfig {
   estimatedMinutes: number;
   steamConceptsVi: string[];
   simulationType: SimulationType;
+  /** Required when `simulationType` is `'rover-arena'`: rover lessons are data, they have no `LessonXXSim.tsx`. */
+  rover?: RoverLessonConfig;
   requiresLegoAssembly: boolean;
   legoStepCount?: number;
   /** Present once the lesson has an LDraw build model; until then the 3D step is "coming soon". */
@@ -168,6 +207,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-01',
     lessonNumber: 1,
+    kit: 'snaplab',
     level: 1,
     levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
     titleVi: 'Đèn tín hiệu giao thông thông minh',
@@ -219,6 +259,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-02',
     lessonNumber: 2,
+    kit: 'snaplab',
     level: 1,
     levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
     titleVi: 'Nhạc cụ ánh sáng (Theremin Mini)',
@@ -270,6 +311,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-03',
     lessonNumber: 3,
+    kit: 'snaplab',
     level: 1,
     levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
     titleVi: 'Trạm cảnh báo nhiệt độ thông minh',
@@ -328,6 +370,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-04',
     lessonNumber: 4,
+    kit: 'snaplab',
     level: 1,
     levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
     titleVi: 'Thước đo siêu âm kỹ thuật số',
@@ -376,6 +419,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-05',
     lessonNumber: 5,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Trạm thu phí không dừng (Smart Barrier)',
@@ -435,6 +479,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-06',
     lessonNumber: 6,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Thùng rác thông minh tự mở nắp',
@@ -483,6 +528,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-07',
     lessonNumber: 7,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Cánh tay Robot gắp vật 2 bậc tự do',
@@ -531,6 +577,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-08',
     lessonNumber: 8,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Quạt thông minh tự điều tốc & Đảo gió',
@@ -586,6 +633,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-09',
     lessonNumber: 9,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Rèm cửa tự động đón nắng',
@@ -634,6 +682,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-16',
     lessonNumber: 16,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Radar canh gác xoay quét',
@@ -704,6 +753,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-17',
     lessonNumber: 17,
+    kit: 'snaplab',
     level: 2,
     levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
     titleVi: 'Máy phát kẹo bằng cơ cấu cam',
@@ -770,6 +820,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-10',
     lessonNumber: 10,
+    kit: 'snaplab',
     level: 3,
     levelTitleVi: 'Cấp độ 3: Robotics & Xe tự hành',
     titleVi: 'Xe điều khiển qua trình duyệt (Web Gamepad)',
@@ -818,6 +869,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-11',
     lessonNumber: 11,
+    kit: 'snaplab',
     level: 3,
     levelTitleVi: 'Cấp độ 3: Robotics & Xe tự hành',
     titleVi: 'Xe tự hành tránh vật cản',
@@ -873,6 +925,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-12',
     lessonNumber: 12,
+    kit: 'snaplab',
     level: 3,
     levelTitleVi: 'Cấp độ 3: Robotics & Xe tự hành',
     titleVi: 'Robot thú cưng bám theo chủ',
@@ -935,6 +988,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-13',
     lessonNumber: 13,
+    kit: 'snaplab',
     level: 3,
     levelTitleVi: 'Cấp độ 3: Robotics & Xe tự hành',
     titleVi: 'Xe ủi dọn đường thông minh',
@@ -1001,6 +1055,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-14',
     lessonNumber: 14,
+    kit: 'snaplab',
     level: 4,
     levelTitleVi: 'Cấp độ 4: Trí tuệ Nhân tạo (AI + Phần cứng)',
     titleVi: 'Điều khiển Robot bằng Cử chỉ tay (Computer Vision)',
@@ -1056,6 +1111,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-15',
     lessonNumber: 15,
+    kit: 'snaplab',
     level: 4,
     levelTitleVi: 'Cấp độ 4: Trí tuệ Nhân tạo (AI + Phần cứng)',
     titleVi: 'Ngôi nhà thông minh điều khiển Giọng nói Tiếng Việt',
@@ -1118,6 +1174,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-18',
     lessonNumber: 18,
+    kit: 'snaplab',
     level: 4,
     levelTitleVi: 'Cấp độ 4: Trí tuệ Nhân tạo (AI + Phần cứng)',
     titleVi: 'Trạm thời tiết mini cảnh báo nắng nóng',
@@ -1182,6 +1239,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
   {
     id: 'lesson-19',
     lessonNumber: 19,
+    kit: 'snaplab',
     level: 4,
     levelTitleVi: 'Cấp độ 4: Trí tuệ Nhân tạo (AI + Phần cứng)',
     titleVi: 'Xe Robot an toàn: Cử chỉ tay + Tự phanh',
@@ -1246,6 +1304,156 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
           hintVi: 'Xe vẫn đâm vào vật cản vì lệnh tay được xét trước cảm biến! Con thử nghĩ xem điều kiện nào cần được kiểm tra đầu tiên để xe an toàn nhé.',
         },
       ],
+    },
+  },
+  {
+    id: 'lesson-20',
+    lessonNumber: 20,
+    kit: 'snaplab',
+    level: 3,
+    levelTitleVi: 'Cấp độ 3: Robotics & Xe tự hành',
+    titleVi: 'Cảm biến đỗ xe: bíp nhanh dần',
+    subtitleVi: 'Lập trình xe tiến vào gara: càng gần tường xe càng chạy chậm và còi càng kêu dồn dập, rồi dừng đúng vạch',
+    estimatedMinutes: 40,
+    steamConceptsVi: [
+      'Phản hồi tỉ lệ (càng gần càng chậm)',
+      'Chia mức theo khoảng cách (Nếu / Nếu không nếu / Ngược lại)',
+      'Xe cần thời gian để dừng: độ trễ giữa đo và phản ứng',
+    ],
+    simulationType: 'rover-arena',
+    rover: {
+      arena: 'straight-wall',
+      start: { x: 90, y: 30, headingDeg: 0 },
+      showSonarBeam: true,
+      sensorOnServo: false,
+      showGoals: false,
+      parkWindowCm: [6, 14],
+    },
+    requiresLegoAssembly: true,
+    legoStepCount: 6,
+    hardwarePorts: [
+      {
+        port: 'MOTOR-A',
+        component: 'dc_motor_tt',
+        labelVi: 'Động cơ Bánh Trái',
+        cableType: 'Motor-2Pin',
+        pinInfo: { esp32: 'GPIO 18 (IN1), GPIO 19 (IN2)', microbit: 'I2C Motor Driver CH-A' },
+      },
+      {
+        port: 'MOTOR-B',
+        component: 'dc_motor_tt',
+        labelVi: 'Động cơ Bánh Phải',
+        cableType: 'Motor-2Pin',
+        pinInfo: { esp32: 'GPIO 20 (IN3), GPIO 21 (IN4)', microbit: 'I2C Motor Driver CH-B' },
+      },
+      {
+        port: 'PH2.0-1',
+        component: 'ultrasonic_hcsr04p',
+        labelVi: 'Mắt siêu âm gắn mũi xe, nhìn thẳng vào tường gara',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { esp32: 'GPIO 4 (Trig/D1), GPIO 5 (Echo/D2)', microbit: 'P0 (Trig), P1 (Echo)' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_buzzer',
+        labelVi: 'Còi báo khoảng cách (bíp dày dần khi lại gần tường)',
+        cableType: 'Built-in',
+        pinInfo: { esp32: 'GPIO 12 (PWM)', microbit: 'Loa tích hợp micro:bit V2 (không dùng chân P0 của cổng PH2.0-1)' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_rgb',
+        labelVi: 'Đèn LED RGB: xanh lá khi đã đỗ đúng vạch',
+        cableType: 'Built-in',
+        pinInfo: { esp32: 'GPIO 48 (WS2812)', microbit: '5x5 LED Matrix' },
+      },
+    ],
+    defaultBlocklyBlocks: [
+      'controls_whileUntil',
+      'snaplab_read_ultrasonic_cm',
+      'controls_if',
+      'logic_compare',
+      'snaplab_set_dc_motor_speed',
+      'snaplab_drive_motors',
+      'snaplab_play_beep',
+      'snaplab_wait_ms',
+      'snaplab_set_rgb',
+    ],
+    winCondition: {
+      type: 'sensor_threshold',
+      descriptionVi:
+        'Xe tiến vào gara rồi dừng hẳn, mũi xe cách tường 6–14 cm và giữ yên 1,5 giây. Trên mô phỏng, xe còn phải đổi tốc độ ít nhất 2 lần và không đâm tường.',
+      targetMetric: 'ultrasonic_cm',
+      operator: 'between',
+      targetValue: [6, 14],
+      holdDurationMs: 1500,
+      secondary: {
+        targetMetric: 'distinct_motor_speeds_before_stop',
+        operator: '>=',
+        targetValue: 2,
+        measurable: 'sim-only',
+      },
+    },
+    aiTutor: {
+      initialGreetingVi: 'Chào tài xế nhí! Hãy bấm chạy thử xe và lắng nghe tiếng còi: khi xe lại gần tường, tiếng bíp thay đổi thế nào nhỉ?',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI của SnapLab hướng dẫn học sinh 7-14 tuổi làm Bài 20: Cảm biến đỗ xe. Mục tiêu: học sinh tự khám phá rằng xe nên chạy chậm dần và còi bíp dày dần khi tiến sát tường, và xe cần một chút quãng đường để dừng sau khi phát hiện. Chỉ trả lời bằng tiếng Việt, tối đa 2 câu, mỗi lần chỉ một câu hỏi gợi mở. TUYỆT ĐỐI không nói ra các con số ngưỡng khoảng cách (mốc đổi mức, mốc dừng), không nói giá trị tốc độ cụ thể, không viết hộ chương trình hay chỉ tên khối lệnh cần dùng. Khi học sinh sai, hãy hỏi về hậu quả quan sát được (xe đâm tường, dừng quá xa, chạy một tốc độ suốt) để các em tự sửa. Dùng từ "khối lắp ghép" thay cho tên hãng đồ chơi. Giọng điệu thân thiện, khích lệ.',
+      commonMistakes: [
+        {
+          conditionCode: 'COLLISION',
+          hintVi: 'Xe chạm vào tường rồi! Theo con, lúc còn gần tường xe đang chạy nhanh hay chậm, và xe có kịp dừng không?',
+        },
+        {
+          conditionCode: 'PARKED_TOO_FAR',
+          hintVi: 'Xe đã dừng hẳn nhưng mũi xe vẫn còn cách tường khá xa! Con đang cho xe dừng khi mắt siêu âm đọc được mấy cm, và vạch đỗ nằm ở đâu?',
+        },
+        {
+          conditionCode: 'PARKED_TOO_CLOSE',
+          hintVi: 'Xe đã dừng rất sát tường! Theo con, lúc xe dừng mắt siêu âm đang đọc mấy cm, và mũi xe đang ở đâu so với vạch đỗ?',
+        },
+        {
+          conditionCode: 'SINGLE_SPEED_APPROACH',
+          hintVi: 'Theo con, tốc độ của xe nên thay đổi thế nào giữa lúc còn xa và lúc đã gần tường?',
+        },
+      ],
+    },
+  },
+
+  // ---------------------------------------------------------------------------------------------
+  // Super Kit (Yahboom Building:bit + Super:bit board). Hidden unless NEXT_PUBLIC_ENABLE_SUPERKIT=1.
+  // See docs/kits/yahboom-superkit.md and docs/kits/yahboom-superkit-design.md.
+  // ---------------------------------------------------------------------------------------------
+  {
+    id: 'superkit-pretty-car',
+    lessonNumber: 1,
+    kit: 'yahboom-superkit',
+    draft: true,
+    level: 3,
+    levelTitleVi: 'Cấp độ 3: Robotics & Xe tự hành',
+    titleVi: 'Xe Pretty car: chạy hình vuông',
+    subtitleVi: 'Lắp chiếc xe hai bánh từ bộ Super Kit, rồi lập trình cho xe chạy một vòng hình vuông và dừng lại',
+    estimatedMinutes: 40,
+    steamConceptsVi: ['Hai động cơ điều khiển hai bánh', 'Chạy thẳng và rẽ', 'Chuỗi lệnh lặp lại'],
+    // No `rover` config yet: the simulation step shows "Sắp có" until the Super Kit hardware layer exists.
+    simulationType: 'rover-arena',
+    requiresLegoAssembly: true,
+    // 10 build steps in the maker's manual (work/pretty-car); the 3D model is not packed yet.
+    legoStepCount: 10,
+    hardwarePorts: [],
+    defaultBlocklyBlocks: [],
+    winCondition: {
+      type: 'sequence_complete',
+      descriptionVi:
+        'Xe chạy thẳng, rẽ trái ba lần theo hình vuông rồi dừng hẳn.',
+      targetMetric: 'drive',
+      operator: 'sequence',
+      targetValue: ['FORWARD', 'LEFT', 'FORWARD', 'LEFT', 'FORWARD', 'LEFT', 'FORWARD', 'STOP'],
+    },
+    aiTutor: {
+      initialGreetingVi: 'Chào bạn nhỏ! Bài này đang được chuẩn bị. Trong lúc chờ, con thử đoán xem xe hai bánh rẽ trái bằng cách nào nhé?',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI của SnapLab hướng dẫn học sinh 7-14 tuổi làm bài xe Pretty car của bộ Super Kit (bài đang được chuẩn bị). Chỉ trả lời bằng tiếng Việt, tối đa 2 câu, mỗi lần một câu hỏi gợi mở. Không viết hộ chương trình và không nói tên khối lệnh. Dùng từ "khối lắp ghép" thay cho tên hãng đồ chơi.',
+      commonMistakes: [],
     },
   },
 ];

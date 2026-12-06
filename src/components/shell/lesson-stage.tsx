@@ -24,6 +24,7 @@ import { Lesson16Sim } from "@/components/simulations/Lesson16Sim";
 import { Lesson17Sim } from "@/components/simulations/Lesson17Sim";
 import { Lesson18Sim } from "@/components/simulations/Lesson18Sim";
 import { Lesson19Sim } from "@/components/simulations/Lesson19Sim";
+import { RoverArenaSim } from "@/components/simulations/RoverArenaSim";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { usesLegacyViewer } from "@/lib/lesson-steps";
 import type { ComponentType } from "react";
@@ -58,6 +59,7 @@ const SIM_LABEL: Record<SimulationType, string> = {
   "r3f-3d": "Mô phỏng 3D",
   "ai-vision": "Mô phỏng thị giác máy tính",
   "ai-speech": "Mô phỏng giọng nói",
+  "rover-arena": "Mô phỏng xe robot",
 };
 
 const STEP_SCENE_LABEL: Partial<Record<WorkspaceTab, string>> = {
@@ -122,7 +124,7 @@ const BLOCK_SIMS: Record<string, { type: SimulationType; Component: ComponentTyp
 };
 
 /** Simulations already rebuilt on `ViewportChrome` (they draw their own stage). The rest are wrapped for now. */
-const OWN_CHROME = new Set(["lesson-11"]);
+const OWN_CHROME = new Set(["lesson-04", "lesson-11"]);
 
 /** Only Lesson 5 has a dedicated simulation (the barrier) so far. */
 const HAS_BARRIER_SIM = (lesson: LessonConfig) => lesson.id === "lesson-05";
@@ -152,8 +154,26 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
     </ErrorBoundary>
   );
 
+  // Rover lessons are data (`lesson.rover`): one shared simulation, no LessonXXSim file per lesson.
+  const roverConfig = lesson.simulationType === "rover-arena" ? lesson.rover : undefined;
+
   const content = (() => {
+    // A draft lesson (e.g. the Super Kit one) has no wiring, blocks or simulation yet.
+    if (lesson.draft && step !== "lego3d") {
+      return <ComingSoon title={sceneLabel ?? "Sắp có"} note="Phần này của bài đang được chuẩn bị. Con quay lại sau nhé!" />;
+    }
     if (isSim) {
+      if (roverConfig) {
+        return (
+          <RoverArenaSim
+            lessonId={lesson.id}
+            rover={roverConfig}
+            program={step === "intro" ? null : program}
+            onTelemetry={onSimTelemetry}
+            onRunStart={onSimRunStart}
+          />
+        );
+      }
       if (blockSim) {
         const { Component } = blockSim;
         // The "Hiểu" step only shows the sample car: the student's blocks are kept out of it on purpose.
@@ -186,7 +206,7 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
   })();
 
   // A simulation that already draws its own stage (HUD, controls) is shown as is; everything else is wrapped.
-  const ownChrome = isSim && blockSim !== null && OWN_CHROME.has(lesson.id);
+  const ownChrome = isSim && (roverConfig !== undefined || (blockSim !== null && OWN_CHROME.has(lesson.id)));
 
   return (
     <AnimatePresence mode="wait" initial={false}>

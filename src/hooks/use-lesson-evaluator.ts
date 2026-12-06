@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { WinCondition } from "@/lib/lessons-data/curriculum";
+import type { CommonMistakeHint, WinCondition } from "@/lib/lessons-data/curriculum";
 import { evaluateWinCondition } from "@/lib/evaluator/evaluate";
 import { clearCompletion, readCompletions, saveCompletion } from "@/lib/evaluator/storage";
 import type { EvalResult, TelemetryFrame } from "@/lib/evaluator/types";
@@ -23,6 +23,8 @@ export interface UseLessonEvaluator {
   completedAt: number | null;
   /** True only in the render where the lesson was just passed. */
   justCompleted: boolean;
+  /** Socratic hint (a guiding question) for the mistake the telemetry shows right now, or null. */
+  hintVi: string | null;
   /** Forget the saved completion (to replay the lesson). */
   resetCompletion: () => void;
 }
@@ -34,9 +36,9 @@ export interface UseLessonEvaluator {
 export function useLessonEvaluator(
   winCondition: WinCondition,
   telemetryHistory: TelemetryFrame[],
-  options: { lessonId: string },
+  options: { lessonId: string; /** The lesson's `aiTutor.commonMistakes`, matched by `result.mistakeCode`. */ hints?: CommonMistakeHint[] },
 ): UseLessonEvaluator {
-  const { lessonId } = options;
+  const { lessonId, hints } = options;
   const result = useMemo(() => evaluateWinCondition(winCondition, telemetryHistory), [winCondition, telemetryHistory]);
   const [completedAt, setCompletedAt] = useState<number | null>(null);
   const [justCompleted, setJustCompleted] = useState(false);
@@ -64,5 +66,7 @@ export function useLessonEvaluator(
     setJustCompleted(false);
   }, [lessonId]);
 
-  return { result, completed: completedAt !== null, completedAt, justCompleted, resetCompletion };
+  const hintVi = result.mistakeCode ? (hints?.find((h) => h.conditionCode === result.mistakeCode)?.hintVi ?? null) : null;
+
+  return { result, hintVi, completed: completedAt !== null, completedAt, justCompleted, resetCompletion };
 }

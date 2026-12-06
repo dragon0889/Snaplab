@@ -32,6 +32,8 @@ export interface LessonState {
   completed: boolean;
   /** Evaluator progress, 0..1. */
   progress: number;
+  /** Set by the lesson evaluator: a `commonMistakes[].conditionCode` the telemetry shows right now. */
+  mistake?: string;
 }
 
 export type TutorTrigger = "hint" | "check" | "chat";

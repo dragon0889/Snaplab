@@ -227,7 +227,32 @@ function directionChanges(values: number[]): number {
   return changes;
 }
 
+/** Frame-level motor power in percent: both wheels, rounded to whole percent. */
+const motorPower = (r: Row, key: "motor_a" | "motor_b") => Math.round(Math.abs(num(r, key) ?? 0));
+
+/**
+ * Different non-zero motor power levels the car used from its first movement until both motors first stopped.
+ * `stopped` tells whether the car did stop afterwards. Simulator frames only (`motor_a` / `motor_b`).
+ */
+export function motorLevelsBeforeStop(rows: Row[]): { levels: number; stopped: boolean } {
+  const seen = new Set<number>();
+  let moving = false;
+  for (const r of rows) {
+    const a = motorPower(r, "motor_a");
+    const b = motorPower(r, "motor_b");
+    if (a >= 1 || b >= 1) {
+      moving = true;
+      if (a >= 1) seen.add(a);
+      if (b >= 1) seen.add(b);
+    } else if (moving) {
+      return { levels: seen.size, stopped: true };
+    }
+  }
+  return { levels: seen.size, stopped: false };
+}
+
 export const AGGREGATES: Record<string, (rows: Row[]) => number> = {
+  distinct_motor_speeds_before_stop: (rows) => motorLevelsBeforeStop(rows).levels,
   /** Different musical tones (10 Hz buckets) inside 262–523 Hz. */
   distinct_tones_played: (rows) => {
     const buckets = new Set<number>();
@@ -289,4 +314,5 @@ export const REQUIRED_FIELDS: Record<string, string[]> = {
   temp_alarm_verified: ["temp_c", "rgb", "buzzer"],
   obstacles_avoided_count: ["obstacles_avoided_count"],
   smart_fan_active: ["motor_pwm", "servo_deg"],
+  distinct_motor_speeds_before_stop: ["motor_a", "motor_b"],
 };

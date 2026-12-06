@@ -1,0 +1,12 @@
+{
+  "name": "snaplab-manual-kit",
+  "private": true,
+  "type": "module",
+  "description": "Turns assembly-manual page images into step data (steps.draft.json) and a kit part catalogue, with Claude Code reading the cut-out tiles.",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "sharp": "^0.34.0"
+  }
+}

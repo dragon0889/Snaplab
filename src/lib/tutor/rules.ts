@@ -39,6 +39,9 @@ export function isSolved(state: LessonState): boolean {
 export function ruleBasedReply(lesson: LessonConfig, state: LessonState, attempt: number): string {
   if (isSolved(state)) return pick(PRAISE, attempt);
   const hints = lesson.aiTutor.commonMistakes.map((m) => m.hintVi);
+  // The evaluator saw a concrete mistake in the telemetry: ask about exactly that.
+  const seen = lesson.aiTutor.commonMistakes.find((m) => m.conditionCode === state.mistake);
+  if (seen) return seen.hintVi;
   if (state.tab === "blockly") {
     if (!state.blocks || state.blocks.blockCount === 0) return pick(EMPTY, attempt);
     if (unusedLessonBlocks(lesson, state).length > 0 && attempt % 2 === 0) return pick(UNUSED, attempt);
