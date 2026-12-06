@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Box, Clock, FlaskConical } from "lucide-react";
 import { CompletionBadge } from "@/components/interactive/ProgressCard";
 import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
+import { isWireFree } from "@/lib/lesson-steps";
 import { DEFAULT_KIT, KIT_LABEL, enabledKits, kitFilterOptions, parseKitFilter, visibleLessons } from "@/lib/lessons-data/kits";
 
 export const metadata: Metadata = {
@@ -11,6 +12,12 @@ export const metadata: Metadata = {
 };
 
 const LEVELS = [1, 2, 3, 4] as const;
+/** Lessons that need nothing but the micro:bit come first; the rest need parts plugged into the Super:bit. */
+const GROUPS = [
+  { id: "microbit-only", title: "Chỉ cần micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây.", match: isWireFree },
+  { id: "with-parts", title: "Cần thêm linh kiện", note: "Nối thêm cảm biến siêu âm, servo hoặc động cơ vào mạch Super:bit.", match: (l: LessonConfig) => !isWireFree(l) },
+] as const;
+
 const LEVEL_COLOR: Record<(typeof LEVELS)[number], string> = {
   1: "bg-mint/25",
   2: "bg-sky/20",
@@ -89,20 +96,32 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
         </nav>
       )}
 
-      <div className="flex flex-col gap-8">
-        {LEVELS.map((level) => {
-          const levelLessons = lessons.filter((l) => l.level === level);
-          if (levelLessons.length === 0) return null;
+      <div className="flex flex-col gap-12">
+        {GROUPS.map((group) => {
+          const groupLessons = lessons.filter(group.match);
+          if (groupLessons.length === 0) return null;
           return (
-            <section key={level} aria-labelledby={`level-${level}`}>
-              <h2 id={`level-${level}`} className={`mb-3 inline-block rounded-2xl px-4 py-2 text-lg font-extrabold ${LEVEL_COLOR[level]}`}>
-                {levelLessons[0].levelTitleVi}
-              </h2>
-              <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {levelLessons.map((l) => (
-                  <LessonCard key={l.id} lesson={l} />
-                ))}
-              </ul>
+            <section key={group.id} aria-labelledby={`group-${group.id}`} className="flex flex-col gap-6">
+              <div>
+                <h2 id={`group-${group.id}`} className="text-2xl font-extrabold tracking-tight">{group.title}</h2>
+                <p className="text-ink/70">{group.note}</p>
+              </div>
+              {LEVELS.map((level) => {
+                const levelLessons = groupLessons.filter((l) => l.level === level);
+                if (levelLessons.length === 0) return null;
+                return (
+                  <div key={level}>
+                    <h3 className={`mb-3 inline-block rounded-2xl px-4 py-2 text-lg font-extrabold ${LEVEL_COLOR[level]}`}>
+                      {levelLessons[0].levelTitleVi}
+                    </h3>
+                    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {levelLessons.map((l) => (
+                        <LessonCard key={l.id} lesson={l} />
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </section>
           );
         })}
