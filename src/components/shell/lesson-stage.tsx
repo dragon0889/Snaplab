@@ -27,7 +27,7 @@ import { Lesson18Sim } from "@/components/simulations/Lesson18Sim";
 import { Lesson19Sim } from "@/components/simulations/Lesson19Sim";
 import { RoverArenaSim } from "@/components/simulations/RoverArenaSim";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
-import { usesLegacyViewer } from "@/lib/lesson-steps";
+import { isWireFree, usesLegacyViewer } from "@/lib/lesson-steps";
 import type { ComponentType } from "react";
 import { PortDiagram } from "@/components/hardware/PortDiagram";
 
@@ -148,7 +148,7 @@ export interface LessonStageProps {
 /** The big stage on the left: shows what the current step is about. The steps themselves live in the step rail. */
 export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRunStart, onLegoStep, program = null, flasher, onBlocksChange, onBlocksCheck }: LessonStageProps) {
   const isSim = step === "intro" || step === "sim";
-  const sceneLabel = isSim ? SIM_LABEL[lesson.simulationType] : STEP_SCENE_LABEL[step];
+  const sceneLabel = isSim ? SIM_LABEL[lesson.simulationType] : step === "wiring" && isWireFree(lesson) ? "Linh kiện" : STEP_SCENE_LABEL[step];
   const blockSim = BLOCK_SIMS[lesson.id]?.type === lesson.simulationType ? BLOCK_SIMS[lesson.id] : null;
 
   const guard = (node: React.ReactNode) => (

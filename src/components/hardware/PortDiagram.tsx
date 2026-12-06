@@ -1,13 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
-import { Cable } from "lucide-react";
+import { Cable, CheckCircle2 } from "lucide-react";
 import {
   SNAPLAB_PORT_REFERENCE,
   type HardwarePortType,
   type PortMapping,
 } from "@/lib/lessons-data/curriculum";
 import { BOARD_LABEL, type MicrobitBoard } from "@/lib/hardware/boards";
+import { isWireFree } from "@/lib/lesson-steps";
 
 
 /** Physical sockets on the SnapLab PH2.0 shield, laid out as on the board. */
@@ -38,7 +39,67 @@ const CABLE_LABEL: Record<PortMapping["cableType"], string> = {
   "Browser-Media": "Dùng thiết bị của trình duyệt",
 };
 
+const HEART = ["01010", "11111", "11111", "01110", "00100"];
+
+/** A lesson whose parts are all built in: a micro:bit with its LED matrix lit, and a plain "nothing to plug in" message. */
+function WireFreeCard({ ports, board }: { ports: PortMapping[]; board: MicrobitBoard }) {
+  const usesLeds = ports.some((p) => p.component === "onboard_rgb" || p.component === "onboard_light");
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-3 rounded-card border border-go bg-go/10 p-4">
+        <CheckCircle2 className="h-8 w-8 shrink-0 text-go" aria-hidden />
+        <div>
+          <p className="font-display text-xl font-extrabold leading-tight">Không cần nối dây!</p>
+          <p className="mt-0.5 text-sm font-medium text-ink-soft">Mọi thứ con cần đã có sẵn trên mạch. Con chỉ cần cắm cáp USB vào máy tính.</p>
+        </div>
+      </div>
+
+      <svg viewBox="0 0 400 250" className="mx-auto max-h-[220px] w-full rounded-2xl bg-sky/10" role="img" aria-label={`${BOARD_LABEL[board]} với ma trận đèn LED 5 nhân 5 ở giữa và hai nút A, B hai bên`}>
+        <rect x="70" y="16" width="260" height="196" rx="20" fill="#1d2b4f" />
+        {/* gold edge connector */}
+        {Array.from({ length: 12 }, (_, i) => (
+          <rect key={i} x={92 + i * 19} y="198" width="11" height="14" rx="3" fill="#ffc83d" />
+        ))}
+        {usesLeds && <rect x="116" y="38" width="168" height="144" rx="16" fill="none" stroke="#2fd6a0" strokeWidth="3" strokeDasharray="6 6" />}
+        {HEART.flatMap((row, r) =>
+          [...row].map((cell, c) => (
+            <motion.circle
+              key={`${r}-${c}`}
+              cx={144 + c * 28}
+              cy={66 + r * 28}
+              r="9"
+              fill={cell === "1" ? "#ff5a5f" : "#3a4a77"}
+              animate={cell === "1" ? { opacity: [1, 0.35, 1] } : undefined}
+              transition={cell === "1" ? { repeat: Infinity, duration: 1.6 } : undefined}
+            />
+          )),
+        )}
+        {(["A", "B"] as const).map((name) => (
+          <g key={name}>
+            <circle cx={name === "A" ? 98 : 302} cy="110" r="15" fill="#e6ecf5" />
+            <text x={name === "A" ? 98 : 302} y="116" textAnchor="middle" fontSize="16" fontWeight="800" fill="#1d2b4f">{name}</text>
+          </g>
+        ))}
+        <text x="200" y="238" textAnchor="middle" fontSize="13" fontWeight="800" fill="#1d2b4f">{BOARD_LABEL[board]}</text>
+      </svg>
+
+      <ul className="flex flex-col gap-2">
+        {ports.map((p, i) => (
+          <li key={`${p.component}-${i}`} className="flex items-start gap-3 rounded-2xl border-2 p-3" style={{ borderColor: CABLE_COLOR["Built-in"] }}>
+            <span className="mt-1 h-4 w-4 shrink-0 rounded-full" style={{ background: CABLE_COLOR["Built-in"] }} aria-hidden />
+            <div className="min-w-0 text-sm">
+              <p className="font-extrabold">{p.labelVi}</p>
+              <p className="text-ink/70">{p.pinInfo.microbit}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: MicrobitBoard }) {
+  if (isWireFree({ hardwarePorts: ports })) return <WireFreeCard ports={ports} board={board} />;
   const wired = new Map(ports.filter((p) => p.port in SNAPLAB_PORT_REFERENCE).map((p) => [p.port, p]));
   const extras = ports.filter((p) => !(p.port in SNAPLAB_PORT_REFERENCE));
 

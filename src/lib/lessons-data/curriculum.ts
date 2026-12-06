@@ -29,6 +29,7 @@ export type HardwareComponentType =
   | 'servo_sg90'
   | 'dc_motor_tt'
   | 'onboard_rgb'
+  | 'onboard_light'
   | 'onboard_buzzer'
   | 'onboard_button'
   | 'browser_webcam_hand'
@@ -216,16 +217,16 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       {
         port: 'ONBOARD',
         component: 'onboard_rgb',
-        labelVi: 'Đèn LED RGB tích hợp trên mạch',
+        labelVi: 'Đèn tín hiệu: ma trận LED 5×5 của micro:bit (hiện hình thay cho màu đèn)',
         cableType: 'Built-in',
-        pinInfo: { microbit: '5x5 LED Matrix' },
+        pinInfo: { microbit: 'Không cần nối' },
       },
       {
         port: 'ONBOARD',
         component: 'onboard_buzzer',
-        labelVi: 'Còi Buzzer tích hợp trên mạch',
+        labelVi: 'Còi báo: có sẵn trên mạch Super:bit',
         cableType: 'Built-in',
-        pinInfo: { microbit: 'P0 (còi ngoài)' },
+        pinInfo: { microbit: 'Không cần nối' },
       },
     ],
     defaultBlocklyBlocks: ['snaplab_set_rgb', 'snaplab_wait_seconds', 'snaplab_play_beep', 'controls_repeat_ext'],
@@ -267,18 +268,18 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     requiresLegoAssembly: false,
     hardwarePorts: [
       {
-        port: 'PH2.0-2',
-        component: 'light_temp_combo',
-        labelVi: 'Cảm biến Ánh sáng & Nhiệt độ 2-trong-1',
-        cableType: 'PH2.0-4Pin',
-        pinInfo: { microbit: 'P2 (Analog Read)' },
+        port: 'ONBOARD',
+        component: 'onboard_light',
+        labelVi: 'Cảm biến ánh sáng: chính ma trận LED 5×5 của micro:bit',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
       },
       {
         port: 'ONBOARD',
         component: 'onboard_buzzer',
-        labelVi: 'Còi Buzzer phát nốt nhạc',
+        labelVi: 'Loa phát nốt nhạc: có sẵn trên micro:bit V2',
         cableType: 'Built-in',
-        pinInfo: { microbit: 'P0' },
+        pinInfo: { microbit: 'Không cần nối' },
       },
     ],
     defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_light', 'snaplab_map_value', 'snaplab_play_tone_hz'],
@@ -649,11 +650,11 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     legoStepCount: 5,
     hardwarePorts: [
       {
-        port: 'PH2.0-2',
-        component: 'light_temp_combo',
-        labelVi: 'Cảm biến Ánh sáng đặt bên cửa sổ',
-        cableType: 'PH2.0-4Pin',
-        pinInfo: { microbit: 'P2' },
+        port: 'ONBOARD',
+        component: 'onboard_light',
+        labelVi: 'Cảm biến ánh sáng: ma trận LED 5×5 của micro:bit (đặt micro:bit bên cửa sổ)',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
       },
       {
         port: 'SERVO-1',
@@ -1200,11 +1201,18 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     legoStepCount: 6,
     hardwarePorts: [
       {
+        port: 'ONBOARD',
+        component: 'onboard_light',
+        labelVi: 'Cảm biến ánh sáng: ma trận LED 5×5 của micro:bit',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
         port: 'PH2.0-2',
         component: 'light_temp_combo',
-        labelVi: 'Cảm biến Ánh sáng & Nhiệt độ',
+        labelVi: 'Cảm biến Nhiệt độ',
         cableType: 'PH2.0-4Pin',
-        pinInfo: { microbit: 'P2' },
+        pinInfo: { microbit: 'P8' },
       },
       {
         port: 'ONBOARD',

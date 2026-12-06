@@ -8,7 +8,7 @@ import { Surface } from "@/components/ui/surface";
 import { ProgressCard } from "@/components/interactive/ProgressCard";
 import type { UseLessonEvaluator } from "@/hooks/use-lesson-evaluator";
 import type { LessonConfig } from "@/lib/lessons-data/curriculum";
-import type { StepInfo } from "@/lib/lesson-steps";
+import { isWireFree, type StepInfo } from "@/lib/lesson-steps";
 
 /** The right-hand panel: what to do in the current step, the goal, and the way back and forward. */
 export function StepPanel({
@@ -39,6 +39,7 @@ export function StepPanel({
   /** "Làm lại bài này": clears progress, frames, steps and stops the running program. */
   onReset: () => void;
 }) {
+  const wireFree = isWireFree(lesson);
   return (
     <Surface as="section" aria-label="Hướng dẫn" className="flex h-full flex-col gap-5 overflow-y-auto p-5 lg:p-6">
       <div>
@@ -72,8 +73,10 @@ export function StepPanel({
           <Button variant={wiringConfirmed ? "soft" : "solid"} size="lg" onClick={onWiringConfirm} aria-pressed={wiringConfirmed}>
             {wiringConfirmed ? (
               <>
-                <Check className="h-5 w-5 text-go" aria-hidden /> Con đã nối xong
+                <Check className="h-5 w-5 text-go" aria-hidden /> {wireFree ? "Con đã xem rồi" : "Con đã nối xong"}
               </>
+            ) : wireFree ? (
+              "Con đã xem rồi"
             ) : (
               "Con đã nối xong"
             )}

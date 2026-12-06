@@ -42,11 +42,11 @@ def read_distance_cm():
 `,
   },
 
-  // --- Ánh sáng (PH2.0-2 Analog): chuẩn hóa về thang 0–1000 ---
+  // --- Ánh sáng: ma trận LED 5x5 của micro:bit tự làm cảm biến, không cần nối dây (V1 và V2) ---
   light: {
     microbit: `def read_light():
-    raw = pin2.read_analog()             # ADC 10-bit: 0–1023 (PH2.0-2 Analog = P2)
-    return round(raw * 1000 / 1023)      # thang 0–1000
+    # display.read_light_level() cho 0–255; đổi sang thang 0–1000
+    return round(display.read_light_level() * 1000 / 255)
 `,
   },
 

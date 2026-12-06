@@ -11,6 +11,11 @@ export interface StepInfo {
   hintVi: string;
 }
 
+/** True when every part of the lesson is built into the micro:bit (or its Super:bit board): there is nothing to plug in. */
+export function isWireFree(lesson: Pick<LessonConfig, "hardwarePorts">): boolean {
+  return lesson.hardwarePorts.length > 0 && lesson.hardwarePorts.every((p) => p.cableType === "Built-in");
+}
+
 /** The steps of a lesson in the order a student does them: understand, build, wire, program, try. */
 export function getSteps(lesson: LessonConfig): StepInfo[] {
   return [
@@ -18,7 +23,9 @@ export function getSteps(lesson: LessonConfig): StepInfo[] {
     ...(lesson.requiresLegoAssembly
       ? [{ id: "lego3d" as const, label: "Lắp 3D", title: "Lắp ráp 3D", hintVi: "Xoay mô hình rồi lắp từng bước theo hướng dẫn nhé!" }]
       : []),
-    { id: "wiring", label: "Nối dây", title: "Nối dây vào mạch", hintVi: "Xem từng linh kiện cắm vào cổng nào trên mạch nhé!" },
+    isWireFree(lesson)
+      ? { id: "wiring" as const, label: "Linh kiện", title: "Không cần nối dây!", hintVi: "Mọi thứ con cần đã có sẵn trên mạch rồi. Con chỉ cần cắm cáp USB vào máy tính nhé!" }
+      : { id: "wiring" as const, label: "Nối dây", title: "Nối dây vào mạch", hintVi: "Xem từng linh kiện cắm vào cổng nào trên mạch nhé!" },
     { id: "blockly", label: "Lập trình", title: "Lập trình khối", hintVi: "Kéo và ghép các khối lệnh để dạy mạch của con làm việc nhé!" },
     { id: "sim", label: "Chạy thử", title: "Chạy thử", hintVi: "Bấm chạy và quan sát xem chương trình của con hoạt động thế nào nhé!" },
   ];
