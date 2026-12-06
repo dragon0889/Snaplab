@@ -1,6 +1,6 @@
 import * as Blockly from "blockly";
 import { describe, expect, it } from "vitest";
-import { buildToolbox, registerSnapLabBlocks } from "@/lib/blockly/blocks";
+import { buildToolbox, flattenToolbox, registerSnapLabBlocks } from "@/lib/blockly/blocks";
 import { generateMicroPython } from "@/lib/blockly/python";
 import {
   countBlocks, createOutputs, execute, extractStacks, type SerializedWorkspace,
@@ -330,10 +330,9 @@ describe("lesson 20 blocks turn into MicroPython", () => {
 
   it("the flyout offers an if block that already has one else-if and an else", () => {
     registerSnapLabBlocks();
-    const toolbox = buildToolbox(lesson.defaultBlocklyBlocks, [], "lesson-20") as unknown as { contents: Record<string, unknown>[] };
-    const ifBlock = toolbox.contents.find((b) => b.type === "controls_if");
+    const ifBlock = flattenToolbox(buildToolbox(lesson.defaultBlocklyBlocks, [], "lesson-20")).find((b) => b.type === "controls_if");
     expect(ifBlock?.extraState).toEqual({ elseIfCount: 1, hasElse: true });
-    const other = buildToolbox(["controls_if"], [], "lesson-11") as unknown as { contents: Record<string, unknown>[] };
-    expect(other.contents.find((b) => b.type === "controls_if")?.extraState).toBeUndefined();
+    const other = flattenToolbox(buildToolbox(["controls_if"], [], "lesson-11"));
+    expect(other.find((b) => b.type === "controls_if")?.extraState).toBeUndefined();
   });
 });

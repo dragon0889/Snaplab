@@ -196,30 +196,69 @@ export function registerSnapLabBlocks() {
   );
 }
 
-/** Builds the flyout from a lesson's `defaultBlocklyBlocks`. Unknown ids are skipped. */
+/**
+ * The toolbox is a column of categories (like MakeCode). Its flyout opens on a click and closes after a block is
+ * dragged out, so the workspace stays wide: a permanent flyout was up to 80% of it and covered the blocks.
+ */
+const CATEGORIES = [
+  { id: "control", name: "Điều khiển", colour: "#5ba55b" },
+  { id: "sensing", name: "Cảm biến", colour: "#3b9eff" },
+  { id: "action", name: "Hành động", colour: "#ff8c1a" },
+  { id: "math", name: "Số", colour: "#6c63d9" },
+  { id: "functions", name: "Hàm", colour: "#e0467c" },
+] as const;
+
+type CategoryId = (typeof CATEGORIES)[number]["id"];
+
+const CATEGORY_OF: Record<string, CategoryId> = {
+  controls_if: "control", controls_repeat_ext: "control", controls_for: "control", controls_whileUntil: "control",
+  logic_compare: "control", logic_operation: "control", snaplab_wait_seconds: "control", snaplab_wait_ms: "control",
+  snaplab_read_light: "sensing", snaplab_read_temp: "sensing", snaplab_read_ultrasonic_cm: "sensing",
+  snaplab_on_button_pressed: "sensing", snaplab_on_gamepad_key: "sensing",
+  snaplab_ai_hand_gesture_is: "sensing", snaplab_ai_speech_contains: "sensing",
+  snaplab_set_rgb: "action", snaplab_play_beep: "action", snaplab_play_tone_hz: "action", snaplab_set_servo_angle: "action",
+  snaplab_set_dc_motor_speed: "action", snaplab_drive_motors: "action", snaplab_display_dashboard_value: "action",
+  snaplab_map_value: "math", math_number: "math", math_arithmetic: "math", variables_get: "math",
+  procedures_defnoreturn: "functions", procedures_callnoreturn: "functions",
+};
+
+/** Builds the toolbox from a lesson's `defaultBlocklyBlocks`. Unknown ids are skipped; empty categories are left out. */
 export function buildToolbox(
   blockTypes: string[],
   procedureNames: string[] = [],
   lessonId?: string,
 ): Blockly.utils.toolbox.ToolboxDefinition {
-  const contents: Record<string, unknown>[] = [];
+  const items: Record<string, unknown>[] = [];
   const presets = (lessonId && LESSON_BLOCK_PRESETS[lessonId]) || {};
   for (const type of blockTypes) {
-    if (CUSTOM_BLOCKS[type]) contents.push({ kind: "block", type, ...CUSTOM_BLOCKS[type].toolbox, ...presets[type] });
-    else if (BUILTIN_TOOLBOX[type]) contents.push({ kind: "block", type, ...BUILTIN_TOOLBOX[type].extra, ...presets[type] });
+    if (CUSTOM_BLOCKS[type]) items.push({ kind: "block", type, ...CUSTOM_BLOCKS[type].toolbox, ...presets[type] });
+    else if (BUILTIN_TOOLBOX[type]) items.push({ kind: "block", type, ...BUILTIN_TOOLBOX[type].extra, ...presets[type] });
   }
   // A call block is offered for every function the student has defined.
   for (const name of procedureNames) {
-    contents.push({ kind: "block", type: "procedures_callnoreturn", extraState: { name, params: [] } });
+    items.push({ kind: "block", type: "procedures_callnoreturn", extraState: { name, params: [] } });
   }
   // Numbers are needed to build comparisons and values.
-  contents.push({ kind: "block", type: "math_number" });
-  // The loop variable can only be used if its getter is in the flyout.
+  items.push({ kind: "block", type: "math_number" });
+  // The loop variable can only be used if its getter is in the toolbox.
   if (blockTypes.includes("controls_for")) {
-    contents.push({ kind: "block", type: "variables_get", fields: { VAR: { name: "i" } } });
-    contents.push({ kind: "block", type: "math_arithmetic", inputs: { A: numShadow(1), B: numShadow(1) } });
+    items.push({ kind: "block", type: "variables_get", fields: { VAR: { name: "i" } } });
+    items.push({ kind: "block", type: "math_arithmetic", inputs: { A: numShadow(1), B: numShadow(1) } });
   }
-  return { kind: "flyoutToolbox", contents } as unknown as Blockly.utils.toolbox.ToolboxDefinition;
+
+  const contents = CATEGORIES.map((category) => ({
+    kind: "category",
+    name: category.name,
+    colour: category.colour,
+    contents: items.filter((item) => CATEGORY_OF[String(item.type)] === category.id),
+  })).filter((category) => category.contents.length > 0);
+  return { kind: "categoryToolbox", contents } as unknown as Blockly.utils.toolbox.ToolboxDefinition;
+}
+
+/** Every block of a toolbox in one list, whichever category it sits in (for tests and checks). */
+export function flattenToolbox(toolbox: Blockly.utils.toolbox.ToolboxDefinition): Record<string, unknown>[] {
+  const { contents } = toolbox as unknown as { contents: { contents: Record<string, unknown>[] }[] };
+  return contents.flatMap((category) => category.contents);
 }
 
 export function isCustomBlock(type: string) {
