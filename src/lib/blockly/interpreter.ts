@@ -28,6 +28,22 @@ export interface Inputs {
   gesture?: string;
   /** The latest recognised sentence (lowercase), for "speech contains word" blocks. */
   speech?: string;
+  /** True for one read right after the micro:bit was shaken (the simulation consumes the flag). */
+  shake?: boolean;
+  /** Tilt left/right in degrees, -90..90. */
+  tiltX?: number;
+  /** Compass heading in degrees, 0..359. */
+  heading?: number;
+  /** Microphone level, 0..255 (micro:bit V2). */
+  sound?: number;
+  /** True while the touch logo is pressed (micro:bit V2). */
+  logoTouched?: boolean;
+}
+
+/** What the 5x5 LED matrix shows. */
+export interface LedDisplay {
+  kind: "none" | "number" | "icon" | "text";
+  value: string | number;
 }
 
 export interface Outputs {
@@ -40,9 +56,12 @@ export interface Outputs {
   servo: Record<string, number>;
   /** DC motor speed per port, in percent (0..100) like the generated `set_motor`. */
   motor: Record<string, number>;
+  display: LedDisplay;
+  /** Set once the program ran the compass calibration. */
+  compassCalibrated: boolean;
 }
 
-export const createOutputs = (): Outputs => ({ rgb: "OFF", beepUntil: 0, beepCount: 0, toneHz: null, dashboard: {}, servo: {}, motor: {} });
+export const createOutputs = (): Outputs => ({ rgb: "OFF", beepUntil: 0, beepCount: 0, toneHz: null, dashboard: {}, servo: {}, motor: {}, display: { kind: "none", value: "" }, compassCalibrated: false });
 
 export interface ExecContext {
   inputs: () => Inputs;
@@ -71,6 +90,8 @@ const DRIVE_WHEELS: Record<string, [number, number]> = {
 const SENSOR_BLOCKS = new Set([
   "snaplab_read_light", "snaplab_read_temp", "snaplab_read_ultrasonic_cm",
   "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains",
+  "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
+  "snaplab_on_shake", "snaplab_on_logo_touched",
 ]);
 
 export class ProgramTooFastError extends Error {
@@ -139,6 +160,14 @@ function evalValue(node: BlockNode | undefined, ctx: ExecContext): Value {
     case "snaplab_read_light": return Math.round(ctx.inputs().light);
     case "snaplab_read_temp": return Math.round(ctx.inputs().temp * 10) / 10;
     case "snaplab_read_ultrasonic_cm": return Math.round(ctx.inputs().distance * 10) / 10;
+    case "snaplab_read_tilt_x": return Math.round(ctx.inputs().tiltX ?? 0);
+    case "snaplab_read_compass_heading": return Math.round(ctx.inputs().heading ?? 0) % 360;
+    case "snaplab_read_sound_level": return Math.round(ctx.inputs().sound ?? 0);
+    case "snaplab_random_int": {
+      const lo = Math.round(toNum(field(node, "MIN"))), hi = Math.round(toNum(field(node, "MAX")));
+      const a = Math.min(lo, hi), z = Math.max(lo, hi);
+      return a + Math.floor(Math.random() * (z - a + 1));
+    }
     case "snaplab_ai_hand_gesture_is": return (ctx.inputs().gesture ?? "NONE") === String(field(node, "GESTURE") ?? "");
     case "snaplab_ai_speech_contains": {
       const word = String(field(node, "WORD") ?? "").trim().toLowerCase();
@@ -191,6 +220,28 @@ function* execChain(first: BlockNode | undefined, ctx: ExecContext, guard: { ops
       case "snaplab_wait_ms":
         yield Math.max(0, Math.round(toNum(field(node, "MS"))));
         guard.ops = 0;
+        break;
+      case "snaplab_show_number":
+        out.display = { kind: "number", value: Math.round(toNum(evalValue(input(node, "VALUE"), ctx))) };
+        ctx.changed();
+        break;
+      case "snaplab_show_icon":
+        out.display = { kind: "icon", value: String(field(node, "ICON") ?? "HAPPY") };
+        ctx.changed();
+        break;
+      case "snaplab_show_text":
+        out.display = { kind: "text", value: String(field(node, "TEXT") ?? "") };
+        ctx.changed();
+        break;
+      case "snaplab_calibrate_compass":
+        out.compassCalibrated = true;
+        ctx.changed();
+        break;
+      case "snaplab_on_shake":
+        if (ctx.inputs().shake) yield* execChain(input(node, "DO"), ctx, guard);
+        break;
+      case "snaplab_on_logo_touched":
+        if (ctx.inputs().logoTouched) yield* execChain(input(node, "DO"), ctx, guard);
         break;
       case "snaplab_play_beep":
         out.beepUntil = ctx.now() + BEEP_MS;

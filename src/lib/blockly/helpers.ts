@@ -136,6 +136,67 @@ def browser_event():
 `,
   },
 
+  display: {
+    microbit: `def show_number(n):
+    display.show(str(int(n)))
+
+
+def show_icon(name):
+    icons = {"HAPPY": Image.HAPPY, "SAD": Image.SAD, "CHECK": Image.YES, "CROSS": Image.NO, "ARROW_UP": Image.ARROW_N}
+    display.show(icons.get(name, Image.HAPPY))
+
+
+def show_text(text):
+    display.show(text)
+`,
+  },
+
+  accel: {
+    microbit: `import math
+
+
+def read_tilt_x():
+    # accelerometer.get_x() is in milli-g (about -1024..1024); turn it into degrees
+    ratio = max(-1.0, min(1.0, accelerometer.get_x() / 1024))
+    return round(math.asin(ratio) * 180 / math.pi)
+
+
+def was_shaken():
+    return accelerometer.was_gesture("shake")
+`,
+  },
+
+  compass: {
+    microbit: `def calibrate_compass():
+    compass.calibrate()    # the micro:bit asks the student to draw a circle with the LEDs
+
+
+def read_heading():
+    return compass.heading()
+`,
+  },
+
+  rand: {
+    microbit: `import random
+
+
+def random_int(low, high):
+    return random.randint(int(min(low, high)), int(max(low, high)))
+`,
+  },
+
+  sound: {
+    microbit: `def read_sound():
+    return microphone.sound_level()    # micro:bit V2 only
+`,
+  },
+
+  logo: {
+    microbit: `def logo_touched():
+    return pin_logo.is_touched()    # micro:bit V2 only
+`,
+  },
+
   mapping: {
     microbit: `def map_value(x, in_min, in_max, out_min, out_max):
     if in_max == in_min:
@@ -162,18 +223,30 @@ export const NEEDS: Record<string, string[]> = {
   snaplab_ai_hand_gesture_is: ["browser"],
   snaplab_ai_speech_contains: ["browser"],
   snaplab_map_value: ["mapping"],
+  snaplab_show_number: ["display"],
+  snaplab_show_icon: ["display"],
+  snaplab_show_text: ["display"],
+  snaplab_read_tilt_x: ["accel"],
+  snaplab_on_shake: ["accel"],
+  snaplab_calibrate_compass: ["compass"],
+  snaplab_read_compass_heading: ["compass"],
+  snaplab_random_int: ["rand"],
+  snaplab_read_sound_level: ["sound"],
+  snaplab_on_logo_touched: ["logo"],
 };
 
 /** Blocks that only make sense inside a repeating program. */
 export const LOOP_TRIGGERS = new Set([
   "snaplab_read_ultrasonic_cm", "snaplab_read_light", "snaplab_read_temp",
-  "snaplab_on_button_pressed", "snaplab_on_gamepad_key",
+  "snaplab_on_button_pressed", "snaplab_on_gamepad_key", "snaplab_on_shake", "snaplab_on_logo_touched",
+  "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains",
 ]);
 
 /** Blocks that have no working implementation on a board yet. */
 export const UNSUPPORTED: Record<Board, Set<string>> = {
-  v1: new Set(["snaplab_set_dc_motor_speed", "snaplab_drive_motors"]),
+  // The microphone and the touch logo only exist on the V2 board.
+  v1: new Set(["snaplab_set_dc_motor_speed", "snaplab_drive_motors", "snaplab_read_sound_level", "snaplab_on_logo_touched"]),
   v2: new Set(["snaplab_set_dc_motor_speed", "snaplab_drive_motors"]),
 };
 

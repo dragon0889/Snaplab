@@ -50,6 +50,13 @@ const TOKEN_LABEL_VI: Record<string, string> = {
   WEATHER_HEAT_ALERT: "Nóng trên 35°C: đèn ✕ (Đỏ) + còi",
   GESTURE_FORWARD_CLEAR: "Xòe tay, đường thông: xe tiến",
   OBSTACLE_AUTO_STOP: "Vật cản < 15 cm: xe tự dừng",
+  NORTH_OK: "Chỉ đúng hướng Bắc: LED hiện N",
+  EAST_OK: "Chỉ đúng hướng Đông: LED hiện E",
+  SOUTH_OK: "Chỉ đúng hướng Nam: LED hiện S",
+  WEST_OK: "Chỉ đúng hướng Tây: LED hiện W",
+  QUIET_SMILE: "Phòng yên tĩnh: hiện ☺",
+  LOUD_ALARM: "Ồn quá ngưỡng: hiện ✕ và bíp",
+  QUIET_AGAIN: "Yên lại: hiện ☺ trở lại",
   RESUME_AFTER_CLEAR: "Hết vật cản: xe tiến tiếp",
 };
 

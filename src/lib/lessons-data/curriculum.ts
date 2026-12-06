@@ -32,6 +32,11 @@ export type HardwareComponentType =
   | 'onboard_light'
   | 'onboard_buzzer'
   | 'onboard_button'
+  | 'onboard_accel'
+  | 'onboard_compass'
+  | 'onboard_mic'
+  | 'onboard_touch_logo'
+  | 'onboard_led_matrix'
   | 'browser_webcam_hand'
   | 'browser_mic_speech';
 
@@ -1191,7 +1196,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     kit: 'snaplab',
     board: 'v2',
     level: 4,
-    levelTitleVi: 'Cấp độ 4: Trí tuệ Nhân tạo (AI + Phần cứng)',
+    levelTitleVi: 'Cấp độ 4: Kết hợp nhiều cảm biến',
     titleVi: 'Trạm thời tiết mini cảnh báo nắng nóng',
     subtitleVi: 'Kết hợp cảm biến ánh sáng và nhiệt độ để đổi màu đèn và bật còi cảnh báo',
     estimatedMinutes: 40,
@@ -1482,6 +1487,250 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       socraticSystemPrompt:
         'Bạn là Gia sư AI của SnapLab hướng dẫn học sinh 7-14 tuổi làm bài xe Pretty car của bộ Super Kit (bài đang được chuẩn bị). Chỉ trả lời bằng tiếng Việt, tối đa 2 câu, mỗi lần một câu hỏi gợi mở. Không viết hộ chương trình và không nói tên khối lệnh. Dùng từ "khối lắp ghép" thay cho tên hãng đồ chơi.',
       commonMistakes: [],
+    },
+  },
+
+  {
+    id: 'lesson-21',
+    lessonNumber: 21,
+    kit: 'snaplab',
+    board: 'v1',
+    level: 1,
+    levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
+    titleVi: 'Xúc xắc điện tử',
+    subtitleVi: 'Lắc micro:bit để gieo ra một mặt xúc xắc ngẫu nhiên từ 1 đến 6',
+    estimatedMinutes: 15,
+    steamConceptsVi: ['Sự kiện (Event): lắc để kích hoạt', 'Số ngẫu nhiên & xác suất', 'Gia tốc kế'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'ONBOARD',
+        component: 'onboard_accel',
+        labelVi: 'Gia tốc kế: có sẵn trong micro:bit, biết khi con lắc',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_led_matrix',
+        labelVi: 'Ma trận LED 5×5 hiện số chấm của xúc xắc',
+        cableType: 'Built-in',
+        pinInfo: { microbit: '5x5 LED' },
+      },
+    ],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_on_shake', 'snaplab_random_int', 'snaplab_show_number', 'snaplab_wait_seconds'],
+    winCondition: {
+      type: 'hardware_telemetry',
+      descriptionVi: 'Lắc nhiều lần để xúc xắc ra ít nhất 4 mặt khác nhau, chỉ gồm các số từ 1 đến 6.',
+      targetMetric: 'distinct_dice_faces',
+      operator: '>=',
+      targetValue: 4,
+    },
+    aiTutor: {
+      initialGreetingVi: 'Chào nhà sáng chế! Hãy lắc micro:bit ảo vài lần và đếm xem mặt nào ra nhiều nhất nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 21: Xúc xắc điện tử. Chỉ gợi mở bằng tiếng Việt, tối đa 2 câu, không đưa đáp án hay viết hộ khối lệnh. Dẫn học sinh tự nhận ra khối số ngẫu nhiên phải nằm trong sự kiện lắc và khoảng số phải là 1 đến 6.',
+      commonMistakes: [
+        {
+          conditionCode: 'RANDOM_OUTSIDE_SHAKE',
+          hintVi: 'Lắc thế nào xúc xắc cũng hiện cùng một số! Con nghĩ khối "số ngẫu nhiên" nên đặt ở đâu để mỗi lần lắc lại chọn một số mới?',
+        },
+        {
+          conditionCode: 'DICE_RANGE_WRONG',
+          hintVi: 'Xúc xắc của con lúc hiện số 0, lúc lại hiện số 7! Con hãy nhìn một con xúc xắc thật xem mặt nhỏ nhất và lớn nhất là mấy nhé?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-22',
+    lessonNumber: 22,
+    kit: 'snaplab',
+    board: 'v1',
+    level: 1,
+    levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
+    titleVi: 'Thước thăng bằng bong bóng nước',
+    subtitleVi: 'Nghiêng micro:bit để kiểm tra mặt bàn có phẳng không',
+    estimatedMinutes: 20,
+    steamConceptsVi: ['Gia tốc kế & góc nghiêng', 'Ngưỡng và khoảng cho phép', 'Đo lường trong xây dựng'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'ONBOARD',
+        component: 'onboard_accel',
+        labelVi: 'Gia tốc kế: đo độ nghiêng trái/phải, có sẵn trong micro:bit',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_led_matrix',
+        labelVi: 'Ma trận LED 5×5 hiện ✓ khi mặt bàn phẳng',
+        cableType: 'Built-in',
+        pinInfo: { microbit: '5x5 LED' },
+      },
+    ],
+    defaultBlocklyBlocks: ['snaplab_forever', 'snaplab_read_tilt_x', 'snaplab_show_icon', 'controls_if', 'logic_compare', 'logic_operation'],
+    winCondition: {
+      type: 'sensor_threshold',
+      descriptionVi: 'Giữ mặt bàn phẳng (nghiêng trong khoảng -3° đến 3°) trong 2 giây và micro:bit hiện ✓.',
+      targetMetric: 'level_ok',
+      operator: '==',
+      targetValue: 1,
+      holdDurationMs: 2000,
+    },
+    aiTutor: {
+      initialGreetingVi: 'Thử kéo thanh trượt để nghiêng chiếc bàn ảo, xem bong bóng nước chạy về phía nào nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 22: Thước thăng bằng. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu. Dẫn học sinh tự nhận ra phẳng nghĩa là nghiêng gần 0 ở cả hai phía, cần cả mốc âm và mốc dương, và phải kiểm tra liên tục.',
+      commonMistakes: [
+        {
+          conditionCode: 'ONE_SIDED_CHECK',
+          hintVi: 'Nghiêng sang phải thì báo đúng, nhưng nghiêng sang trái vẫn báo "phẳng"! Con nghĩ độ nghiêng sang trái có dấu gì, và mình đã kiểm tra phía đó chưa?',
+        },
+        {
+          conditionCode: 'NO_LOOP',
+          hintVi: 'Hình chỉ hiện một lần lúc bật rồi đứng im dù con nghiêng bàn! Con cần đặt phép đo ở đâu để micro:bit đo liên tục?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-23',
+    lessonNumber: 23,
+    kit: 'snaplab',
+    board: 'v1',
+    level: 1,
+    levelTitleVi: 'Cấp độ 1: Làm quen Tín hiệu & Cảm biến',
+    titleVi: 'La bàn tìm hướng Bắc',
+    subtitleVi: 'Hiệu chuẩn la bàn rồi lập trình LED chỉ đúng hướng Bắc, Đông, Nam, Tây',
+    estimatedMinutes: 25,
+    steamConceptsVi: ['Từ trường Trái Đất & la bàn', 'Hiệu chuẩn cảm biến', 'Góc 0°–360° và chia khoảng hướng'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'ONBOARD',
+        component: 'onboard_compass',
+        labelVi: 'La bàn: có sẵn trong micro:bit, cần hiệu chuẩn lần đầu',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_led_matrix',
+        labelVi: 'Ma trận LED 5×5 hiện chữ N, E, S, W',
+        cableType: 'Built-in',
+        pinInfo: { microbit: '5x5 LED' },
+      },
+    ],
+    defaultBlocklyBlocks: [
+      'snaplab_calibrate_compass',
+      'snaplab_forever',
+      'snaplab_read_compass_heading',
+      'controls_if',
+      'logic_compare',
+      'logic_operation',
+      'snaplab_show_text',
+    ],
+    winCondition: {
+      type: 'sequence_complete',
+      descriptionVi: 'Hiệu chuẩn xong, xoay micro:bit để LED hiện đúng N, E, S, W lần lượt khi hướng chỉ tới đúng phía.',
+      targetMetric: 'compass_directions',
+      operator: 'sequence',
+      targetValue: ['NORTH_OK', 'EAST_OK', 'SOUTH_OK', 'WEST_OK'],
+    },
+    aiTutor: {
+      initialGreetingVi: 'Thử xoay micro:bit ảo một vòng tròn và xem kim chỉ về hướng nào nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 23: La bàn. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu. Dẫn học sinh tự nhận ra: cần hiệu chuẩn trước, và hướng Bắc nằm sát cả 0° và 360° nên phải dùng "hoặc".',
+      commonMistakes: [
+        {
+          conditionCode: 'NO_CALIBRATION',
+          hintVi: 'La bàn của con chỉ lệch so với hướng thật! Trước khi đọc hướng, micro:bit cần làm gì để "làm quen" với từ trường xung quanh?',
+        },
+        {
+          conditionCode: 'NORTH_WRAP_AROUND',
+          hintVi: 'Khi micro:bit chỉ về hướng 355° thì LED không hiện N! Hướng Bắc nằm gần 0° ở cả hai phía vạch số 0, vậy một điều kiện duy nhất đã đủ chưa?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-24',
+    lessonNumber: 24,
+    kit: 'snaplab',
+    board: 'v2',
+    level: 3,
+    levelTitleVi: 'Cấp độ 3: Âm thanh & Cảm biến nâng cao',
+    titleVi: 'Đồng hồ tiếng ồn thư viện',
+    subtitleVi: 'Dùng micro đo tiếng ồn, nhắc cả lớp nói nhỏ lại bằng hình mặt cười và tiếng bíp',
+    estimatedMinutes: 30,
+    steamConceptsVi: ['Âm thanh và mức ồn', 'Ngưỡng cảnh báo', 'Cảm ứng logo'],
+    simulationType: 'canvas-wave',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'ONBOARD',
+        component: 'onboard_mic',
+        labelVi: 'Micro: có sẵn trên micro:bit V2 (lỗ nhỏ cạnh logo), đo mức âm thanh',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_buzzer',
+        labelVi: 'Loa: có sẵn trên micro:bit V2, kêu bíp nhắc nhở',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_touch_logo',
+        labelVi: 'Logo cảm ứng: chạm vào để ra lệnh',
+        cableType: 'Built-in',
+        pinInfo: { microbit: 'Không cần nối' },
+      },
+      {
+        port: 'ONBOARD',
+        component: 'onboard_led_matrix',
+        labelVi: 'Ma trận LED 5×5: ☺ khi yên tĩnh, ✕ khi ồn',
+        cableType: 'Built-in',
+        pinInfo: { microbit: '5x5 LED' },
+      },
+    ],
+    defaultBlocklyBlocks: [
+      'snaplab_forever',
+      'snaplab_read_sound_level',
+      'controls_if',
+      'logic_compare',
+      'snaplab_show_icon',
+      'snaplab_play_beep',
+      'snaplab_on_logo_touched',
+    ],
+    winCondition: {
+      type: 'sequence_complete',
+      descriptionVi: 'Phòng yên tĩnh thì hiện ☺; khi tiếng ồn vượt ngưỡng thì hiện ✕ và kêu bíp; sau khi yên lại thì hiện ☺ trở lại.',
+      targetMetric: 'noise_monitor_cycle',
+      operator: 'sequence',
+      targetValue: ['QUIET_SMILE', 'LOUD_ALARM', 'QUIET_AGAIN'],
+    },
+    aiTutor: {
+      initialGreetingVi: 'Hãy thử kéo mức ồn từ thì thầm đến la hét, xem sóng âm và thanh đo thay đổi thế nào nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 24: Đồng hồ tiếng ồn. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu, không nói trước ngưỡng đúng. Dẫn học sinh tự đo mức ồn lúc yên tĩnh rồi chọn ngưỡng, và nhớ có nhánh "ngược lại" để đèn trở lại cười.',
+      commonMistakes: [
+        {
+          conditionCode: 'THRESHOLD_TOO_LOW',
+          hintVi: 'Cả lúc lớp học im lặng đồng hồ vẫn kêu bíp! Con hãy nhìn mức ồn lúc yên tĩnh là bao nhiêu rồi chọn mốc cao hơn thế nhé?',
+        },
+        {
+          conditionCode: 'MISSING_ELSE',
+          hintVi: 'Lớp đã yên rồi mà hình ✕ vẫn sáng mãi! Khi tiếng ồn xuống thấp, con cần thêm nhánh nào để quay về ☺?',
+        },
+      ],
     },
   },
 ];

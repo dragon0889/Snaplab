@@ -128,6 +128,76 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     label: "Khoảng cách siêu âm",
     json: { message0: "Khoảng cách siêu âm (cm)", output: "Number", colour: 120 },
   },
+  snaplab_on_shake: {
+    label: "Khi lắc micro:bit",
+    json: {
+      message0: "Khi lắc micro:bit",
+      message1: "thì %1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      previousStatement: null, nextStatement: null, colour: 40,
+    },
+  },
+  snaplab_on_logo_touched: {
+    label: "Khi chạm logo",
+    json: {
+      message0: "Khi chạm logo",
+      message1: "thì %1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      previousStatement: null, nextStatement: null, colour: 40,
+    },
+  },
+  snaplab_random_int: {
+    label: "Số ngẫu nhiên",
+    json: {
+      message0: "số ngẫu nhiên từ %1 đến %2",
+      args0: [
+        { type: "field_number", name: "MIN", value: 1, precision: 1 },
+        { type: "field_number", name: "MAX", value: 6, precision: 1 },
+      ],
+      output: "Number", colour: 230,
+    },
+  },
+  snaplab_show_number: {
+    label: "Hiện số",
+    json: {
+      message0: "Hiện số %1 trên đèn LED",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 20,
+    },
+    toolbox: { inputs: { VALUE: numShadow(1) } },
+  },
+  snaplab_show_icon: {
+    label: "Hiện hình",
+    json: {
+      message0: "Hiện hình %1 trên đèn LED",
+      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"]])],
+      previousStatement: null, nextStatement: null, colour: 20,
+    },
+  },
+  snaplab_show_text: {
+    label: "Hiện chữ",
+    json: {
+      message0: "Hiện chữ %1 trên đèn LED",
+      args0: [{ type: "field_input", name: "TEXT", text: "N" }],
+      previousStatement: null, nextStatement: null, colour: 20,
+    },
+  },
+  snaplab_calibrate_compass: {
+    label: "Hiệu chuẩn la bàn",
+    json: { message0: "Hiệu chuẩn la bàn", previousStatement: null, nextStatement: null, colour: 40 },
+  },
+  snaplab_read_tilt_x: {
+    label: "Độ nghiêng",
+    json: { message0: "Độ nghiêng trái/phải (độ)", output: "Number", colour: 120 },
+  },
+  snaplab_read_compass_heading: {
+    label: "Hướng la bàn",
+    json: { message0: "Hướng la bàn (độ)", output: "Number", colour: 120 },
+  },
+  snaplab_read_sound_level: {
+    label: "Mức âm thanh",
+    json: { message0: "Mức âm thanh (0–255)", output: "Number", colour: 120 },
+  },
   snaplab_map_value: {
     label: "Chuyển đổi khoảng giá trị",
     json: {
@@ -229,6 +299,10 @@ const CATEGORY_OF: Record<string, CategoryId> = {
   snaplab_forever: "control", logic_compare: "control", logic_operation: "control", snaplab_wait_seconds: "control", snaplab_wait_ms: "control",
   snaplab_read_light: "sensing", snaplab_read_temp: "sensing", snaplab_read_ultrasonic_cm: "sensing",
   snaplab_on_button_pressed: "sensing", snaplab_on_gamepad_key: "sensing",
+  snaplab_on_shake: "sensing", snaplab_on_logo_touched: "sensing", snaplab_read_tilt_x: "sensing",
+  snaplab_read_compass_heading: "sensing", snaplab_read_sound_level: "sensing",
+  snaplab_show_number: "action", snaplab_show_icon: "action", snaplab_show_text: "action", snaplab_calibrate_compass: "action",
+  snaplab_random_int: "math",
   snaplab_ai_hand_gesture_is: "sensing", snaplab_ai_speech_contains: "sensing",
   snaplab_set_rgb: "action", snaplab_play_beep: "action", snaplab_play_tone_hz: "action", snaplab_set_servo_angle: "action",
   snaplab_set_dc_motor_speed: "action", snaplab_drive_motors: "action", snaplab_display_dashboard_value: "action",

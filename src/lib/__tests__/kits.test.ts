@@ -125,16 +125,16 @@ describe("nextLessonInKit (the 'Bài tiếp' button)", () => {
 });
 
 describe("the real curriculum", () => {
-  it("lessons 1-20 are all 'snaplab' and nothing else is", () => {
+  it("lessons 1-24 are all 'snaplab' and nothing else is", () => {
     const snaplab = SNAPLAB_CURRICULUM.filter((l) => l.kit === DEFAULT_KIT);
     // The array is grouped by level, so lessons 16 and 17 sit after lesson 9: compare as a set.
-    expect(snaplab.map((l) => l.id).sort()).toEqual(Array.from({ length: 20 }, (_, i) => `lesson-${String(i + 1).padStart(2, "0")}`));
+    expect(snaplab.map((l) => l.id).sort()).toEqual(Array.from({ length: 24 }, (_, i) => `lesson-${String(i + 1).padStart(2, "0")}`));
     expect(SNAPLAB_CURRICULUM.filter((l) => l.kit !== DEFAULT_KIT).map((l) => l.id)).toEqual(["superkit-pretty-car"]);
   });
 
-  it("with the flag off, students see exactly lessons 1-20 and the Super Kit lesson is not found", () => {
+  it("with the flag off, students see exactly lessons 1-24 and the Super Kit lesson is not found", () => {
     const visible = visibleLessons(SNAPLAB_CURRICULUM, OFF);
-    expect(visible).toHaveLength(20);
+    expect(visible).toHaveLength(24);
     expect(visible.some((l) => l.id === "superkit-pretty-car")).toBe(false);
     const draft = getLessonById("superkit-pretty-car")!;
     expect(isKitVisible(draft.kit, OFF)).toBe(false);
@@ -142,7 +142,7 @@ describe("the real curriculum", () => {
   });
 
   it("the last SnapLab lesson has no 'Bài tiếp' even though the Super Kit lesson follows it in the array", () => {
-    const last = getLessonById("lesson-20")!;
+    const last = getLessonById("lesson-24")!;
     expect(nextLessonInKit(SNAPLAB_CURRICULUM, last, OFF)).toBeNull();
     expect(nextLessonInKit(SNAPLAB_CURRICULUM, last, ON)).toBeNull();
   });

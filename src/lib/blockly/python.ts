@@ -31,6 +31,16 @@ function setupGenerator() {
     `show_value(${str(b, "LABEL")}, ${val(g, b, "VALUE", Order.NONE)})\n`;
 
   const body = (b: Blockly.Block, g: typeof pythonGenerator) => g.statementToCode(b, "DO") || `${g.INDENT}pass\n`;
+  f.snaplab_show_number = (b, g) => `show_number(${val(g, b, "VALUE", Order.NONE, "0")})\n`;
+  f.snaplab_show_icon = (b) => `show_icon(${str(b, "ICON")})\n`;
+  f.snaplab_show_text = (b) => `show_text(${str(b, "TEXT")})\n`;
+  f.snaplab_calibrate_compass = () => "calibrate_compass()\n";
+  f.snaplab_on_shake = (b, g) => `if was_shaken():\n${body(b, g)}`;
+  f.snaplab_on_logo_touched = (b, g) => `if logo_touched():\n${body(b, g)}`;
+  f.snaplab_read_tilt_x = () => ["read_tilt_x()", Order.FUNCTION_CALL];
+  f.snaplab_read_compass_heading = () => ["read_heading()", Order.FUNCTION_CALL];
+  f.snaplab_read_sound_level = () => ["read_sound()", Order.FUNCTION_CALL];
+  f.snaplab_random_int = (b) => [`random_int(${num(b, "MIN")}, ${num(b, "MAX")})`, Order.FUNCTION_CALL];
   f.snaplab_forever = (b, g) => `while True:
 ${body(b, g)}${g.INDENT}wait_ms(20)
 `;

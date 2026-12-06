@@ -263,6 +263,15 @@ export const AGGREGATES: Record<string, (rows: Row[]) => number> = {
     return buckets.size;
   },
   smooth_servo_steps: smoothServoSteps,
+  /** Different faces (1-6) the dice showed; values outside 1-6 do not count. */
+  distinct_dice_faces: (rows) => {
+    const faces = new Set<number>();
+    for (const r of rows) {
+      const v = num(r, "dice_value");
+      if (v !== null && Number.isInteger(v) && v >= 1 && v <= 6) faces.add(v);
+    }
+    return faces.size;
+  },
   /** 1 once both halves of the alarm were seen: hot -> red + beep, cool -> green + silent. */
   temp_alarm_verified: (rows) => {
     const hot = rows.some((r) => (num(r, "temp_c") ?? 0) > 32 && str(r, "rgb") === "RED" && num(r, "buzzer") === 1);
@@ -295,6 +304,7 @@ export function hasField(rows: Row[], key: string): boolean {
 }
 
 export const REQUIRED_FIELDS: Record<string, string[]> = {
+  distinct_dice_faces: ["dice_value"],
   traffic_light_sequence: ["rgb"],
   ultrasonic_milestones: ["ultrasonic_cm"],
   barrier_cycle: ["ultrasonic_cm", "servo_deg"],

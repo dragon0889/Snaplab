@@ -25,6 +25,10 @@ import { Lesson16Sim } from "@/components/simulations/Lesson16Sim";
 import { Lesson17Sim } from "@/components/simulations/Lesson17Sim";
 import { Lesson18Sim } from "@/components/simulations/Lesson18Sim";
 import { Lesson19Sim } from "@/components/simulations/Lesson19Sim";
+import { Lesson21Sim } from "@/components/simulations/Lesson21Sim";
+import { Lesson22Sim } from "@/components/simulations/Lesson22Sim";
+import { Lesson23Sim } from "@/components/simulations/Lesson23Sim";
+import { Lesson24Sim } from "@/components/simulations/Lesson24Sim";
 import { RoverArenaSim } from "@/components/simulations/RoverArenaSim";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { isWireFree, usesLegacyViewer } from "@/lib/lesson-steps";
@@ -122,6 +126,10 @@ const BLOCK_SIMS: Record<string, { type: SimulationType; Component: ComponentTyp
   "lesson-17": { type: "matter-2d", Component: Lesson17Sim },
   "lesson-18": { type: "ui-motion", Component: Lesson18Sim },
   "lesson-19": { type: "ai-vision", Component: Lesson19Sim },
+  "lesson-21": { type: "ui-motion", Component: Lesson21Sim },
+  "lesson-22": { type: "ui-motion", Component: Lesson22Sim },
+  "lesson-23": { type: "ui-motion", Component: Lesson23Sim },
+  "lesson-24": { type: "canvas-wave", Component: Lesson24Sim },
 };
 
 /** Simulations already rebuilt on `ViewportChrome` (they draw their own stage). The rest are wrapped for now. */
