@@ -1,0 +1,2 @@
+# MicroPython runtimes must reach the browser byte for byte
+public/micropython/*.hex -text
