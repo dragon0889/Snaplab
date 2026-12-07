@@ -192,7 +192,7 @@ export function evaluateWinCondition(win: WinCondition, history: TelemetryFrame[
       status: "waiting",
       messageVi: onlyDemo
         ? "Đây là chương trình mẫu để con xem thôi. Con hãy tự ghép khối lệnh rồi chạy nhé!"
-        : "Chưa có dữ liệu. Con hãy kết nối mạch hoặc bật chế độ giả lập nhé!",
+        : "Chưa có dữ liệu. Con sang bước “Chạy thử” và chạy chương trình nhé!",
       steps: Array.isArray(win.targetValue) && typeof win.targetValue[0] === "string"
         ? (win.targetValue as string[]).map((token) => ({ token, label: TOKEN_LABEL_VI[token] ?? token, done: false }))
         : [],

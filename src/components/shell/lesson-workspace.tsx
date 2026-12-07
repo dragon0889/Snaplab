@@ -91,7 +91,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
     [],
   );
 
-  // Simulation frames (same JSON fields as the board) are graded when no real/mock board is connected.
+  // Simulation frames carry the same JSON fields as the board.
   const [simFrames, setSimFrames] = useState<TelemetryFrame[]>([]);
   const simFrameId = useRef(1);
   const onSimTelemetry = useCallback((data: SimTelemetry) => {
@@ -111,8 +111,8 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
     }
   }, [lesson.id]);
   const clearSimFrames = useCallback(() => setSimFrames([]), []);
-  const history = useMemo(() => (hw.status === "connected" ? hw.history : simFrames), [hw.status, hw.history, simFrames]);
-  const evaluation = useLessonEvaluator(lesson.winCondition, history, { lessonId: lesson.id, hints: lesson.aiTutor.commonMistakes });
+  const boardFrames = useMemo(() => (hw.status === "connected" ? hw.history : []), [hw.status, hw.history]);
+  const evaluation = useLessonEvaluator(lesson.winCondition, simFrames, boardFrames, { lessonId: lesson.id, hints: lesson.aiTutor.commonMistakes });
 
   // Lesson passed: let the result show for a moment, stop the program, then congratulate.
   const [showDone, setShowDone] = useState(false);
