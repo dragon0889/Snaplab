@@ -5,13 +5,14 @@ import {
   enabledKits,
   isKitVisible,
   isSuperkitEnabled,
+  lessonTabOf,
   lessonTabOptions,
   nextLessonInKit,
   parseLessonTab,
   visibleLessons,
   type KitId,
 } from "@/lib/lessons-data/kits";
-import { stepStatus, type StepProgress } from "@/lib/lesson-steps";
+import { isWireFree, stepStatus, type StepProgress } from "@/lib/lesson-steps";
 
 const OFF = enabledKits(false);
 const ON = enabledKits(true);
@@ -45,7 +46,8 @@ describe("which kits are enabled", () => {
 });
 
 describe("parseLessonTab reads ?kit=", () => {
-  it("accepts the two tabs", () => {
+  it("accepts the three tabs", () => {
+    expect(parseLessonTab("superbit")).toBe("superbit");
     expect(parseLessonTab("microbit")).toBe("microbit");
     expect(parseLessonTab("wom-sensor")).toBe("wom-sensor");
   });
@@ -81,14 +83,14 @@ describe("visibleLessons", () => {
 });
 
 describe("lessonTabOptions (the chips above the list)", () => {
-  it("offers all lessons, micro:bit and World of Module", () => {
+  it("offers all lessons, micro:bit, Super:bit and World of Module", () => {
     const options = lessonTabOptions(null);
-    expect(options.map((o) => o.label)).toEqual(["Tất cả", "micro:bit", "World of Module"]);
-    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=microbit", "/lessons?kit=wom-sensor"]);
+    expect(options.map((o) => o.label)).toEqual(["Tất cả", "micro:bit", "Super:bit", "World of Module"]);
+    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=microbit", "/lessons?kit=superbit", "/lessons?kit=wom-sensor"]);
   });
 
   it("marks exactly the active chip, and every href round-trips", () => {
-    expect(lessonTabOptions("wom-sensor").map((o) => o.active)).toEqual([false, false, true]);
+    expect(lessonTabOptions("wom-sensor").map((o) => o.active)).toEqual([false, false, false, true]);
     for (const option of lessonTabOptions(null)) {
       expect(parseLessonTab(new URL(option.href, "http://x").searchParams.get("kit"))).toBe(option.tab);
     }
@@ -133,6 +135,17 @@ describe("the real curriculum", () => {
     const last = getLessonById("lesson-24")!;
     expect(nextLessonInKit(SNAPLAB_CURRICULUM, last, OFF)).toBeNull();
     expect(nextLessonInKit(SNAPLAB_CURRICULUM, last, ON)).toBeNull();
+  });
+});
+
+describe("lessonTabOf (which tab a lesson is listed under)", () => {
+  it("splits the released lessons 8 / 16 / 4", () => {
+    const numbers: Record<string, number[]> = { microbit: [], superbit: [], "wom-sensor": [] };
+    for (const l of visibleLessons(SNAPLAB_CURRICULUM, OFF)) numbers[lessonTabOf(l.kit, isWireFree(l))].push(l.lessonNumber);
+    for (const list of Object.values(numbers)) list.sort((a, b) => a - b);
+    expect(numbers.microbit).toEqual([1, 2, 3, 18, 21, 22, 23, 24]);
+    expect(numbers.superbit).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20]);
+    expect(numbers["wom-sensor"]).toEqual([25, 26, 27, 28]);
   });
 });
 

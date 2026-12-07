@@ -4,7 +4,7 @@ import { Box, Clock, FlaskConical } from "lucide-react";
 import { CompletionBadge } from "@/components/interactive/ProgressCard";
 import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
 import { isWireFree } from "@/lib/lesson-steps";
-import { DEFAULT_KIT, KIT_LABEL, enabledKits, lessonTabOptions, parseLessonTab, visibleLessons } from "@/lib/lessons-data/kits";
+import { DEFAULT_KIT, KIT_LABEL, enabledKits, lessonTabOf, lessonTabOptions, parseLessonTab, visibleLessons } from "@/lib/lessons-data/kits";
 
 export const metadata: Metadata = {
   title: "Bài học · SnapLab",
@@ -12,10 +12,11 @@ export const metadata: Metadata = {
 };
 
 const LEVELS = [1, 2, 3, 4] as const;
-/** Lessons that need nothing but the micro:bit come first; the rest need parts plugged into an expansion board. */
+/** One section per tab, in tab order: no wiring first, then one per expansion board. */
 const GROUPS = [
-  { id: "microbit", title: "micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây.", match: isWireFree },
-  { id: "wom-sensor", title: "World of Module", note: "Nối thêm cảm biến, servo hoặc động cơ vào mạch mở rộng.", match: (l: LessonConfig) => !isWireFree(l) },
+  { id: "microbit", title: "micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây." },
+  { id: "superbit", title: "Super:bit", note: "Nối thêm cảm biến, servo hoặc động cơ vào mạch mở rộng Super:bit." },
+  { id: "wom-sensor", title: "World of Module", note: "Cắm thêm các mô-đun của bộ World of Module." },
 ] as const;
 
 const LEVEL_COLOR: Record<(typeof LEVELS)[number], string> = {
@@ -95,7 +96,7 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
 
       <div className="flex flex-col gap-12">
         {GROUPS.filter((group) => activeTab === null || group.id === activeTab).map((group) => {
-          const groupLessons = lessons.filter(group.match);
+          const groupLessons = lessons.filter((l) => lessonTabOf(l.kit, isWireFree(l)) === group.id);
           if (groupLessons.length === 0) return null;
           return (
             <section key={group.id} aria-labelledby={`group-${group.id}`} className="flex flex-col gap-6">

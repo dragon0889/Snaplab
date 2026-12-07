@@ -52,15 +52,22 @@ export function nextLessonInKit<T extends HasKit & { id: string }>(lessons: read
 }
 
 /**
- * The tabs of the lesson list. They group by what a student has to plug in, not by `kit`:
- * "microbit" = nothing but the micro:bit, "wom-sensor" = every lesson that needs extra parts.
+ * The tabs of the lesson list. They group by the board a student needs:
+ * "microbit" = nothing to plug in, "superbit" / "wom-sensor" = extra parts on that board.
  */
-export type LessonTab = "microbit" | "wom-sensor";
+export type LessonTab = "microbit" | "superbit" | "wom-sensor";
 
 export const LESSON_TABS: readonly { id: LessonTab; label: string }[] = [
   { id: "microbit", label: "micro:bit" },
+  { id: "superbit", label: "Super:bit" },
   { id: "wom-sensor", label: "World of Module" },
 ];
+
+/** The one tab a lesson belongs to. `wireFree` = every part is already on the board. */
+export function lessonTabOf(kit: KitId, wireFree: boolean): LessonTab {
+  if (kit === "wom-sensor") return "wom-sensor";
+  return wireFree ? "microbit" : "superbit";
+}
 
 /** Reads the `?kit=` query value. Unknown values mean "all lessons" (null). */
 export function parseLessonTab(value: string | string[] | null | undefined): LessonTab | null {
