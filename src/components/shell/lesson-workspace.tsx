@@ -221,6 +221,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
           <div className="relative min-h-[60vh] flex-1 lg:min-h-0">
             <SimRunContext.Provider value={runChannel}>
               <LessonStage
+                onCommand={hw.status === "connected" && hw.transport !== "mock" ? hw.sendCommand : undefined}
                 key={runKey}
                 lesson={lesson}
                 step={step}

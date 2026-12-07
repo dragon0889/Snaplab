@@ -19,6 +19,7 @@ import { createProgramSource } from "@/lib/microbit/build-hex";
 import { createSerialTransport } from "@/lib/hardware/serial-transport";
 import { createUsbTransport } from "@/lib/hardware/usb-transport";
 import { createMockTransport } from "@/lib/hardware/mock-transport";
+import { CHUNK_GAP_MS, commandChunks } from "@/lib/hardware/board-commands";
 
 const MAX_FRAMES = 200;
 /** Longer window for lesson grading: sequences can span many seconds of telemetry. */
@@ -52,6 +53,8 @@ export interface UseHardwareConnection {
   setMockMode: (enabled: boolean) => Promise<void>;
   mockMode: boolean;
   send: (text: string) => Promise<void>;
+  /** Sends one command line to the running program, in order and in small pieces. Failures are ignored. */
+  sendCommand: (line: string) => void;
   /** Which micro:bit is plugged in; known after connecting over WebUSB. */
   boardVersion: MicrobitBoard | null;
   /** True when the link can flash a program (only WebUSB can). */
@@ -233,6 +236,19 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
     await current.write(text.endsWith("\n") ? text : `${text}\n`);
   }, []);
 
+  const commandQueueRef = useRef<Promise<void>>(Promise.resolve());
+  const sendCommand = useCallback((line: string) => {
+    commandQueueRef.current = commandQueueRef.current
+      .then(async () => {
+        for (const chunk of commandChunks(line)) {
+          await transportRef.current?.write(chunk);
+          await new Promise((resolve) => setTimeout(resolve, CHUNK_GAP_MS));
+        }
+      })
+      // A dropped cable is already reported by the connection status.
+      .catch(() => undefined);
+  }, []);
+
   const flash = useCallback(async (python: string, onProgress: (p: FlashProgress) => void) => {
     const current = transportRef.current;
     if (!current?.flash) throw new HardwareError("unsupported", "This link cannot flash");
@@ -284,6 +300,7 @@ export function useHardwareConnection(initialBaud: BaudRate = 115200): UseHardwa
     setMockMode,
     mockMode: transportKind === "mock" && status !== "disconnected" && status !== "error",
     send,
+    sendCommand,
     boardVersion,
     canFlash: transportKind === "usb" && status === "connected",
     flash,

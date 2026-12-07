@@ -105,7 +105,12 @@ interface BlockSimProps {
   program: SerializedWorkspace | null;
   onTelemetry?: (data: SimTelemetry) => void;
   onRunStart?: () => void;
+  /** Set when a real micro:bit is connected: the on-screen controls then drive it too. */
+  onCommand?: (line: string) => void;
 }
+
+/** Blocks that wait for a command from the browser. */
+const BROWSER_BLOCKS = ["snaplab_on_gamepad_key", "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains"];
 
 /**
  * Interactive simulations that run the student's Blockly program. A lesson uses one only when its
@@ -159,10 +164,13 @@ export interface LessonStageProps {
   flasher?: Flasher;
   onBlocksChange?: (summary: BlocklySummary, state: SerializedWorkspace) => void;
   onBlocksCheck?: (summary: BlocklySummary) => void;
+  onCommand?: (line: string) => void;
 }
 
 /** The big stage on the left: shows what the current step is about. The steps themselves live in the step rail. */
-export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRunStart, onLegoStep, program = null, flasher, onBlocksChange, onBlocksCheck }: LessonStageProps) {
+export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRunStart, onLegoStep, program = null, flasher, onBlocksChange, onBlocksCheck, onCommand }: LessonStageProps) {
+  // Only on the test step: the "Hiểu" step shows the sample car and must not move the real one.
+  const boardCommand = step === "sim" && lesson.defaultBlocklyBlocks.some((t) => BROWSER_BLOCKS.includes(t)) ? onCommand : undefined;
   const isSim = step === "intro" || step === "sim";
   const sceneLabel = isSim ? SIM_LABEL[lesson.simulationType] : step === "wiring" && isWireFree(lesson) ? "Linh kiện" : STEP_SCENE_LABEL[step];
   const blockSim = BLOCK_SIMS[lesson.id]?.type === lesson.simulationType ? BLOCK_SIMS[lesson.id] : null;
@@ -197,7 +205,16 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
       if (blockSim) {
         const { Component } = blockSim;
         // The "Hiểu" step only shows the sample car: the student's blocks are kept out of it on purpose.
-        const sim = <Component program={step === "intro" ? null : program} onTelemetry={onSimTelemetry} onRunStart={onSimRunStart} />;
+        const sim = (
+          <>
+            {boardCommand && (
+              <p role="status" className="mb-2 rounded-2xl bg-sun/30 p-3 text-sm font-bold">
+                Nút bấm ở đây đang điều khiển cả mạch thật qua cáp USB. Nếu là xe, con kê cho bánh không chạm bàn nhé!
+              </p>
+            )}
+            <Component program={step === "intro" ? null : program} onTelemetry={onSimTelemetry} onRunStart={onSimRunStart} onCommand={boardCommand} />
+          </>
+        );
         return lesson.simulationType === "r3f-3d" ? guard(sim) : sim;
       }
       if (HAS_BARRIER_SIM(lesson)) {

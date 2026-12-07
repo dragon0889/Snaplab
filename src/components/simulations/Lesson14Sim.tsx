@@ -5,6 +5,7 @@ import { motion, motionValue } from "motion/react";
 import { EyeOff, Grab, Hand, Lightbulb, Pointer, RotateCcw, ThumbsUp, Video } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useBlockProgram } from "@/hooks/use-block-program";
+import { useBoardState } from "@/hooks/use-board-state";
 import { useSimLoop } from "@/hooks/use-sim-loop";
 import { useSimTelemetry } from "@/hooks/use-sim-telemetry";
 import { blocks as B, demoProgram, type SerializedWorkspace } from "@/lib/blockly/interpreter";
@@ -171,10 +172,12 @@ export function Lesson14Sim({
   program: workspace,
   onTelemetry,
   onRunStart,
+  onCommand,
 }: {
   program: SerializedWorkspace | null;
   onTelemetry?: (data: SimTelemetry) => void;
   onRunStart?: () => void;
+  onCommand?: (line: string) => void;
 }) {
   // What the student picked: which pose the hand makes, and whether the hand is in front of the camera.
   const [pose, setPose] = useState<PoseKey>("OPEN");
@@ -190,6 +193,7 @@ export function Lesson14Sim({
   const touchRef = useRef(0);
   const gestureRef = useRef<Gesture>("NONE");
   gestureRef.current = analysis.gesture;
+  useBoardState(`gesture:${analysis.gesture}`, onCommand);
   const countRef = useRef(0);
   countRef.current = analysis.count;
   const badSinceRef = useRef(0);

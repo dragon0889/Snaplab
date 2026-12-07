@@ -4,6 +4,7 @@ import { useRef, useState, type ReactNode } from "react";
 import { motion, motionValue } from "motion/react";
 import { EyeOff, Grab, Hand, OctagonAlert, Pointer } from "lucide-react";
 import { useBlockProgram } from "@/hooks/use-block-program";
+import { useBoardState } from "@/hooks/use-board-state";
 import { useSimLoop } from "@/hooks/use-sim-loop";
 import { useSimTelemetry } from "@/hooks/use-sim-telemetry";
 import { blocks as B, demoProgram, type SerializedWorkspace } from "@/lib/blockly/interpreter";
@@ -66,10 +67,12 @@ export function Lesson19Sim({
   program: workspace,
   onTelemetry,
   onRunStart,
+  onCommand,
 }: {
   program: SerializedWorkspace | null;
   onTelemetry?: (data: SimTelemetry) => void;
   onRunStart?: () => void;
+  onCommand?: (line: string) => void;
 }) {
   const [gesture, setGesture] = useState<Gesture>("OPEN");
   const [dist, setDist] = useState(80);
@@ -81,6 +84,8 @@ export function Lesson19Sim({
   const hintRef = useRef(false);
   const [, rerender] = useState(0);
   const [scroll] = useState(() => motionValue(0));
+
+  useBoardState(`gesture:${gesture}`, onCommand);
 
   const program = useBlockProgram({
     program: workspace,

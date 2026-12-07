@@ -84,10 +84,12 @@ export function Lesson15Sim({
   program: workspace,
   onTelemetry,
   onRunStart,
+  onCommand,
 }: {
   program: SerializedWorkspace | null;
   onTelemetry?: (data: SimTelemetry) => void;
   onRunStart?: () => void;
+  onCommand?: (line: string) => void;
 }) {
   // Device state lives in refs and motion values (render-loop rule); React state is only for UI text.
   const deviceRef = useRef({ servo: 0, fan: 0, fanAngle: 0, servoTarget: 0, fanTarget: 0, rgb: "OFF" as Outputs["rgb"] });
@@ -163,6 +165,7 @@ export function Lesson15Sim({
     if (!sentence) return;
     touchRef.current = Date.now();
     speechRef.current = sentence;
+    onCommand?.(`speech:${sentence}`);
     setHeard(sentence);
     setHint(false);
     setNotice(runningRef.current ? null : "Ngôi nhà chưa lắng nghe đâu. Con bấm “Chạy chương trình ngôi nhà” rồi nói lại nhé!");

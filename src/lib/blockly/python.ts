@@ -58,7 +58,7 @@ function setupGenerator() {
 ${body(b, g)}${g.INDENT}wait_ms(20)
 `;
   f.snaplab_on_button_pressed = (b, g) => `if button_pressed(${str(b, "BTN")}):\n${body(b, g)}`;
-  f.snaplab_on_gamepad_key = (b, g) => `if browser_event() == "gamepad:${b.getFieldValue("KEY")}":\n${body(b, g)}`;
+  f.snaplab_on_gamepad_key = (b, g) => `if gamepad_pressed("${b.getFieldValue("KEY")}"):\n${body(b, g)}`;
 
   f.snaplab_read_light = () => ["read_light()", Order.FUNCTION_CALL];
   f.snaplab_read_temp = () => ["read_temp()", Order.FUNCTION_CALL];
@@ -67,8 +67,12 @@ ${body(b, g)}${g.INDENT}wait_ms(20)
     `map_value(${val(g, b, "VALUE", Order.NONE)}, ${num(b, "IN_MIN")}, ${num(b, "IN_MAX")}, ${num(b, "OUT_MIN")}, ${num(b, "OUT_MAX")})`,
     Order.FUNCTION_CALL,
   ];
-  f.snaplab_ai_hand_gesture_is = (b) => [`browser_event() == "gesture:${b.getFieldValue("GESTURE")}"`, Order.RELATIONAL];
-  f.snaplab_ai_speech_contains = (b) => [`${str(b, "WORD")} in browser_event()`, Order.RELATIONAL];
+  f.snaplab_ai_hand_gesture_is = (b) => [`gesture_is("${b.getFieldValue("GESTURE")}")`, Order.FUNCTION_CALL];
+  // Lower-cased here because MicroPython's lower() leaves letters such as "Đ" alone.
+  f.snaplab_ai_speech_contains = (b) => [
+    `speech_has(${JSON.stringify(String(b.getFieldValue("WORD")).normalize("NFC").trim().toLowerCase())})`,
+    Order.FUNCTION_CALL,
+  ];
 
   // Let us split user-defined functions (emitted first) from the main program.
   const originalFinish = pythonGenerator.finish.bind(pythonGenerator);

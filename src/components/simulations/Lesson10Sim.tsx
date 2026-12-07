@@ -97,10 +97,12 @@ export function Lesson10Sim({
   program: workspace,
   onTelemetry,
   onRunStart,
+  onCommand,
 }: {
   program: SerializedWorkspace | null;
   onTelemetry?: (data: SimTelemetry) => void;
   onRunStart?: () => void;
+  onCommand?: (line: string) => void;
 }) {
   // Car state lives in refs and motion values, never in React state (60 FPS rule).
   const carRef = useRef({ ...START, left: 0, right: 0 });
@@ -141,6 +143,7 @@ export function Lesson10Sim({
     heldRef.current = key;
     setHeld(key);
     touchRef.current = Date.now();
+    onCommand?.(`gamepad:${key}`);
     handledRef.current = program.hasGamepadHandler(key);
     // The student's blocks decide what the car does; otherwise the pad drives it directly.
     if (handledRef.current) program.fireGamepad(key);
@@ -283,7 +286,7 @@ export function Lesson10Sim({
       <div className="flex items-center justify-between gap-2 rounded-2xl bg-sun/20 p-3">
         <p className="font-bold">Thử lái xe đi hết chữ Z nhé</p>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => { setWheels(0, 0); rerender((n) => n + 1); }}>
+          <Button variant="outline" size="sm" onClick={() => { onCommand?.("brake:"); setWheels(0, 0); rerender((n) => n + 1); }}>
             <Square className="h-4 w-4" aria-hidden /> Phanh
           </Button>
           <Button variant="outline" size="sm" onClick={resetCar}>

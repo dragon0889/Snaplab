@@ -154,17 +154,55 @@ set_motor("MOTOR-B", 0)
 `,
   },
 
+  // Commands from the browser over USB, one per line (see src/lib/hardware/board-commands.ts).
+  // Every check first reads what has arrived, so several "if" blocks all see the same state.
   browser: {
     microbit: `uart.init(baudrate=115200)
 
+_rx = b""
+_gesture = "NONE"       # stays until the browser sends another one
+_speech = ""            # kept for a short moment, like in the simulator
+_speech_at = 0
+_keys = set()           # key presses not handled yet
 
-def browser_event():
-    # Trình duyệt gửi từng dòng qua cổng USB, ví dụ "gamepad:UP" hoặc "gesture:FIST"
+
+def _read_browser():
+    global _rx, _gesture, _speech, _speech_at
     if uart.any():
-        line = uart.readline()
-        if line:
-            return str(line, "utf-8").strip()
-    return ""
+        _rx = (_rx + (uart.read() or b""))[-200:]
+    while b"\\n" in _rx:
+        line, _rx = _rx.split(b"\\n", 1)
+        try:
+            kind, value = str(line, "utf-8").strip().split(":", 1)
+        except ValueError:
+            continue    # a broken line: wait for the next one
+        if kind == "gesture":
+            _gesture = value
+        elif kind == "speech":
+            _speech = value
+            _speech_at = utime.ticks_ms()
+        elif kind == "gamepad":
+            _keys.add(value)
+        elif kind == "brake" and "drive" in globals():
+            drive("STOP")
+
+
+def gesture_is(name):
+    _read_browser()
+    return _gesture == name
+
+
+def speech_has(word):
+    _read_browser()
+    return word != "" and word in _speech and utime.ticks_diff(utime.ticks_ms(), _speech_at) < 1600
+
+
+def gamepad_pressed(key):
+    _read_browser()
+    if key in _keys:
+        _keys.remove(key)
+        return True
+    return False
 `,
   },
 
