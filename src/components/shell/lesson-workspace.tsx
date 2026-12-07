@@ -23,6 +23,7 @@ import { DEFAULT_KIT, KIT_LABEL, enabledKits, nextLessonInKit } from "@/lib/less
 import { getSteps, parseStep, stepStatus, type StepProgress } from "@/lib/lesson-steps";
 import { CompletionCard } from "./completion-card";
 import { LessonStage } from "./lesson-stage";
+import { BackToList } from "@/components/interactive/BackToList";
 import { StepPanel } from "./step-panel";
 
 /** After the lesson is passed the running program gets this long to show the result, then it is stopped. */
@@ -194,7 +195,8 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
       <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-line bg-canvas px-4">
         <div className="flex min-w-0 items-center gap-4">
-          <Link href="/lessons" className="flex shrink-0 items-center gap-2" aria-label="Về danh sách bài học">
+          <BackToList />
+          <Link href="/lessons" className="hidden shrink-0 items-center gap-2 sm:flex" aria-label="Về danh sách bài học">
             <span className="grid h-10 w-10 place-items-center rounded-control bg-ink text-white">
               <FlaskConical className="h-6 w-6" aria-hidden />
             </span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Box, Clock, FlaskConical } from "lucide-react";
+import { RememberList } from "@/components/interactive/BackToList";
 import { CompletionBadge } from "@/components/interactive/ProgressCard";
 import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
 import { isWireFree } from "@/lib/lesson-steps";
@@ -69,6 +70,7 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
+      <RememberList href={activeTab ? `/lessons?kit=${activeTab}` : "/lessons"} />
       <header className="mb-6 flex items-center gap-3">
         <span className="grid h-12 w-12 place-items-center rounded-2xl bg-sun shadow-[0_3px_0_#d9a416]">
           <FlaskConical className="h-7 w-7" aria-hidden />
