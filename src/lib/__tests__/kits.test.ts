@@ -5,9 +5,9 @@ import {
   enabledKits,
   isKitVisible,
   isSuperkitEnabled,
-  kitFilterOptions,
+  lessonTabOptions,
   nextLessonInKit,
-  parseKitFilter,
+  parseLessonTab,
   visibleLessons,
   type KitId,
 } from "@/lib/lessons-data/kits";
@@ -44,22 +44,18 @@ describe("which kits are enabled", () => {
   });
 });
 
-describe("parseKitFilter reads ?kit=", () => {
-  it("accepts an enabled kit", () => {
-    expect(parseKitFilter("yahboom-superkit", ON)).toBe("yahboom-superkit");
-    expect(parseKitFilter("snaplab", ON)).toBe("snaplab");
+describe("parseLessonTab reads ?kit=", () => {
+  it("accepts the two tabs", () => {
+    expect(parseLessonTab("microbit")).toBe("microbit");
+    expect(parseLessonTab("wom-sensor")).toBe("wom-sensor");
   });
 
   it("ignores unknown values and means 'all' (null)", () => {
-    for (const value of ["nope", "", undefined, null]) expect(parseKitFilter(value, ON)).toBeNull();
-  });
-
-  it("a kit that is switched off cannot be selected through the URL", () => {
-    expect(parseKitFilter("yahboom-superkit", OFF)).toBeNull();
+    for (const value of ["nope", "snaplab", "yahboom-superkit", "", undefined, null]) expect(parseLessonTab(value)).toBeNull();
   });
 
   it("takes the first value when the parameter is repeated", () => {
-    expect(parseKitFilter(["snaplab", "yahboom-superkit"], ON)).toBe("snaplab");
+    expect(parseLessonTab(["microbit", "wom-sensor"])).toBe("microbit");
   });
 });
 
@@ -84,27 +80,17 @@ describe("visibleLessons", () => {
   });
 });
 
-describe("kitFilterOptions (the chips above the list)", () => {
-  it("never offers the Super Kit while the flag is off, and has no chips for a single kit", () => {
-    expect(kitFilterOptions(OFF, null).map((o) => o.label)).toEqual(["Tất cả", "SnapLab", "World of Module"]);
-    expect(kitFilterOptions(["snaplab"], null)).toEqual([]);
+describe("lessonTabOptions (the chips above the list)", () => {
+  it("offers all lessons, micro:bit and World of Module", () => {
+    const options = lessonTabOptions(null);
+    expect(options.map((o) => o.label)).toEqual(["Tất cả", "micro:bit", "World of Module"]);
+    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=microbit", "/lessons?kit=wom-sensor"]);
   });
 
-  it("offers 'Tất cả' plus every enabled kit when the flag is on", () => {
-    const options = kitFilterOptions(ON, null);
-    expect(options.map((o) => o.label)).toEqual(["Tất cả", "SnapLab", "World of Module", "Super Kit"]);
-    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=snaplab", "/lessons?kit=wom-sensor", "/lessons?kit=yahboom-superkit"]);
-  });
-
-  it("marks exactly the active chip", () => {
-    expect(kitFilterOptions(ON, null).map((o) => o.active)).toEqual([true, false, false, false]);
-    expect(kitFilterOptions(ON, "yahboom-superkit").map((o) => o.active)).toEqual([false, false, false, true]);
-  });
-
-  it("every href round-trips through parseKitFilter", () => {
-    for (const option of kitFilterOptions(ON, null)) {
-      const value = new URL(option.href, "http://x").searchParams.get("kit");
-      expect(parseKitFilter(value, ON)).toBe(option.kit);
+  it("marks exactly the active chip, and every href round-trips", () => {
+    expect(lessonTabOptions("wom-sensor").map((o) => o.active)).toEqual([false, false, true]);
+    for (const option of lessonTabOptions(null)) {
+      expect(parseLessonTab(new URL(option.href, "http://x").searchParams.get("kit"))).toBe(option.tab);
     }
   });
 });

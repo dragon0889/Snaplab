@@ -4,7 +4,7 @@ import { Box, Clock, FlaskConical } from "lucide-react";
 import { CompletionBadge } from "@/components/interactive/ProgressCard";
 import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
 import { isWireFree } from "@/lib/lesson-steps";
-import { DEFAULT_KIT, KIT_LABEL, enabledKits, kitFilterOptions, parseKitFilter, visibleLessons } from "@/lib/lessons-data/kits";
+import { DEFAULT_KIT, KIT_LABEL, enabledKits, lessonTabOptions, parseLessonTab, visibleLessons } from "@/lib/lessons-data/kits";
 
 export const metadata: Metadata = {
   title: "Bài học · SnapLab",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 const LEVELS = [1, 2, 3, 4] as const;
 /** Lessons that need nothing but the micro:bit come first; the rest need parts plugged into an expansion board. */
 const GROUPS = [
-  { id: "microbit-only", title: "Chỉ cần micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây.", match: isWireFree },
-  { id: "with-parts", title: "Cần thêm linh kiện", note: "Nối thêm cảm biến, servo hoặc động cơ vào mạch mở rộng. Bài dùng bộ World of Module có ghi tên bộ.", match: (l: LessonConfig) => !isWireFree(l) },
+  { id: "microbit", title: "micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây.", match: isWireFree },
+  { id: "wom-sensor", title: "World of Module", note: "Nối thêm cảm biến, servo hoặc động cơ vào mạch mở rộng.", match: (l: LessonConfig) => !isWireFree(l) },
 ] as const;
 
 const LEVEL_COLOR: Record<(typeof LEVELS)[number], string> = {
@@ -63,9 +63,8 @@ function LessonCard({ lesson }: { lesson: LessonConfig }) {
 
 export default async function LessonsPage({ searchParams }: { searchParams: Promise<{ kit?: string | string[] }> }) {
   const enabled = enabledKits();
-  const activeKit = parseKitFilter((await searchParams).kit, enabled);
-  const lessons = visibleLessons(SNAPLAB_CURRICULUM, enabled, activeKit);
-  const filterOptions = kitFilterOptions(enabled, activeKit);
+  const activeTab = parseLessonTab((await searchParams).kit);
+  const lessons = visibleLessons(SNAPLAB_CURRICULUM, enabled);
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-6">
@@ -79,25 +78,23 @@ export default async function LessonsPage({ searchParams }: { searchParams: Prom
         </div>
       </header>
 
-      {filterOptions.length > 0 && (
-        <nav aria-label="Lọc bài học theo bộ kit" className="mb-6 flex flex-wrap gap-2">
-          {filterOptions.map((option) => (
-            <Link
-              key={option.kit ?? "all"}
-              href={option.href}
-              aria-current={option.active ? "page" : undefined}
-              className={`rounded-full border px-4 py-2 text-sm font-extrabold transition focus-visible:outline-2 focus-visible:outline-sky ${
-                option.active ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:border-ink"
-              }`}
-            >
-              {option.label}
-            </Link>
-          ))}
-        </nav>
-      )}
+      <nav aria-label="Chọn nhóm bài học" className="mb-6 flex flex-wrap gap-2">
+        {lessonTabOptions(activeTab).map((option) => (
+          <Link
+            key={option.tab ?? "all"}
+            href={option.href}
+            aria-current={option.active ? "page" : undefined}
+            className={`rounded-full border px-4 py-2 text-sm font-extrabold transition focus-visible:outline-2 focus-visible:outline-sky ${
+              option.active ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:border-ink"
+            }`}
+          >
+            {option.label}
+          </Link>
+        ))}
+      </nav>
 
       <div className="flex flex-col gap-12">
-        {GROUPS.map((group) => {
+        {GROUPS.filter((group) => activeTab === null || group.id === activeTab).map((group) => {
           const groupLessons = lessons.filter(group.match);
           if (groupLessons.length === 0) return null;
           return (

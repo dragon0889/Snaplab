@@ -31,12 +31,6 @@ export function enabledKits(superkit: boolean = isSuperkitEnabled()): KitId[] {
   return ALL_KITS.filter((kit) => kit !== "yahboom-superkit" || superkit);
 }
 
-/** Reads the `?kit=` query value. Unknown values and kits that are switched off mean "no filter" (null). */
-export function parseKitFilter(value: string | string[] | null | undefined, enabled: readonly KitId[]): KitId | null {
-  const raw = Array.isArray(value) ? value[0] : value;
-  return enabled.find((kit) => kit === raw) ?? null;
-}
-
 interface HasKit {
   kit: KitId;
 }
@@ -57,22 +51,35 @@ export function nextLessonInKit<T extends HasKit & { id: string }>(lessons: read
   return index === -1 ? null : (sameKit[index + 1] ?? null);
 }
 
-export interface KitFilterOption {
-  /** null = "all kits". */
-  kit: KitId | null;
+/**
+ * The tabs of the lesson list. They group by what a student has to plug in, not by `kit`:
+ * "microbit" = nothing but the micro:bit, "wom-sensor" = every lesson that needs extra parts.
+ */
+export type LessonTab = "microbit" | "wom-sensor";
+
+export const LESSON_TABS: readonly { id: LessonTab; label: string }[] = [
+  { id: "microbit", label: "micro:bit" },
+  { id: "wom-sensor", label: "World of Module" },
+];
+
+/** Reads the `?kit=` query value. Unknown values mean "all lessons" (null). */
+export function parseLessonTab(value: string | string[] | null | undefined): LessonTab | null {
+  const raw = Array.isArray(value) ? value[0] : value;
+  return LESSON_TABS.find((tab) => tab.id === raw)?.id ?? null;
+}
+
+export interface LessonTabOption {
+  /** null = "all lessons". */
+  tab: LessonTab | null;
   label: string;
   href: string;
   active: boolean;
 }
 
-/**
- * The chips above the lesson list. With a single kit there is nothing to filter, so no chips at all
- * (a student on a site without the Super Kit never sees the word).
- */
-export function kitFilterOptions(enabled: readonly KitId[], active: KitId | null): KitFilterOption[] {
-  if (enabled.length < 2) return [];
+/** The chips above the lesson list. */
+export function lessonTabOptions(active: LessonTab | null): LessonTabOption[] {
   return [
-    { kit: null, label: "Tất cả", href: "/lessons", active: active === null },
-    ...enabled.map((kit) => ({ kit, label: KIT_LABEL[kit], href: `/lessons?kit=${kit}`, active: active === kit })),
+    { tab: null, label: "Tất cả", href: "/lessons", active: active === null },
+    ...LESSON_TABS.map(({ id, label }) => ({ tab: id, label, href: `/lessons?kit=${id}`, active: active === id })),
   ];
 }
