@@ -61,7 +61,7 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     json: {
       message0: "Quay %1 góc %2 độ",
       args0: [
-        dropdown("PORT", [["Servo 1", "SERVO-1"], ["Servo 2", "SERVO-2"]]),
+        dropdown("PORT", [["Servo S1", "SERVO-1"], ["Servo S2", "SERVO-2"]]),
         { type: "input_value", name: "ANGLE", check: "Number" },
       ],
       previousStatement: null, nextStatement: null, colour: 210,
@@ -73,7 +73,7 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     json: {
       message0: "Đặt tốc độ %1 là %2 %%",
       args0: [
-        dropdown("PORT", [["Động cơ A", "MOTOR-A"], ["Động cơ B", "MOTOR-B"]]),
+        dropdown("PORT", [["Động cơ trái (M1)", "MOTOR-A"], ["Động cơ phải (M3)", "MOTOR-B"]]),
         { type: "input_value", name: "SPEED", check: "Number" },
       ],
       previousStatement: null, nextStatement: null, colour: 230,

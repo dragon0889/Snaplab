@@ -15,16 +15,13 @@ import { isWireFree } from "@/lib/lesson-steps";
 
 type Socket = { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC">; x: number; y: number; short: string };
 
-/** Physical sockets on the SnapLab PH2.0 shield, laid out as on the board. */
+/** The sockets the lessons use on the Yahboom Super:bit board, named as printed on it. */
 const SOCKETS: Socket[] = [
-  { port: "PH2.0-1", x: 30, y: 40, short: "PH2.0-1" },
-  { port: "PH2.0-2", x: 30, y: 100, short: "PH2.0-2" },
-  { port: "PH2.0-3", x: 30, y: 160, short: "PH2.0-3" },
-  { port: "PH2.0-4", x: 30, y: 220, short: "I2C" },
-  { port: "SERVO-1", x: 250, y: 40, short: "SERVO-1" },
-  { port: "SERVO-2", x: 250, y: 100, short: "SERVO-2" },
-  { port: "MOTOR-A", x: 250, y: 160, short: "MOTOR-A" },
-  { port: "MOTOR-B", x: 250, y: 220, short: "MOTOR-B" },
+  { port: "PH2.0-1", x: 30, y: 40, short: "P1·P2" },
+  { port: "SERVO-1", x: 250, y: 40, short: "S1" },
+  { port: "SERVO-2", x: 250, y: 100, short: "S2" },
+  { port: "MOTOR-A", x: 250, y: 160, short: "M1" },
+  { port: "MOTOR-B", x: 250, y: 220, short: "M3" },
 ];
 
 /** The World of Module board: sensor sockets on both sides, servo headers at the bottom corners. */
@@ -120,15 +117,16 @@ export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: Mic
   const isWom = ports.some((p) => p.port in WOM_PORT_REFERENCE);
   const reference: Record<string, { voltage: string }> = isWom ? WOM_PORT_REFERENCE : SNAPLAB_PORT_REFERENCE;
   const sockets = isWom ? womSockets(new Set(ports.map((p) => p.port))) : SOCKETS;
-  const boardTitle = isWom ? "Mạch mở rộng World of Module" : "Mạch mở rộng SnapLab";
+  const boardTitle = isWom ? "Mạch mở rộng World of Module" : "Mạch mở rộng Super:bit";
   const wired = new Map(ports.filter((p) => p.port in reference).map((p) => [p.port, p]));
+  const socketName = new Map<string, string>(sockets.map((s) => [s.port, s.short]));
   const extras = ports.filter((p) => !(p.port in reference));
 
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-2 font-extrabold">
-          <Cable className="h-5 w-5 text-sky" aria-hidden /> Sơ đồ cắm cổng PH2.0
+          <Cable className="h-5 w-5 text-sky" aria-hidden /> Sơ đồ cắm dây
         </p>
         <span className="rounded-full bg-ink/5 px-3 py-1 text-sm font-bold">{BOARD_LABEL[board]}</span>
       </div>
@@ -139,7 +137,7 @@ export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: Mic
           {BOARD_LABEL[board]}
         </text>
         <text x="200" y="170" textAnchor="middle" fill="#9ad4ff" fontSize="11" fontWeight="700">
-          {isWom ? "World of Module" : "Mạch mở rộng SnapLab"}
+          {isWom ? "World of Module" : "Super:bit"}
         </text>
         {sockets.map((s) => {
           const mapping = wired.get(s.port);
@@ -191,7 +189,7 @@ export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: Mic
               <span className="mt-1 h-4 w-4 shrink-0 rounded-full" style={{ background: CABLE_COLOR[p.cableType] }} aria-hidden />
               <div className="min-w-0 text-sm">
                 <p className="font-extrabold">
-                  {p.port === "ONBOARD" ? "Trên mạch" : p.port === "WEBCAM" ? "Webcam" : p.port === "MIC" ? "Micro" : p.port in WOM_PORT_REFERENCE ? `Cổng ${WOM_PORT_REFERENCE[p.port as WomPortType].short}` : p.port}: {p.labelVi}
+                  {p.port === "ONBOARD" ? "Trên mạch" : p.port === "WEBCAM" ? "Webcam" : p.port === "MIC" ? "Micro" : socketName.has(p.port) ? `Cổng ${socketName.get(p.port)}` : p.port}: {p.labelVi}
                 </p>
                 <p className="text-ink/70">{CABLE_LABEL[p.cableType]}</p>
                 <p className="font-mono text-xs text-ink/70">

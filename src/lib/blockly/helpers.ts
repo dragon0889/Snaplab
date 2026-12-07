@@ -23,10 +23,12 @@ def wait_ms(ms):
 `,
   },
 
-  // --- Siêu âm HC-SR04P (PH2.0-1): Trigger 10µs, đo độ rộng xung Echo ---
+  // --- Ultrasonic on the Super:bit: Trig = P1, Echo = P2 (Yahboom's wiring diagram; P0 is the board's buzzer) ---
   ultrasonic: {
-    microbit: `_trig = pin0   # PH2.0-1: Trig = P0
-_echo = pin1   # PH2.0-1: Echo = P1
+    microbit: `import machine
+
+_trig = pin1   # Super:bit: Trig = P1
+_echo = pin2   # Super:bit: Echo = P2
 
 
 def read_distance_cm():
@@ -35,7 +37,7 @@ def read_distance_cm():
     _trig.write_digital(1)
     utime.sleep_us(10)        # xung Trigger 10µs
     _trig.write_digital(0)
-    duration = microbit.pulse_in(_echo, 1, 30000)   # độ rộng xung Echo (µs)
+    duration = machine.time_pulse_us(_echo, 1, 30000)   # độ rộng xung Echo (µs)
     if duration < 0:
         return 999            # không thấy vật cản
     return (duration * 0.0343) / 2   # cm = (thời gian × tốc độ âm thanh) / 2
@@ -57,17 +59,33 @@ def read_distance_cm():
 `,
   },
 
-  // --- Servo SG90 (SERVO-1/2): PWM 50Hz, xung 0.5ms–2.5ms ứng với 0°–180° ---
+  // --- Super:bit servos and DC motors sit behind a PCA9685 PWM chip on I2C, not on micro:bit pins.
+  // Addresses and registers follow Yahboom's SuperBitLibV2 MakeCode driver. ---
+  pca9685: {
+    microbit: `def _pca_write(register, value):
+    i2c.write(0x40, bytes([register, value]))
+
+
+_pca_write(0x00, 0x10)    # sleep, so the frequency can be set
+_pca_write(0xFE, 121)     # 50 Hz
+_pca_write(0x00, 0x00)
+sleep(5)
+_pca_write(0x00, 0xA1)    # wake up, auto-increment registers
+
+
+def _pwm(channel, duty):    # duty 0..4095
+    i2c.write(0x40, bytes([0x06 + 4 * channel, 0, 0, duty & 0xFF, duty >> 8]))
+`,
+  },
+
   servo: {
-    microbit: `_servos = {"SERVO-1": pin15, "SERVO-2": pin16}   # SERVO-1 = P15, SERVO-2 = P16
-for _p in _servos.values():
-    _p.set_analog_period(20)                # 50Hz = chu kỳ 20ms
+    microbit: `_SERVOS = {"SERVO-1": 0, "SERVO-2": 1}    # headers S1 and S2
 
 
 def set_servo(port, angle):
     angle = max(0, min(180, angle))
-    pulse_ms = 0.5 + (angle / 180) * 2.0    # 0.5ms → 2.5ms
-    _servos[port].write_analog(int(pulse_ms / 20 * 1023))
+    pulse_us = 600 + angle * 10            # 0.6ms → 2.4ms
+    _pwm(_SERVOS[port], int(pulse_us * 4096 / 20000))
 `,
   },
 
@@ -99,14 +117,28 @@ def beep():
 `,
   },
 
+  // Left wheel on M1, right wheel on M3, as in Yahboom's car programs: (forward channel, backward channel).
   motors: {
-    // micro:bit motors go through an I2C driver whose protocol is not defined yet.
-    microbit: `def set_motor(port, speed):
-    raise NotImplementedError("Động cơ DC chưa hỗ trợ trên micro:bit")
+    microbit: `_MOTORS = {"MOTOR-A": (9, 8), "MOTOR-B": (12, 13)}    # M1, M3
+_WHEELS = {"FORWARD": (1, 1), "BACKWARD": (-1, -1), "LEFT": (-1, 1), "RIGHT": (1, -1), "STOP": (0, 0)}
 
 
-def drive(direction, speed=70):
-    raise NotImplementedError("Động cơ DC chưa hỗ trợ trên micro:bit")
+def set_motor(port, speed):    # speed -100..100
+    speed = max(-100, min(100, speed))
+    forward, backward = _MOTORS[port]
+    duty = int(abs(speed) * 4095 / 100)
+    _pwm(forward, duty if speed > 0 else 0)
+    _pwm(backward, duty if speed < 0 else 0)
+
+
+def drive(direction, speed=60):
+    left, right = _WHEELS[direction]
+    set_motor("MOTOR-A", left * speed)
+    set_motor("MOTOR-B", right * speed)
+
+
+set_motor("MOTOR-A", 0)    # the chip keeps its last value when the micro:bit restarts
+set_motor("MOTOR-B", 0)
 `,
   },
 
@@ -329,9 +361,9 @@ export const NEEDS: Record<string, string[]> = {
   snaplab_read_ultrasonic_cm: ["ultrasonic"],
   snaplab_read_light: ["light"],
   snaplab_read_temp: ["temp"],
-  snaplab_set_servo_angle: ["servo"],
-  snaplab_set_dc_motor_speed: ["motors"],
-  snaplab_drive_motors: ["motors"],
+  snaplab_set_servo_angle: ["pca9685", "servo"],
+  snaplab_set_dc_motor_speed: ["pca9685", "motors"],
+  snaplab_drive_motors: ["pca9685", "motors"],
   snaplab_on_button_pressed: ["button"],
   snaplab_display_dashboard_value: ["dashboard"],
   snaplab_on_gamepad_key: ["browser"],
@@ -375,8 +407,8 @@ export const LOOP_TRIGGERS = new Set([
 /** Blocks that have no working implementation on a board yet. */
 export const UNSUPPORTED: Record<Board, Set<string>> = {
   // The microphone and the touch logo only exist on the V2 board.
-  v1: new Set(["snaplab_set_dc_motor_speed", "snaplab_drive_motors", "snaplab_read_sound_level", "snaplab_on_logo_touched"]),
-  v2: new Set(["snaplab_set_dc_motor_speed", "snaplab_drive_motors"]),
+  v1: new Set(["snaplab_read_sound_level", "snaplab_on_logo_touched"]),
+  v2: new Set<string>(),
 };
 
 export function buildPrelude(_board: Board, blockTypes: Iterable<string>): string {
