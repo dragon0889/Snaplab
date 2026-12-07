@@ -20,12 +20,12 @@ const lesson = (id: string, kit: KitId) => ({ id, kit });
 const SAMPLE = [lesson("a", "snaplab"), lesson("sk-1", "yahboom-superkit"), lesson("b", "snaplab"), lesson("sk-2", "yahboom-superkit")];
 
 describe("which kits are enabled", () => {
-  it("shows only the default kit while the flag is off", () => {
-    expect(OFF).toEqual(["snaplab"]);
+  it("shows the two released kits while the flag is off", () => {
+    expect(OFF).toEqual(["snaplab", "wom-sensor"]);
   });
 
   it("adds the Super Kit when the flag is on, after the default kit", () => {
-    expect(ON).toEqual(["snaplab", "yahboom-superkit"]);
+    expect(ON).toEqual(["snaplab", "wom-sensor", "yahboom-superkit"]);
   });
 
   it("reads NEXT_PUBLIC_ENABLE_SUPERKIT: only the exact value 1 turns it on", () => {
@@ -85,19 +85,20 @@ describe("visibleLessons", () => {
 });
 
 describe("kitFilterOptions (the chips above the list)", () => {
-  it("has no chips at all while there is only one kit, so a student never sees the Super Kit", () => {
-    expect(kitFilterOptions(OFF, null)).toEqual([]);
+  it("never offers the Super Kit while the flag is off, and has no chips for a single kit", () => {
+    expect(kitFilterOptions(OFF, null).map((o) => o.label)).toEqual(["Tất cả", "SnapLab", "World of Module"]);
+    expect(kitFilterOptions(["snaplab"], null)).toEqual([]);
   });
 
   it("offers 'Tất cả' plus every enabled kit when the flag is on", () => {
     const options = kitFilterOptions(ON, null);
-    expect(options.map((o) => o.label)).toEqual(["Tất cả", "SnapLab", "Super Kit"]);
-    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=snaplab", "/lessons?kit=yahboom-superkit"]);
+    expect(options.map((o) => o.label)).toEqual(["Tất cả", "SnapLab", "World of Module", "Super Kit"]);
+    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=snaplab", "/lessons?kit=wom-sensor", "/lessons?kit=yahboom-superkit"]);
   });
 
   it("marks exactly the active chip", () => {
-    expect(kitFilterOptions(ON, null).map((o) => o.active)).toEqual([true, false, false]);
-    expect(kitFilterOptions(ON, "yahboom-superkit").map((o) => o.active)).toEqual([false, false, true]);
+    expect(kitFilterOptions(ON, null).map((o) => o.active)).toEqual([true, false, false, false]);
+    expect(kitFilterOptions(ON, "yahboom-superkit").map((o) => o.active)).toEqual([false, false, false, true]);
   });
 
   it("every href round-trips through parseKitFilter", () => {
@@ -125,16 +126,17 @@ describe("nextLessonInKit (the 'Bài tiếp' button)", () => {
 });
 
 describe("the real curriculum", () => {
-  it("lessons 1-24 are all 'snaplab' and nothing else is", () => {
+  it("lessons 1-24 are 'snaplab', 25-28 are World of Module", () => {
     const snaplab = SNAPLAB_CURRICULUM.filter((l) => l.kit === DEFAULT_KIT);
     // The array is grouped by level, so lessons 16 and 17 sit after lesson 9: compare as a set.
     expect(snaplab.map((l) => l.id).sort()).toEqual(Array.from({ length: 24 }, (_, i) => `lesson-${String(i + 1).padStart(2, "0")}`));
-    expect(SNAPLAB_CURRICULUM.filter((l) => l.kit !== DEFAULT_KIT).map((l) => l.id)).toEqual(["superkit-pretty-car"]);
+    expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "wom-sensor").map((l) => l.id)).toEqual(["lesson-25", "lesson-26", "lesson-27", "lesson-28"]);
+    expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "yahboom-superkit").map((l) => l.id)).toEqual(["superkit-pretty-car"]);
   });
 
-  it("with the flag off, students see exactly lessons 1-24 and the Super Kit lesson is not found", () => {
+  it("with the flag off, students see exactly lessons 1-28 and the Super Kit lesson is not found", () => {
     const visible = visibleLessons(SNAPLAB_CURRICULUM, OFF);
-    expect(visible).toHaveLength(24);
+    expect(visible).toHaveLength(28);
     expect(visible.some((l) => l.id === "superkit-pretty-car")).toBe(false);
     const draft = getLessonById("superkit-pretty-car")!;
     expect(isKitVisible(draft.kit, OFF)).toBe(false);

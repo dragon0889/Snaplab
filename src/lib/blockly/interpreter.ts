@@ -38,6 +38,16 @@ export interface Inputs {
   sound?: number;
   /** True while the touch logo is pressed (micro:bit V2). */
   logoTouched?: boolean;
+  /** World of Module kit: the human body (PIR) sensor sees someone. */
+  pir?: boolean;
+  /** The infrared module has something in front of it. */
+  irBlocked?: boolean;
+  /** Where the joystick module is pushed. */
+  rocker?: "NONE" | "LEFT" | "RIGHT" | "UP" | "DOWN";
+  /** The plug-in button module is held down. */
+  moduleButton?: boolean;
+  /** The plug-in light module, 0..1023 (brighter is higher). */
+  moduleLight?: number;
 }
 
 /** What the 5x5 LED matrix shows. */
@@ -59,9 +69,17 @@ export interface Outputs {
   display: LedDisplay;
   /** Set once the program ran the compass calibration. */
   compassCalibrated: boolean;
+  /** The plug-in RGB light module ("OFF", "WHITE", ...). */
+  moduleRgb: string;
+  /** What the 4-digit display module shows; null while it is blank. */
+  tube: number | null;
+  /** The one number the "remember" blocks keep. */
+  memory: number;
+  /** Brightest reading seen by `snaplab_keep_brightest`, and the angle it was taken at. */
+  best: { light: number; angle: number };
 }
 
-export const createOutputs = (): Outputs => ({ rgb: "OFF", beepUntil: 0, beepCount: 0, toneHz: null, dashboard: {}, servo: {}, motor: {}, display: { kind: "none", value: "" }, compassCalibrated: false });
+export const createOutputs = (): Outputs => ({ rgb: "OFF", beepUntil: 0, beepCount: 0, toneHz: null, dashboard: {}, servo: {}, motor: {}, display: { kind: "none", value: "" }, compassCalibrated: false, moduleRgb: "OFF", tube: null, memory: 0, best: { light: -1, angle: 0 } });
 
 export interface ExecContext {
   inputs: () => Inputs;
@@ -92,6 +110,7 @@ const SENSOR_BLOCKS = new Set([
   "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains",
   "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_on_shake", "snaplab_on_logo_touched",
+  "snaplab_pir_detected", "snaplab_ir_blocked", "snaplab_rocker_is", "snaplab_module_button",
 ]);
 
 export class ProgramTooFastError extends Error {
@@ -163,6 +182,13 @@ function evalValue(node: BlockNode | undefined, ctx: ExecContext): Value {
     case "snaplab_read_tilt_x": return Math.round(ctx.inputs().tiltX ?? 0);
     case "snaplab_read_compass_heading": return Math.round(ctx.inputs().heading ?? 0) % 360;
     case "snaplab_read_sound_level": return Math.round(ctx.inputs().sound ?? 0);
+    case "snaplab_pir_detected": return Boolean(ctx.inputs().pir);
+    case "snaplab_ir_blocked": return Boolean(ctx.inputs().irBlocked);
+    case "snaplab_rocker_is": return (ctx.inputs().rocker ?? "NONE") === String(field(node, "DIR") ?? "LEFT");
+    case "snaplab_module_button": return Boolean(ctx.inputs().moduleButton);
+    case "snaplab_module_light": return Math.round(ctx.inputs().moduleLight ?? 0);
+    case "snaplab_memory_get": return ctx.out.memory;
+    case "snaplab_best_angle": return ctx.out.best.angle;
     case "snaplab_random_int": {
       const lo = Math.round(toNum(field(node, "MIN"))), hi = Math.round(toNum(field(node, "MAX")));
       const a = Math.min(lo, hi), z = Math.max(lo, hi);
@@ -233,6 +259,33 @@ function* execChain(first: BlockNode | undefined, ctx: ExecContext, guard: { ops
         out.display = { kind: "text", value: String(field(node, "TEXT") ?? "") };
         ctx.changed();
         break;
+      case "snaplab_servo360":
+        out.servo[String(field(node, "PIN") ?? "P1")] = Math.max(0, Math.min(360, toNum(evalValue(input(node, "ANGLE"), ctx))));
+        ctx.changed();
+        break;
+      case "snaplab_module_rgb":
+        out.moduleRgb = String(field(node, "COLOR") ?? "OFF");
+        ctx.changed();
+        break;
+      case "snaplab_tube_show":
+        out.tube = Math.max(0, Math.min(9999, Math.trunc(toNum(evalValue(input(node, "VALUE"), ctx)))));
+        ctx.changed();
+        break;
+      case "snaplab_memory_set":
+        out.memory = toNum(evalValue(input(node, "VALUE"), ctx));
+        ctx.changed();
+        break;
+      case "snaplab_memory_add":
+        out.memory += toNum(evalValue(input(node, "VALUE"), ctx));
+        ctx.changed();
+        break;
+      case "snaplab_keep_brightest": {
+        const light = toNum(evalValue(input(node, "LIGHT"), ctx));
+        const angle = toNum(evalValue(input(node, "ANGLE"), ctx));
+        if (light > out.best.light) out.best = { light, angle };
+        ctx.changed();
+        break;
+      }
       case "snaplab_calibrate_compass":
         out.compassCalibrated = true;
         ctx.changed();

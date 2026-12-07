@@ -6,16 +6,17 @@
  * Everything here is pure so the rules can be tested without a browser; the flag is read in one place only.
  */
 
-export type KitId = "snaplab" | "yahboom-superkit";
+export type KitId = "snaplab" | "wom-sensor" | "yahboom-superkit";
 
 export const DEFAULT_KIT: KitId = "snaplab";
 
 export const KIT_LABEL: Record<KitId, string> = {
   snaplab: "SnapLab",
+  "wom-sensor": "World of Module",
   "yahboom-superkit": "Super Kit",
 };
 
-const ALL_KITS: readonly KitId[] = ["snaplab", "yahboom-superkit"];
+const ALL_KITS: readonly KitId[] = ["snaplab", "wom-sensor", "yahboom-superkit"];
 
 /**
  * Reads the build-time flag. The literal `process.env.NEXT_PUBLIC_...` is required: Next.js only replaces
@@ -25,9 +26,9 @@ export function isSuperkitEnabled(): boolean {
   return process.env.NEXT_PUBLIC_ENABLE_SUPERKIT === "1";
 }
 
-/** The kits students may see, in display order. The default kit is always among them. */
+/** The kits students may see, in display order. Only the Super Kit is behind a flag. */
 export function enabledKits(superkit: boolean = isSuperkitEnabled()): KitId[] {
-  return ALL_KITS.filter((kit) => kit === DEFAULT_KIT || (kit === "yahboom-superkit" && superkit));
+  return ALL_KITS.filter((kit) => kit !== "yahboom-superkit" || superkit);
 }
 
 /** Reads the `?kit=` query value. Unknown values and kits that are switched off mean "no filter" (null). */

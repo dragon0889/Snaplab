@@ -4,15 +4,19 @@ import { motion } from "motion/react";
 import { Cable, CheckCircle2 } from "lucide-react";
 import {
   SNAPLAB_PORT_REFERENCE,
+  WOM_PORT_REFERENCE,
   type HardwarePortType,
   type PortMapping,
+  type WomPortType,
 } from "@/lib/lessons-data/curriculum";
 import { BOARD_LABEL, type MicrobitBoard } from "@/lib/hardware/boards";
 import { isWireFree } from "@/lib/lesson-steps";
 
 
+type Socket = { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC">; x: number; y: number; short: string };
+
 /** Physical sockets on the SnapLab PH2.0 shield, laid out as on the board. */
-const SOCKETS: { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC">; x: number; y: number; short: string }[] = [
+const SOCKETS: Socket[] = [
   { port: "PH2.0-1", x: 30, y: 40, short: "PH2.0-1" },
   { port: "PH2.0-2", x: 30, y: 100, short: "PH2.0-2" },
   { port: "PH2.0-3", x: 30, y: 160, short: "PH2.0-3" },
@@ -21,6 +25,19 @@ const SOCKETS: { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC">; 
   { port: "SERVO-2", x: 250, y: 100, short: "SERVO-2" },
   { port: "MOTOR-A", x: 250, y: 160, short: "MOTOR-A" },
   { port: "MOTOR-B", x: 250, y: 220, short: "MOTOR-B" },
+];
+
+/** The World of Module board: sensor sockets on both sides, servo headers at the bottom corners. */
+const womSocket = (port: WomPortType, x: number, y: number): Socket => ({ port, x, y, short: WOM_PORT_REFERENCE[port].short });
+const womSockets = (used: ReadonlySet<string>): Socket[] => [
+  womSocket("WOM-P0", 30, 40),
+  // The light and infrared modules share the P2·P3 socket with the joystick; draw the one the lesson uses.
+  womSocket(used.has("WOM-P2P3") ? "WOM-P2P3" : "WOM-P2", 30, 100),
+  womSocket("WOM-I2C", 30, 160),
+  womSocket("WOM-SERVO-P1", 30, 220),
+  womSocket("WOM-P10", 250, 40),
+  womSocket("WOM-RGB", 250, 160),
+  womSocket("WOM-SERVO-P2", 250, 220),
 ];
 
 const CABLE_COLOR: Record<PortMapping["cableType"], string> = {
@@ -100,8 +117,12 @@ function WireFreeCard({ ports, board }: { ports: PortMapping[]; board: MicrobitB
 
 export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: MicrobitBoard }) {
   if (isWireFree({ hardwarePorts: ports })) return <WireFreeCard ports={ports} board={board} />;
-  const wired = new Map(ports.filter((p) => p.port in SNAPLAB_PORT_REFERENCE).map((p) => [p.port, p]));
-  const extras = ports.filter((p) => !(p.port in SNAPLAB_PORT_REFERENCE));
+  const isWom = ports.some((p) => p.port in WOM_PORT_REFERENCE);
+  const reference: Record<string, { voltage: string }> = isWom ? WOM_PORT_REFERENCE : SNAPLAB_PORT_REFERENCE;
+  const sockets = isWom ? womSockets(new Set(ports.map((p) => p.port))) : SOCKETS;
+  const boardTitle = isWom ? "Mạch mở rộng World of Module" : "Mạch mở rộng SnapLab";
+  const wired = new Map(ports.filter((p) => p.port in reference).map((p) => [p.port, p]));
+  const extras = ports.filter((p) => !(p.port in reference));
 
   return (
     <div className="flex flex-col gap-3">
@@ -112,15 +133,15 @@ export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: Mic
         <span className="rounded-full bg-ink/5 px-3 py-1 text-sm font-bold">{BOARD_LABEL[board]}</span>
       </div>
 
-      <svg viewBox="0 0 400 290" className="w-full rounded-2xl bg-sky/10" role="img" aria-label="Sơ đồ các cổng trên mạch mở rộng SnapLab">
+      <svg viewBox="0 0 400 290" className="w-full rounded-2xl bg-sky/10" role="img" aria-label={`Sơ đồ các cổng trên ${boardTitle.toLowerCase()}`}>
         <rect x="80" y="14" width="240" height="262" rx="22" fill="#1d2b4f" />
         <text x="200" y="150" textAnchor="middle" fill="#fffaf0" fontSize="15" fontWeight="800">
           {BOARD_LABEL[board]}
         </text>
         <text x="200" y="170" textAnchor="middle" fill="#9ad4ff" fontSize="11" fontWeight="700">
-          Mạch mở rộng SnapLab
+          {isWom ? "World of Module" : "Mạch mở rộng SnapLab"}
         </text>
-        {SOCKETS.map((s) => {
+        {sockets.map((s) => {
           const mapping = wired.get(s.port);
           const color = mapping ? CABLE_COLOR[mapping.cableType] : "#cbd5e1";
           const left = s.x < 100;
@@ -164,13 +185,13 @@ export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: Mic
 
       <ul className="flex flex-col gap-2">
         {ports.map((p, i) => {
-          const ref = p.port in SNAPLAB_PORT_REFERENCE ? SNAPLAB_PORT_REFERENCE[p.port as keyof typeof SNAPLAB_PORT_REFERENCE] : null;
+          const ref = reference[p.port] ?? null;
           return (
             <li key={`${p.port}-${p.component}-${i}`} className="flex items-start gap-3 rounded-2xl border-2 p-3" style={{ borderColor: CABLE_COLOR[p.cableType] }}>
               <span className="mt-1 h-4 w-4 shrink-0 rounded-full" style={{ background: CABLE_COLOR[p.cableType] }} aria-hidden />
               <div className="min-w-0 text-sm">
                 <p className="font-extrabold">
-                  {p.port === "ONBOARD" ? "Trên mạch" : p.port === "WEBCAM" ? "Webcam" : p.port === "MIC" ? "Micro" : p.port}: {p.labelVi}
+                  {p.port === "ONBOARD" ? "Trên mạch" : p.port === "WEBCAM" ? "Webcam" : p.port === "MIC" ? "Micro" : p.port in WOM_PORT_REFERENCE ? `Cổng ${WOM_PORT_REFERENCE[p.port as WomPortType].short}` : p.port}: {p.labelVi}
                 </p>
                 <p className="text-ink/70">{CABLE_LABEL[p.cableType]}</p>
                 <p className="font-mono text-xs text-ink/70">

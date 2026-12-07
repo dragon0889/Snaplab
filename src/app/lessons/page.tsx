@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 };
 
 const LEVELS = [1, 2, 3, 4] as const;
-/** Lessons that need nothing but the micro:bit come first; the rest need parts plugged into the Super:bit. */
+/** Lessons that need nothing but the micro:bit come first; the rest need parts plugged into an expansion board. */
 const GROUPS = [
   { id: "microbit-only", title: "Chỉ cần micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây.", match: isWireFree },
-  { id: "with-parts", title: "Cần thêm linh kiện", note: "Nối thêm cảm biến siêu âm, servo hoặc động cơ vào mạch Super:bit.", match: (l: LessonConfig) => !isWireFree(l) },
+  { id: "with-parts", title: "Cần thêm linh kiện", note: "Nối thêm cảm biến, servo hoặc động cơ vào mạch mở rộng. Bài dùng bộ World of Module có ghi tên bộ.", match: (l: LessonConfig) => !isWireFree(l) },
 ] as const;
 
 const LEVEL_COLOR: Record<(typeof LEVELS)[number], string> = {

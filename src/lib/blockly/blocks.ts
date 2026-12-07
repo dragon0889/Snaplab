@@ -182,6 +182,93 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
       previousStatement: null, nextStatement: null, colour: 20,
     },
   },
+  snaplab_pir_detected: {
+    label: "Cảm biến người",
+    json: { message0: "Cảm biến PIR thấy người?", output: "Boolean", colour: 120 },
+  },
+  snaplab_ir_blocked: {
+    label: "Cảm biến hồng ngoại",
+    json: { message0: "Hồng ngoại thấy vật?", output: "Boolean", colour: 120 },
+  },
+  snaplab_rocker_is: {
+    label: "Cần gạt",
+    json: {
+      message0: "Cần gạt đang đẩy %1 ?",
+      args0: [dropdown("DIR", [["sang trái", "LEFT"], ["sang phải", "RIGHT"], ["lên", "UP"], ["xuống", "DOWN"]])],
+      output: "Boolean", colour: 120,
+    },
+  },
+  snaplab_module_button: {
+    label: "Nút rời",
+    json: { message0: "Nút rời đang được bấm?", output: "Boolean", colour: 120 },
+  },
+  snaplab_module_light: {
+    label: "Độ sáng mô-đun",
+    json: { message0: "Độ sáng ở mô-đun (0–1023)", output: "Number", colour: 120 },
+  },
+  snaplab_servo360: {
+    label: "Quay servo 360°",
+    json: {
+      message0: "Quay servo %1 đến %2 độ",
+      args0: [dropdown("PIN", [["P1", "P1"], ["P2", "P2"]]), { type: "input_value", name: "ANGLE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 210,
+    },
+    toolbox: { inputs: { ANGLE: numShadow(180) } },
+  },
+  snaplab_module_rgb: {
+    label: "Đèn RGB rời",
+    json: {
+      message0: "Đèn RGB rời: %1",
+      args0: [dropdown("COLOR", [["trắng", "WHITE"], ["đỏ", "RED"], ["xanh lá", "GREEN"], ["xanh dương", "BLUE"], ["tắt", "OFF"]])],
+      previousStatement: null, nextStatement: null, colour: 20,
+    },
+  },
+  snaplab_tube_show: {
+    label: "Màn 4 số",
+    json: {
+      message0: "Màn 4 số hiện %1",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 20,
+    },
+    toolbox: { inputs: { VALUE: numShadow(0) } },
+  },
+  snaplab_memory_set: {
+    label: "Nhớ số",
+    json: {
+      message0: "Nhớ số %1",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 230,
+    },
+    toolbox: { inputs: { VALUE: numShadow(0) } },
+  },
+  snaplab_memory_add: {
+    label: "Cộng vào số nhớ",
+    json: {
+      message0: "Cộng thêm %1 vào số nhớ",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 230,
+    },
+    toolbox: { inputs: { VALUE: numShadow(1) } },
+  },
+  snaplab_memory_get: {
+    label: "Số đang nhớ",
+    json: { message0: "Số đang nhớ", output: "Number", colour: 230 },
+  },
+  snaplab_keep_brightest: {
+    label: "Nhớ góc sáng nhất",
+    json: {
+      message0: "Nếu độ sáng %1 là cao nhất thì nhớ góc %2",
+      args0: [
+        { type: "input_value", name: "LIGHT", check: "Number" },
+        { type: "input_value", name: "ANGLE", check: "Number" },
+      ],
+      previousStatement: null, nextStatement: null, colour: 230,
+    },
+  },
+  snaplab_best_angle: {
+    label: "Góc sáng nhất",
+    json: { message0: "Góc sáng nhất đã nhớ", output: "Number", colour: 230 },
+  },
   snaplab_calibrate_compass: {
     label: "Hiệu chuẩn la bàn",
     json: { message0: "Hiệu chuẩn la bàn", previousStatement: null, nextStatement: null, colour: 40 },
@@ -258,6 +345,7 @@ const BUILTIN_TOOLBOX: Record<string, { label: string; extra?: Record<string, un
  */
 const LESSON_BLOCK_PRESETS: Record<string, Record<string, Record<string, unknown>>> = {
   "lesson-20": { controls_if: { extraState: { elseIfCount: 1, hasElse: true } } },
+  "lesson-25": { controls_if: { extraState: { hasElse: true } } },
 };
 
 export const BLOCK_LABELS: Record<string, string> = {
@@ -303,6 +391,11 @@ const CATEGORY_OF: Record<string, CategoryId> = {
   snaplab_read_compass_heading: "sensing", snaplab_read_sound_level: "sensing",
   snaplab_show_number: "action", snaplab_show_icon: "action", snaplab_show_text: "action", snaplab_calibrate_compass: "action",
   snaplab_random_int: "math",
+  snaplab_pir_detected: "sensing", snaplab_ir_blocked: "sensing", snaplab_rocker_is: "sensing",
+  snaplab_module_button: "sensing", snaplab_module_light: "sensing",
+  snaplab_servo360: "action", snaplab_module_rgb: "action", snaplab_tube_show: "action",
+  snaplab_memory_set: "math", snaplab_memory_add: "math", snaplab_memory_get: "math",
+  snaplab_keep_brightest: "math", snaplab_best_angle: "math",
   snaplab_ai_hand_gesture_is: "sensing", snaplab_ai_speech_contains: "sensing",
   snaplab_set_rgb: "action", snaplab_play_beep: "action", snaplab_play_tone_hz: "action", snaplab_set_servo_angle: "action",
   snaplab_set_dc_motor_speed: "action", snaplab_drive_motors: "action", snaplab_display_dashboard_value: "action",

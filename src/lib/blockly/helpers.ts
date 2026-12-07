@@ -197,6 +197,121 @@ def random_int(low, high):
 `,
   },
 
+  // --- World of Module Sensor Kit (pins follow Yahboom's wiring diagrams and MIT-licensed MakeCode drivers) ---
+  pir: {
+    microbit: `def pir_detected():
+    return pin0.read_digital() == 1    # PIR module on P0
+`,
+  },
+
+  ir: {
+    microbit: `def ir_blocked():
+    pin2.set_pull(pin2.PULL_UP)
+    return pin2.read_digital() == 0    # infrared module on P2: 0 means something is there
+`,
+  },
+
+  rocker: {
+    microbit: `def rocker_is(direction):
+    display.off()    # P3 is shared with the LED matrix
+    x = pin2.read_analog()
+    y = pin3.read_analog()
+    state = "NONE"
+    if x < 100:
+        state = "LEFT"
+    elif x > 700:
+        state = "RIGHT"
+    elif y < 100:
+        state = "DOWN"
+    elif y > 700:
+        state = "UP"
+    return state == direction
+`,
+  },
+
+  module_button: {
+    microbit: `def module_button_pressed():
+    display.off()    # P10 is shared with the LED matrix
+    pin10.set_pull(pin10.PULL_UP)
+    return pin10.read_digital() == 0
+`,
+  },
+
+  module_light: {
+    microbit: `def read_module_light():
+    return 1023 - pin2.read_analog()    # light module on P2: brighter is higher
+`,
+  },
+
+  servo360: {
+    microbit: `def servo360(pin_name, angle):
+    pin = pin1 if pin_name == "P1" else pin2
+    angle = max(0, min(360, angle))
+    pin.set_analog_period(20)
+    # 500-2500 us pulse covers 0-360 degrees
+    pin.write_analog(round((500 + angle * 2000 / 360) * 1023 / 20000))
+`,
+  },
+
+  module_rgb: {
+    microbit: `def module_rgb(color):
+    levels = {"WHITE": (1, 1, 1), "RED": (1, 0, 0), "GREEN": (0, 1, 0), "BLUE": (0, 0, 1)}
+    r, g, b = levels.get(color, (0, 0, 0))
+    pin13.write_digital(r)
+    pin14.write_digital(g)
+    pin12.write_digital(b)
+`,
+  },
+
+  tube: {
+    microbit: `_SEG = (0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F)
+
+
+def tube_show(number):
+    # TM1650 4-digit module on the I2C socket
+    n = max(0, min(9999, int(number)))
+    i2c.write(0x24, bytes([0x31]))
+    for i, digit in enumerate((n // 1000, n // 100 % 10, n // 10 % 10, n % 10)):
+        i2c.write(0x34 + i, bytes([_SEG[digit]]))
+`,
+  },
+
+  memory: {
+    microbit: `_memory = 0
+
+
+def memory_set(value):
+    global _memory
+    _memory = value
+
+
+def memory_add(value):
+    global _memory
+    _memory += value
+
+
+def memory_get():
+    return _memory
+`,
+  },
+
+  brightest: {
+    microbit: `_best_light = -1
+_best_angle = 0
+
+
+def keep_brightest(light, angle):
+    global _best_light, _best_angle
+    if light > _best_light:
+        _best_light = light
+        _best_angle = angle
+
+
+def best_angle():
+    return _best_angle
+`,
+  },
+
   mapping: {
     microbit: `def map_value(x, in_min, in_max, out_min, out_max):
     if in_max == in_min:
@@ -233,6 +348,19 @@ export const NEEDS: Record<string, string[]> = {
   snaplab_random_int: ["rand"],
   snaplab_read_sound_level: ["sound"],
   snaplab_on_logo_touched: ["logo"],
+  snaplab_pir_detected: ["pir"],
+  snaplab_ir_blocked: ["ir"],
+  snaplab_rocker_is: ["rocker"],
+  snaplab_module_button: ["module_button"],
+  snaplab_module_light: ["module_light"],
+  snaplab_servo360: ["servo360"],
+  snaplab_module_rgb: ["module_rgb"],
+  snaplab_tube_show: ["tube"],
+  snaplab_memory_set: ["memory"],
+  snaplab_memory_add: ["memory"],
+  snaplab_memory_get: ["memory"],
+  snaplab_keep_brightest: ["brightest"],
+  snaplab_best_angle: ["brightest"],
 };
 
 /** Blocks that only make sense inside a repeating program. */
@@ -241,6 +369,7 @@ export const LOOP_TRIGGERS = new Set([
   "snaplab_on_button_pressed", "snaplab_on_gamepad_key", "snaplab_on_shake", "snaplab_on_logo_touched",
   "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains",
+  "snaplab_pir_detected", "snaplab_ir_blocked", "snaplab_rocker_is", "snaplab_module_button",
 ]);
 
 /** Blocks that have no working implementation on a board yet. */

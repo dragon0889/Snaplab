@@ -21,7 +21,11 @@ export type HardwarePortType =
   | 'MOTOR-B'
   | 'ONBOARD'
   | 'WEBCAM'
-  | 'MIC';
+  | 'MIC'
+  | WomPortType;
+
+/** Sockets of the Yahboom "World of Module" sensor expansion board, named after the pins they reach. */
+export type WomPortType = 'WOM-P0' | 'WOM-P2' | 'WOM-P2P3' | 'WOM-P10' | 'WOM-RGB' | 'WOM-I2C' | 'WOM-SERVO-P1' | 'WOM-SERVO-P2';
 
 export type HardwareComponentType =
   | 'ultrasonic_hcsr04p'
@@ -37,6 +41,14 @@ export type HardwareComponentType =
   | 'onboard_mic'
   | 'onboard_touch_logo'
   | 'onboard_led_matrix'
+  | 'pir_motion'
+  | 'ir_obstacle'
+  | 'joystick'
+  | 'button_module'
+  | 'light_module'
+  | 'rgb_module'
+  | 'tube_4digit'
+  | 'servo_360'
   | 'browser_webcam_hand'
   | 'browser_mic_speech';
 
@@ -153,7 +165,7 @@ export interface LessonConfig {
  * Master Reference for SnapLab Base Shield PH2.0 & Actuator Ports
  */
 export const SNAPLAB_PORT_REFERENCE: Record<
-  Exclude<HardwarePortType, 'ONBOARD' | 'WEBCAM' | 'MIC'>,
+  Exclude<HardwarePortType, 'ONBOARD' | 'WEBCAM' | 'MIC' | WomPortType>,
   { labelVi: string; microbitPins: string; voltage: string }
 > = {
   'PH2.0-1': {
@@ -196,6 +208,17 @@ export const SNAPLAB_PORT_REFERENCE: Record<
     microbitPins: 'I2C Motor Driver CH-B',
     voltage: '3.7V–5V',
   },
+};
+
+export const WOM_PORT_REFERENCE: Record<WomPortType, { short: string; microbitPins: string; voltage: string }> = {
+  'WOM-P0': { short: 'P0·P1', microbitPins: 'P0 (tín hiệu)', voltage: '3.3V' },
+  'WOM-P2': { short: 'P2·P3', microbitPins: 'P2 (tín hiệu)', voltage: '3.3V' },
+  'WOM-P2P3': { short: 'P2·P3', microbitPins: 'P2 (trục X), P3 (trục Y)', voltage: '3.3V' },
+  'WOM-P10': { short: 'P10·P11', microbitPins: 'P10 (tín hiệu)', voltage: '3.3V' },
+  'WOM-RGB': { short: 'RGB', microbitPins: 'P13 (đỏ), P14 (xanh lá), P12 (xanh dương)', voltage: '3.3V' },
+  'WOM-I2C': { short: 'IIC', microbitPins: 'P19 (SCL), P20 (SDA)', voltage: '3.3V' },
+  'WOM-SERVO-P1': { short: 'Servo P1', microbitPins: 'P1', voltage: '5V' },
+  'WOM-SERVO-P2': { short: 'Servo P2', microbitPins: 'P2', voltage: '5V' },
 };
 
 /**
@@ -1729,6 +1752,247 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
         {
           conditionCode: 'MISSING_ELSE',
           hintVi: 'Lớp đã yên rồi mà hình ✕ vẫn sáng mãi! Khi tiếng ồn xuống thấp, con cần thêm nhánh nào để quay về ☺?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-25',
+    lessonNumber: 25,
+    kit: 'wom-sensor',
+    board: 'v1',
+    level: 2,
+    levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
+    titleVi: 'Cửa tự động đón khách',
+    subtitleVi: 'Có người tới thì cửa mở và đèn sáng, người đi rồi thì cửa đóng',
+    estimatedMinutes: 30,
+    steamConceptsVi: ['Cảm biến hồng ngoại thân nhiệt (PIR)', 'Điều kiện nếu / nếu không', 'Phối hợp 2 servo'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'WOM-P0',
+        component: 'pir_motion',
+        labelVi: 'Cảm biến người PIR',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'OUT → P0' },
+      },
+      {
+        port: 'WOM-SERVO-P1',
+        component: 'servo_360',
+        labelVi: 'Servo cánh cửa trái',
+        cableType: 'Servo-3Pin',
+        pinInfo: { microbit: 'Dây vàng → P1' },
+      },
+      {
+        port: 'WOM-SERVO-P2',
+        component: 'servo_360',
+        labelVi: 'Servo cánh cửa phải',
+        cableType: 'Servo-3Pin',
+        pinInfo: { microbit: 'Dây vàng → P2' },
+      },
+      {
+        port: 'WOM-RGB',
+        component: 'rgb_module',
+        labelVi: 'Đèn RGB ở cửa',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'R → P13, G → P14, B → P12' },
+      },
+    ],
+    defaultBlocklyBlocks: ['snaplab_forever', 'controls_if', 'snaplab_pir_detected', 'snaplab_servo360', 'snaplab_module_rgb', 'snaplab_wait_seconds'],
+    winCondition: {
+      type: 'sequence_complete',
+      descriptionVi: 'Đóng cửa (P1 = 180°, P2 = 180°) khi chưa có ai; có người thì mở (P1 = 270°, P2 = 80°) và bật đèn; người đi rồi thì đóng cửa, tắt đèn.',
+      targetMetric: 'auto_door_cycle',
+      operator: 'sequence',
+      targetValue: ['DOOR_IDLE', 'DOOR_WELCOME', 'DOOR_CLOSED_AGAIN'],
+    },
+    aiTutor: {
+      initialGreetingVi: 'Hãy thử cho bạn nhỏ bước tới cửa và quan sát cảm biến PIR đổi trạng thái nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 25: Cửa tự động. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu, không bao giờ đọc đáp án. Dẫn học sinh tự nhận ra cần cả hai nhánh: có người và không có người.',
+      commonMistakes: [
+        {
+          conditionCode: 'NO_ELSE',
+          hintVi: 'Cửa mở rồi mà người đi mất vẫn không đóng! Con đã dặn micro:bit làm gì khi KHÔNG thấy ai chưa?',
+        },
+        {
+          conditionCode: 'ONE_DOOR',
+          hintVi: 'Chỉ một cánh cửa chuyển động thôi! Hai cánh cửa nối vào mấy chân, và khối lệnh của con đã nhắc tới đủ chưa?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-26',
+    lessonNumber: 26,
+    kit: 'wom-sensor',
+    board: 'v1',
+    level: 2,
+    levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
+    titleVi: 'Ống heo biết đếm xu',
+    subtitleVi: 'Mỗi đồng xu rơi qua khe, màn 4 số tăng đúng 1',
+    estimatedMinutes: 30,
+    steamConceptsVi: ['Cảm biến hồng ngoại vật cản', 'Biến nhớ và đếm', 'Đếm một lần cho mỗi sự kiện'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'WOM-P2',
+        component: 'ir_obstacle',
+        labelVi: 'Cảm biến hồng ngoại ở khe xu',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'OUT → P2' },
+      },
+      {
+        port: 'WOM-I2C',
+        component: 'tube_4digit',
+        labelVi: 'Màn hiển thị 4 chữ số',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'SCL → P19, SDA → P20' },
+      },
+    ],
+    defaultBlocklyBlocks: ['snaplab_forever', 'controls_if', 'controls_whileUntil', 'snaplab_ir_blocked', 'snaplab_memory_add', 'snaplab_memory_get', 'snaplab_tube_show', 'snaplab_wait_ms'],
+    winCondition: {
+      type: 'sensor_threshold',
+      descriptionVi: 'Thả ít nhất 5 đồng xu, màn 4 số hiện đúng số xu đã thả (mỗi xu chỉ đếm một lần).',
+      targetMetric: 'coins_counted_ok',
+      operator: '==',
+      targetValue: 1,
+      holdDurationMs: 800,
+    },
+    aiTutor: {
+      initialGreetingVi: 'Thả thử một đồng xu và xem cảm biến thấy xu trong bao lâu nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 26: Ống heo đếm xu. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu, không bao giờ đọc đáp án. Dẫn học sinh tự nhận ra micro:bit đọc cảm biến rất nhiều lần trong lúc một đồng xu còn che mắt cảm biến.',
+      commonMistakes: [
+        {
+          conditionCode: 'COUNTED_MANY_TIMES',
+          hintVi: 'Mới thả một xu mà số đã nhảy lên rất nhiều! Trong lúc xu còn che cảm biến, con nghĩ micro:bit đã kiểm tra bao nhiêu lần?',
+        },
+        {
+          conditionCode: 'NOT_SHOWN',
+          hintVi: 'Xu đã rơi mà màn số vẫn đứng yên! Con nhớ số xong thì ai sẽ đưa số đó lên màn?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-27',
+    lessonNumber: 27,
+    kit: 'wom-sensor',
+    board: 'v1',
+    level: 2,
+    levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
+    titleVi: 'Gạt mưa điều khiển bằng cần gạt',
+    subtitleVi: 'Đẩy cần gạt để quét kính, bấm nút để quét tự động',
+    estimatedMinutes: 35,
+    steamConceptsVi: ['Cần điều khiển 2 trục', 'Giới hạn góc quay an toàn', 'Nút bấm và vòng lặp'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'WOM-P2P3',
+        component: 'joystick',
+        labelVi: 'Cần gạt (joystick)',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'X → P2, Y → P3' },
+      },
+      {
+        port: 'WOM-P10',
+        component: 'button_module',
+        labelVi: 'Nút bấm rời',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'OUT → P10' },
+      },
+      {
+        port: 'WOM-SERVO-P1',
+        component: 'servo_360',
+        labelVi: 'Servo cần gạt mưa',
+        cableType: 'Servo-3Pin',
+        pinInfo: { microbit: 'Dây vàng → P1' },
+      },
+    ],
+    defaultBlocklyBlocks: ['snaplab_forever', 'controls_if', 'controls_repeat_ext', 'snaplab_rocker_is', 'snaplab_module_button', 'snaplab_servo360', 'snaplab_wait_seconds', 'snaplab_wait_ms'],
+    winCondition: {
+      type: 'sequence_complete',
+      descriptionVi: 'Dùng cần gạt đưa gạt mưa tới cả hai đầu kính (130° và 230°), rồi bấm nút để gạt tự quét qua lại. Gạt không được vượt ra ngoài 130°–230°.',
+      targetMetric: 'wiper_control',
+      operator: 'sequence',
+      targetValue: ['WIPER_ONE_END', 'WIPER_OTHER_END', 'WIPER_AUTO'],
+    },
+    aiTutor: {
+      initialGreetingVi: 'Kéo cần gạt trên màn hình và đoán xem gạt mưa nên quay về góc nào nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 27: Gạt mưa. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu, không bao giờ đọc đáp án. Dẫn học sinh tự tìm hai góc ở mép kính và nhận ra gạt phải tự quét nhiều lượt khi bấm nút.',
+      commonMistakes: [
+        {
+          conditionCode: 'OUT_OF_GLASS',
+          hintVi: 'Gạt mưa văng ra ngoài khung kính rồi! Hai mép kính ứng với những góc nào nhỉ?',
+        },
+        {
+          conditionCode: 'NO_AUTO_SWIPE',
+          hintVi: 'Bấm nút mà gạt chỉ quay một lần rồi đứng im! Muốn quét qua lại thì servo cần đi tới mấy vị trí, và có cần chờ giữa chúng không?',
+        },
+      ],
+    },
+  },
+  {
+    id: 'lesson-28',
+    lessonNumber: 28,
+    kit: 'wom-sensor',
+    board: 'v1',
+    level: 2,
+    levelTitleVi: 'Cấp độ 2: Cơ khí chuyển động khối lắp ghép & Servo',
+    titleVi: 'Hoa hướng dương tìm nắng',
+    subtitleVi: 'Quay đầu hoa quét một vòng, nhớ chỗ sáng nhất rồi quay về đó',
+    estimatedMinutes: 40,
+    steamConceptsVi: ['Cảm biến ánh sáng', 'Vòng lặp quét góc', 'Tìm giá trị lớn nhất'],
+    simulationType: 'ui-motion',
+    requiresLegoAssembly: false,
+    hardwarePorts: [
+      {
+        port: 'WOM-P2',
+        component: 'light_module',
+        labelVi: 'Cảm biến ánh sáng trên đầu hoa',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'OUT → P2' },
+      },
+      {
+        port: 'WOM-SERVO-P1',
+        component: 'servo_360',
+        labelVi: 'Servo xoay đầu hoa',
+        cableType: 'Servo-3Pin',
+        pinInfo: { microbit: 'Dây vàng → P1' },
+      },
+      {
+        port: 'WOM-I2C',
+        component: 'tube_4digit',
+        labelVi: 'Màn 4 số hiện độ sáng',
+        cableType: 'PH2.0-4Pin',
+        pinInfo: { microbit: 'SCL → P19, SDA → P20' },
+      },
+    ],
+    defaultBlocklyBlocks: ['controls_for', 'snaplab_servo360', 'snaplab_wait_seconds', 'snaplab_module_light', 'snaplab_keep_brightest', 'snaplab_best_angle', 'snaplab_tube_show'],
+    winCondition: {
+      type: 'sequence_complete',
+      descriptionVi: 'Quét đầu hoa từ 60° đến 300°, tìm hướng sáng nhất rồi quay về đúng hướng đó và hiện độ sáng lên màn 4 số.',
+      targetMetric: 'sunflower_search',
+      operator: 'sequence',
+      targetValue: ['SUN_FOUND'],
+    },
+    aiTutor: {
+      initialGreetingVi: 'Kéo đầu hoa qua lại và xem con số độ sáng lớn nhất khi nào nhé!',
+      socraticSystemPrompt:
+        'Bạn là Gia sư AI SnapLab hướng dẫn Bài 28: Hoa hướng dương. Chỉ hỏi gợi mở bằng tiếng Việt, tối đa 2 câu, không bao giờ đọc đáp án. Dẫn học sinh tự nghĩ cách so sánh nhiều lần đo và chờ servo quay tới nơi rồi mới đo.',
+      commonMistakes: [
+        {
+          conditionCode: 'NO_WAIT',
+          hintVi: 'Hoa quay chưa tới nơi mà đã đo rồi! Con nghĩ servo cần gì giữa lúc quay và lúc đo?',
+        },
+        {
+          conditionCode: 'NOT_RETURNED',
+          hintVi: 'Hoa quét xong lại đứng ở cuối đường! Con đã nhớ được góc sáng nhất, vậy làm sao để hoa quay về đó?',
         },
       ],
     },

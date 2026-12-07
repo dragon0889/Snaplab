@@ -5,6 +5,13 @@ import { AGGREGATES, hasField, num, REQUIRED_FIELDS, runSteps, STEP_MACHINES, st
 import type { EvalResult, EvalStep, TelemetryFrame } from "./types";
 
 const TOKEN_LABEL_VI: Record<string, string> = {
+  DOOR_IDLE: "Chưa có ai: cửa đóng",
+  DOOR_WELCOME: "Có người: cửa mở, đèn sáng",
+  DOOR_CLOSED_AGAIN: "Người đi rồi: cửa đóng, đèn tắt",
+  WIPER_ONE_END: "Cần gạt đưa gạt mưa tới một mép kính",
+  WIPER_OTHER_END: "Đưa gạt mưa sang mép kính còn lại",
+  WIPER_AUTO: "Bấm nút: gạt tự quét qua lại",
+  SUN_FOUND: "Hoa quay đúng hướng sáng nhất",
   RED_5S: "Đèn Đỏ sáng 5 giây",
   GREEN_5S_BEEP: "Đèn Xanh 5 giây kèm 3 tiếng bíp",
   YELLOW_2S: "Đèn Vàng sáng 2 giây",
