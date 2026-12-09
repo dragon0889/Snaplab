@@ -1059,7 +1059,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Hệ thống di chuyển & Cơ cấu chấp hành (Locomotion & End-effector)', 'Trọng tâm & Ma sát mặt sàn', 'Kỹ thuật cơ khí ứng dụng'],
     simulationType: 'r3f-3d',
     requiresLegoAssembly: true,
-    legoStepCount: 9,
+    legoStepCount: 19,
+    // No bulldozer in either book: the Super Kit "Rocker transporter" is the closest (two motors, servo-lifted blade, button).
+    manual: 'rocker-transporter',
     hardwarePorts: [
       {
         port: 'MOTOR-A',

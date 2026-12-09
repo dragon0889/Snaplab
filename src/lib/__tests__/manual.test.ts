@@ -11,7 +11,7 @@ const load = (model: string) => parseManual(JSON.parse(readFileSync(join(publicD
 describe("lessons that follow a maker's manual", () => {
   const lessons = SNAPLAB_CURRICULUM.filter((l) => l.manual);
 
-  it("every Super:bit lesson except the bulldozer (13) has a ready model from the Super Kit or WOM Sensor Kit book", () => {
+  it("every Super:bit lesson has a ready model from the Super Kit or WOM Sensor Kit book", () => {
     const byId = Object.fromEntries(lessons.map((l) => [l.id, l.manual]));
     expect(byId).toEqual({
       "lesson-04": "ultrasonic-handheld-rangefinder",
@@ -23,6 +23,7 @@ describe("lessons that follow a maker's manual", () => {
       "lesson-10": "pretty-car",
       "lesson-11": "pretty-car-avoid",
       "lesson-12": "pretty-car-avoid",
+      "lesson-13": "rocker-transporter",
       "lesson-14": "pretty-car",
       "lesson-15": "wom-automatic-door",
       "lesson-16": "wom-rotating-rangefinder",
