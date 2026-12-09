@@ -48,6 +48,10 @@ const LegoViewer3D = dynamic(
   () => import("@/components/simulations/LegoViewer3D").then((m) => m.LegoViewer3D),
   { ssr: false, loading: () => <p className="p-6 text-center font-bold text-ink-soft">Đang tải mô hình 3D…</p> },
 );
+const BrickAssembly = dynamic(
+  () => import("@/components/three/brick/BrickAssembly").then((m) => m.BrickAssembly),
+  { ssr: false, loading: () => <p className="p-6 text-center font-bold text-ink-soft">Đang tải mô hình 3D…</p> },
+);
 
 // The 3D arm pulls in three.js, so it loads lazily like the LEGO viewer.
 const RobotArmSim = dynamic(() => import("@/components/simulations/RobotArmSim").then((m) => m.default), {
@@ -223,7 +227,8 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
       return <ComingSoon title={SIM_LABEL[lesson.simulationType]} note="Mô phỏng của bài này đang được xây dựng. Con vẫn có thể nối dây và ghép khối lệnh nhé!" />;
     }
     if (step === "lego3d") {
-      // Lessons with an `assembly` get the LDraw viewer in phase L2; until then only lesson 5 has the old viewer.
+      // Lessons with an `assembly` get the LDraw viewer; the old hand-built viewer remains only for lessons without one.
+      if (lesson.assembly) return guard(<BrickAssembly model={lesson.assembly.model} steps={lesson.assembly.steps} onStepChange={onLegoStep} />);
       return usesLegacyViewer(lesson) ? (
         guard(<LegoViewer3D onStepChange={onLegoStep} />)
       ) : (

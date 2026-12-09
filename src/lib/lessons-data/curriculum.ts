@@ -458,6 +458,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     simulationType: 'matter-2d',
     requiresLegoAssembly: true,
     legoStepCount: 4,
+    assembly: { model: '/models/lesson-05.mpd', steps: '/models/lesson-05.steps.json' },
     hardwarePorts: [
       {
         port: 'PH2.0-1',

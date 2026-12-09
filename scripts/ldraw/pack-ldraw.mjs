@@ -73,7 +73,8 @@ function rewriteReference(line) {
 
 /** Finds a library file the way LDraw tools do: models, parts, p (incl. s/, 48/, 8/ prefixes), unofficial too. */
 function findInLibrary(libDir, name) {
-  const roots = ["", "unofficial/"];
+  // complete.zip unzips into an "ldraw/" folder, so the parts may sit one level down.
+  const roots = ["", "unofficial/", "ldraw/", "ldraw/unofficial/"];
   const dirs = ["parts/", "p/", "models/"];
   for (const root of roots) {
     for (const dir of dirs) {

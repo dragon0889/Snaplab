@@ -85,8 +85,8 @@ describe("hasLegoModel reads the lesson's assembly (L0)", () => {
 
   it("a lesson without an assembly has none, unless it still uses the old hand-built viewer", () => {
     expect(hasLegoModel({ id: "lesson-11" })).toBe(false);
-    expect(hasLegoModel({ id: "lesson-05" })).toBe(true); // legacy viewer, until its LDraw model exists
-    expect(usesLegacyViewer({ id: "lesson-05" })).toBe(true);
+    expect(hasLegoModel({ id: "lesson-05" })).toBe(false); // lesson 5 now has an LDraw assembly instead
+    expect(usesLegacyViewer({ id: "lesson-05" })).toBe(false);
   });
 
   it("an assembly makes the 3D step tickable at its last step instead of 'soon'", () => {
@@ -96,9 +96,9 @@ describe("hasLegoModel reads the lesson's assembly (L0)", () => {
     expect(stepStatus("lego3d", withModel, progress({ legoStepReached: 5 }))).toBe("done");
   });
 
-  it("no lesson ships an assembly yet, so the real 3D steps are exactly the legacy ones", () => {
+  it("only lesson 5 ships an assembly so far", () => {
     expect(LESSON_11.assembly).toBeUndefined();
-    expect(LESSON_5.assembly).toBeUndefined();
+    expect(LESSON_5.assembly?.model).toBe("/models/lesson-05.mpd");
   });
 });
 

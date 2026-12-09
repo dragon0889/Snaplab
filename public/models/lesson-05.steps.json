@@ -1,0 +1,121 @@
+{
+  "model": "lesson-05.mpd",
+  "stepCount": 4,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Đặt tấm đế xanh rồi xếp cột vàng ở bên trái. Cột này sẽ giữ servo.",
+      "parts": [
+        {
+          "part": "3001",
+          "qty": 4
+        },
+        {
+          "part": "3027",
+          "qty": 1
+        },
+        {
+          "part": "3031",
+          "qty": 1
+        }
+      ],
+      "anchors": []
+    },
+    {
+      "step": 2,
+      "textVi": "Dựng cột bên phải và gắn cảm biến siêu âm. Hai “mắt” phải nhìn ra phía xe đang tới.",
+      "parts": [
+        {
+          "part": "2456",
+          "qty": 2
+        },
+        {
+          "part": "3795",
+          "qty": 1
+        }
+      ],
+      "anchors": [
+        {
+          "name": "sonar",
+          "positionLdu": [
+            300,
+            -64,
+            60
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn servo lên cột trái, rồi lắp cánh barie đỏ trắng lên trục servo.",
+      "parts": [
+        {
+          "part": "3020",
+          "qty": 3
+        },
+        {
+          "part": "3022",
+          "qty": 1
+        }
+      ],
+      "anchors": [
+        {
+          "name": "servo1",
+          "positionLdu": [
+            40,
+            -64,
+            40
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "textVi": "Đặt mạch Super:bit giữa hai cột. Bước sau con sẽ nối dây.",
+      "parts": [],
+      "anchors": [
+        {
+          "name": "board",
+          "positionLdu": [
+            190,
+            -12,
+            60
+          ],
+          "rotation": [
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ]
+}

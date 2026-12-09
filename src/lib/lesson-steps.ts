@@ -42,7 +42,7 @@ export function parseStep(value: string | null | undefined): WorkspaceTab | null
  * Lessons that still use the hand-built 3D viewer (`LegoViewer3D`) because their LDraw model is not ready.
  * Remove a lesson from this list once it has an `assembly`; delete the viewer when the list is empty.
  */
-const LEGACY_VIEWER_LESSONS: ReadonlySet<string> = new Set(["lesson-05"]);
+const LEGACY_VIEWER_LESSONS: ReadonlySet<string> = new Set<string>();
 
 export function usesLegacyViewer(lesson: Pick<LessonConfig, "id">): boolean {
   return LEGACY_VIEWER_LESSONS.has(lesson.id);

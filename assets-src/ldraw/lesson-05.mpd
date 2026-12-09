@@ -1,0 +1,42 @@
+0 FILE lesson-05.mpd
+0 Smart barrier: base, servo tower, barrier arm, ultrasonic tower
+0 Name: lesson-05.mpd
+0 Author: SnapLab
+0 !LICENSE Redistributable under CCAL version 2.0 : see CAreadme.txt
+
+0 !SNAPLAB STEP "Đặt tấm đế xanh rồi xếp cột vàng ở bên trái. Cột này sẽ giữ servo."
+1 1 160 -8 60 1 0 0 0 1 0 0 0 1 3027.dat
+1 14 40 -32 20 1 0 0 0 1 0 0 0 1 3001.dat
+1 14 40 -32 60 1 0 0 0 1 0 0 0 1 3001.dat
+1 14 40 -56 20 1 0 0 0 1 0 0 0 1 3001.dat
+1 14 40 -56 60 1 0 0 0 1 0 0 0 1 3001.dat
+1 71 40 -64 40 1 0 0 0 1 0 0 0 1 3031.dat
+0 STEP
+0 !SNAPLAB STEP "Dựng cột bên phải và gắn cảm biến siêu âm. Hai “mắt” phải nhìn ra phía xe đang tới."
+1 14 300 -32 60 0 0 1 0 1 0 -1 0 0 2456.dat
+1 14 300 -56 60 0 0 1 0 1 0 -1 0 0 2456.dat
+1 71 300 -64 60 0 0 1 0 1 0 -1 0 0 3795.dat
+1 16 300 -64 60 1 0 0 0 1 0 0 0 1 ANCHOR_sonar.ldr
+0 STEP
+0 !SNAPLAB STEP "Gắn servo lên cột trái, rồi lắp cánh barie đỏ trắng lên trục servo."
+1 16 40 -64 40 1 0 0 0 1 0 0 0 1 ANCHOR_servo1.ldr
+1 15 40 -136 40 1 0 0 0 1 0 0 0 1 3022.dat
+1 4 40 -144 60 0 0 1 0 1 0 -1 0 0 3020.dat
+1 15 40 -144 140 0 0 1 0 1 0 -1 0 0 3020.dat
+1 4 40 -144 220 0 0 1 0 1 0 -1 0 0 3020.dat
+0 STEP
+0 !SNAPLAB STEP "Đặt mạch Super:bit giữa hai cột. Bước sau con sẽ nối dây."
+1 16 190 -12 60 1 0 0 0 1 0 0 0 1 ANCHOR_board.ldr
+0 STEP
+
+0 FILE ANCHOR_servo1.ldr
+0 ANCHOR_servo1
+0 Name: ANCHOR_servo1.ldr
+
+0 FILE ANCHOR_sonar.ldr
+0 ANCHOR_sonar
+0 Name: ANCHOR_sonar.ldr
+
+0 FILE ANCHOR_board.ldr
+0 ANCHOR_board
+0 Name: ANCHOR_board.ldr
