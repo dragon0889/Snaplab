@@ -111,6 +111,7 @@ const SENSOR_BLOCKS = new Set([
   "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_on_shake", "snaplab_on_logo_touched",
   "snaplab_pir_detected", "snaplab_ir_blocked", "snaplab_rocker_is", "snaplab_module_button",
+  "snaplab_module_ultrasonic_cm",
 ]);
 
 export class ProgramTooFastError extends Error {
@@ -178,7 +179,9 @@ function evalValue(node: BlockNode | undefined, ctx: ExecContext): Value {
     }
     case "snaplab_read_light": return Math.round(ctx.inputs().light);
     case "snaplab_read_temp": return Math.round(ctx.inputs().temp * 10) / 10;
-    case "snaplab_read_ultrasonic_cm": return Math.round(ctx.inputs().distance * 10) / 10;
+    case "snaplab_read_ultrasonic_cm":
+    case "snaplab_module_ultrasonic_cm":
+      return Math.round(ctx.inputs().distance * 10) / 10;
     case "snaplab_read_tilt_x": return Math.round(ctx.inputs().tiltX ?? 0);
     case "snaplab_read_compass_heading": return Math.round(ctx.inputs().heading ?? 0) % 360;
     case "snaplab_read_sound_level": return Math.round(ctx.inputs().sound ?? 0);
@@ -307,6 +310,11 @@ function* execChain(first: BlockNode | undefined, ctx: ExecContext, guard: { ops
         break;
       case "snaplab_set_servo_angle":
         out.servo[String(field(node, "PORT") ?? "SERVO-1")] = Math.max(0, Math.min(180, toNum(evalValue(input(node, "ANGLE"), ctx))));
+        ctx.changed();
+        break;
+      case "snaplab_wom_servo":
+        // Same 0-180 degree scale as the Super:bit servo, so the simulations read "SERVO-1" / "SERVO-2" for both kits.
+        out.servo[String(field(node, "PIN") ?? "P1") === "P2" ? "SERVO-2" : "SERVO-1"] = Math.max(0, Math.min(180, toNum(evalValue(input(node, "ANGLE"), ctx))));
         ctx.changed();
         break;
       case "snaplab_display_dashboard_value": {

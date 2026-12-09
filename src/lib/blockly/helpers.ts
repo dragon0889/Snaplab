@@ -313,6 +313,37 @@ def random_int(low, high):
 `,
   },
 
+  // World of Module servo on header P1 or P2, driven straight from the micro:bit pin. The kit's servo turns 270°
+  // over a 0.5-2.5 ms pulse (Yahboom's "Servo(270)" block); the lessons use 0-180 degrees of it. Not tried on the kit yet.
+  wom_servo: {
+    microbit: `def wom_servo(pin_name, angle):
+    pin = pin1 if pin_name == "P1" else pin2
+    angle = max(0, min(180, angle))
+    pin.set_analog_period(20)
+    pin.write_analog(round((500 + angle * 2000 / 270) * 1023 / 20000))
+`,
+  },
+
+  // World of Module ultrasonic module on the P2·P3 socket: Trig = P2, Echo = P3 (Yahboom's "Flying penguin" diagram).
+  // P3 is also an LED matrix column, so the matrix is switched off.
+  module_ultrasonic: {
+    microbit: `import machine
+
+
+def read_module_distance_cm():
+    display.off()
+    pin2.write_digital(0)
+    utime.sleep_us(2)
+    pin2.write_digital(1)
+    utime.sleep_us(10)
+    pin2.write_digital(0)
+    duration = machine.time_pulse_us(pin3, 1, 30000)
+    if duration < 0:
+        return 999
+    return (duration * 0.0343) / 2
+`,
+  },
+
   servo360: {
     microbit: `def servo360(pin_name, angle):
     pin = pin1 if pin_name == "P1" else pin2
@@ -424,6 +455,8 @@ export const NEEDS: Record<string, string[]> = {
   snaplab_module_button: ["module_button"],
   snaplab_module_light: ["module_light"],
   snaplab_servo360: ["servo360"],
+  snaplab_wom_servo: ["wom_servo"],
+  snaplab_module_ultrasonic_cm: ["module_ultrasonic"],
   snaplab_module_rgb: ["module_rgb"],
   snaplab_tube_show: ["tube"],
   snaplab_memory_set: ["memory"],
@@ -440,6 +473,7 @@ export const LOOP_TRIGGERS = new Set([
   "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains",
   "snaplab_pir_detected", "snaplab_ir_blocked", "snaplab_rocker_is", "snaplab_module_button",
+  "snaplab_module_ultrasonic_cm",
 ]);
 
 /** Blocks that have no working implementation on a board yet. */

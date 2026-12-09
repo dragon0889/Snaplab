@@ -35,6 +35,8 @@ function setupGenerator() {
   f.snaplab_show_icon = (b) => `show_icon(${str(b, "ICON")})\n`;
   f.snaplab_show_text = (b) => `show_text(${str(b, "TEXT")})\n`;
   f.snaplab_calibrate_compass = () => "calibrate_compass()\n";
+  f.snaplab_wom_servo = (b, g) => `wom_servo(${str(b, "PIN")}, ${val(g, b, "ANGLE", Order.NONE, "90")})\n`;
+  f.snaplab_module_ultrasonic_cm = () => ["read_module_distance_cm()", Order.FUNCTION_CALL];
   f.snaplab_servo360 = (b, g) => `servo360(${str(b, "PIN")}, ${val(g, b, "ANGLE", Order.NONE, "180")})\n`;
   f.snaplab_module_rgb = (b) => `module_rgb(${str(b, "COLOR")})\n`;
   f.snaplab_tube_show = (b, g) => `tube_show(${val(g, b, "VALUE", Order.NONE)})\n`;

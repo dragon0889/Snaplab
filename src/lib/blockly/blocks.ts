@@ -206,6 +206,19 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     label: "Độ sáng mô-đun",
     json: { message0: "Độ sáng ở mô-đun (0–1023)", output: "Number", colour: 120 },
   },
+  snaplab_wom_servo: {
+    label: "Quay servo (World of Module)",
+    json: {
+      message0: "Quay servo chân %1 góc %2 độ",
+      args0: [dropdown("PIN", [["P1", "P1"], ["P2", "P2"]]), { type: "input_value", name: "ANGLE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 210,
+    },
+    toolbox: { inputs: { ANGLE: numShadow(90) } },
+  },
+  snaplab_module_ultrasonic_cm: {
+    label: "Khoảng cách siêu âm rời",
+    json: { message0: "Khoảng cách siêu âm (cm) ở cổng P2·P3", output: "Number", colour: 120 },
+  },
   snaplab_servo360: {
     label: "Quay servo 360°",
     json: {
@@ -393,6 +406,7 @@ const CATEGORY_OF: Record<string, CategoryId> = {
   snaplab_random_int: "math",
   snaplab_pir_detected: "sensing", snaplab_ir_blocked: "sensing", snaplab_rocker_is: "sensing",
   snaplab_module_button: "sensing", snaplab_module_light: "sensing",
+  snaplab_wom_servo: "action", snaplab_module_ultrasonic_cm: "sensing",
   snaplab_servo360: "action", snaplab_module_rgb: "action", snaplab_tube_show: "action",
   snaplab_memory_set: "math", snaplab_memory_add: "math", snaplab_memory_get: "math",
   snaplab_keep_brightest: "math", snaplab_best_angle: "math",

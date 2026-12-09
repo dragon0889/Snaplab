@@ -37,11 +37,11 @@ const link = (...nodes: BlockNode[]): BlockNode => {
   for (let i = 0; i < nodes.length - 1; i++) nodes[i].next = { block: nodes[i + 1] };
   return nodes[0];
 };
-const servo = (deg: number) => B.b("snaplab_set_servo_angle", { PORT: "SERVO-1" }, { ANGLE: num(deg) });
+const servo = (deg: number) => B.b("snaplab_wom_servo", { PIN: "P1" }, { ANGLE: num(deg) });
 /** Pushes whenever a hand is near, but never waits for it to leave: candies keep coming out. */
 const DEMO = demoProgram(
   B.b("controls_if", {}, {
-    IF0: { block: B.b("logic_compare", { OP: "LT" }, { A: { block: B.b("snaplab_read_ultrasonic_cm") }, B: num(10) }) },
+    IF0: { block: B.b("logic_compare", { OP: "LT" }, { A: { block: B.b("snaplab_module_ultrasonic_cm") }, B: num(10) }) },
     DO0: { block: link(servo(180), B.b("snaplab_wait_ms", { MS: 900 }), servo(0), B.b("snaplab_wait_ms", { MS: 900 })) },
   }),
 );

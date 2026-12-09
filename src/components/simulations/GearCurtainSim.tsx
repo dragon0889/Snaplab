@@ -27,11 +27,11 @@ const TRAVEL = RATIO * Math.PI * DRUM_R; // cord pulled by a 180° servo turn
 const SERVO_DEG_PER_S = 180;
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-const sd = (deg: number) => B.b("snaplab_set_servo_angle", { PORT: "SERVO-1" }, { ANGLE: { shadow: B.b("math_number", { NUM: deg }) } });
+const sd = (deg: number) => B.b("snaplab_wom_servo", { PIN: "P1" }, { ANGLE: { shadow: B.b("math_number", { NUM: deg }) } });
 /** A single threshold at 500: at dusk the curtain flickers open and shut. */
 const DEMO = demoProgram(
   B.b("controls_if", {}, {
-    IF0: { block: B.b("logic_compare", { OP: "GT" }, { A: { block: B.b("snaplab_read_light") }, B: { block: B.b("math_number", { NUM: 500 }) } }) },
+    IF0: { block: B.b("logic_compare", { OP: "GT" }, { A: { block: B.b("snaplab_module_light") }, B: { block: B.b("math_number", { NUM: 500 }) } }) },
     DO0: { block: sd(180) },
     ELSE: { block: sd(0) },
   }),
@@ -202,7 +202,8 @@ export function GearCurtainSim({
   const program = useBlockProgram({
     program: workspace,
     demo: DEMO,
-    getInputs: () => ({ light: lightRef.current, temp: 0, distance: 0 }),
+    // The light module (0-1023) and the board's own sensor read the same slider.
+    getInputs: () => ({ light: lightRef.current, moduleLight: lightRef.current, temp: 0, distance: 0 }),
     onStart: onRunStart,
   });
   const outRef = useRef(program.outputs);

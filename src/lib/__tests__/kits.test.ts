@@ -114,11 +114,13 @@ describe("nextLessonInKit (the 'Bài tiếp' button)", () => {
 });
 
 describe("the real curriculum", () => {
-  it("lessons 1-24 are 'snaplab', 25-28 are World of Module", () => {
+  it("lessons 6, 7, 9, 16, 17 and 25-28 are World of Module, the other lessons up to 24 are 'snaplab'", () => {
+    const wom = [6, 7, 9, 16, 17];
+    const id = (n: number) => `lesson-${String(n).padStart(2, "0")}`;
     const snaplab = SNAPLAB_CURRICULUM.filter((l) => l.kit === DEFAULT_KIT);
-    // The array is grouped by level, so lessons 16 and 17 sit after lesson 9: compare as a set.
-    expect(snaplab.map((l) => l.id).sort()).toEqual(Array.from({ length: 24 }, (_, i) => `lesson-${String(i + 1).padStart(2, "0")}`));
-    expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "wom-sensor").map((l) => l.id)).toEqual(["lesson-25", "lesson-26", "lesson-27", "lesson-28"]);
+    // The array is grouped by level, so lesson order differs from numbering: compare as sets.
+    expect(snaplab.map((l) => l.id).sort()).toEqual(Array.from({ length: 24 }, (_, i) => i + 1).filter((n) => !wom.includes(n)).map(id));
+    expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "wom-sensor").map((l) => l.id).sort()).toEqual([...wom, 25, 26, 27, 28].map(id));
     expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "yahboom-superkit").map((l) => l.id)).toEqual(["superkit-pretty-car"]);
   });
 
@@ -139,13 +141,13 @@ describe("the real curriculum", () => {
 });
 
 describe("lessonTabOf (which tab a lesson is listed under)", () => {
-  it("splits the released lessons 8 / 16 / 4", () => {
+  it("splits the released lessons 8 / 11 / 9", () => {
     const numbers: Record<string, number[]> = { microbit: [], superbit: [], "wom-sensor": [] };
     for (const l of visibleLessons(SNAPLAB_CURRICULUM, OFF)) numbers[lessonTabOf(l.kit, isWireFree(l))].push(l.lessonNumber);
     for (const list of Object.values(numbers)) list.sort((a, b) => a - b);
     expect(numbers.microbit).toEqual([1, 2, 3, 18, 21, 22, 23, 24]);
-    expect(numbers.superbit).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 19, 20]);
-    expect(numbers["wom-sensor"]).toEqual([25, 26, 27, 28]);
+    expect(numbers.superbit).toEqual([4, 5, 8, 10, 11, 12, 13, 14, 15, 19, 20]);
+    expect(numbers["wom-sensor"]).toEqual([6, 7, 9, 16, 17, 25, 26, 27, 28]);
   });
 });
 

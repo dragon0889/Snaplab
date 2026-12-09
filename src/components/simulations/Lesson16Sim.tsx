@@ -8,7 +8,6 @@ import { blocks as B, demoProgram, type BlockNode, type SerializedWorkspace } fr
 import type { SimTelemetry } from "@/lib/lesson";
 import { ValueWatcher } from "@/lib/sim/watch";
 import { ProgramBar } from "./ProgramBar";
-import { MicrobitLedPreview } from "./MicrobitLedPreview";
 
 const W = 720;
 const H = 340;
@@ -34,6 +33,8 @@ const link = (...nodes: BlockNode[]): BlockNode => {
   return nodes[0];
 };
 const I_VAR = { id: "i", name: "i" };
+/** Colour of the World of Module RGB lamp. */
+const LAMP: Record<string, string> = { OFF: "#d8d8d8", RED: "#ff4d4d", GREEN: "#2fd6a0", BLUE: "#3b9eff", WHITE: "#ffffff" };
 /** Sweeps in 30° jumps: wider than the beam, so a target between two stops is never seen. */
 const DEMO = demoProgram(
   B.b("controls_for", { VAR: I_VAR }, {
@@ -42,12 +43,12 @@ const DEMO = demoProgram(
     BY: num(30),
     DO: {
       block: link(
-        B.b("snaplab_set_servo_angle", { PORT: "SERVO-1" }, { ANGLE: { block: B.b("variables_get", { VAR: I_VAR }) } }),
+        B.b("snaplab_wom_servo", { PIN: "P1" }, { ANGLE: { block: B.b("variables_get", { VAR: I_VAR }) } }),
         B.b("snaplab_wait_ms", { MS: 150 }),
         B.b("controls_if", {}, {
-          IF0: { block: B.b("logic_compare", { OP: "LT" }, { A: { block: B.b("snaplab_read_ultrasonic_cm") }, B: num(30) }) },
-          DO0: { block: B.b("snaplab_set_rgb", { COLOR: "RED" }) },
-          ELSE: { block: B.b("snaplab_set_rgb", { COLOR: "GREEN" }) },
+          IF0: { block: B.b("logic_compare", { OP: "LT" }, { A: { block: B.b("snaplab_module_ultrasonic_cm") }, B: num(30) }) },
+          DO0: { block: B.b("snaplab_module_rgb", { COLOR: "RED" }) },
+          ELSE: { block: B.b("snaplab_module_rgb", { COLOR: "GREEN" }) },
         }),
       ),
     },
@@ -223,7 +224,7 @@ export function Lesson16Sim({
     },
     () => {
       const ctx = canvasRef.current?.getContext("2d");
-      if (ctx) draw(ctx, simRef.current, intruderRef.current, outRef.current.rgb, Date.now());
+      if (ctx) draw(ctx, simRef.current, intruderRef.current, outRef.current.moduleRgb, Date.now());
     },
   );
 
@@ -232,7 +233,7 @@ export function Lesson16Sim({
     () => ({
       servo_deg: Math.round(simRef.current.servo * 10) / 10,
       ultrasonic_cm: echo(simRef.current.servo, intruderRef.current),
-      rgb: outRef.current.rgb,
+      rgb: outRef.current.moduleRgb,
     }),
     onTelemetry,
   );
@@ -280,7 +281,10 @@ export function Lesson16Sim({
           />
         </div>
       </div>
-      <MicrobitLedPreview signal={program.outputs.rgb} />
+      <p className="flex items-center justify-center gap-2 rounded-2xl bg-white/70 p-2 text-sm font-bold" aria-live="polite">
+        <span className="h-6 w-6 rounded-full border-2 border-ink" style={{ background: LAMP[program.outputs.moduleRgb] ?? LAMP.OFF }} aria-hidden />
+        Đèn RGB rời {program.outputs.moduleRgb === "OFF" ? "đang tắt" : "đang sáng"}
+      </p>
       <ProgramBar program={program} label="Bật radar" />
     </div>
   );

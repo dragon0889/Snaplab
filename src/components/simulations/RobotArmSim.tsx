@@ -46,7 +46,7 @@ const freshArm = (): Arm => ({
 });
 
 const sd = (port: string, deg: number) =>
-  B.b("snaplab_set_servo_angle", { PORT: port }, { ANGLE: { shadow: B.b("math_number", { NUM: deg }) } });
+  B.b("snaplab_wom_servo", { PIN: port === "SERVO-2" ? "P2" : "P1" }, { ANGLE: { shadow: B.b("math_number", { NUM: deg }) } });
 const wait1 = () => B.b("snaplab_wait_seconds", { SEC: 1 });
 /** Picks the brick and carries it over, but never lets go: students must add the release. */
 const DEMO = demoProgram(sd("SERVO-1", PICK_DEG), wait1(), sd("SERVO-2", CLOSED), wait1(), sd("SERVO-1", DROP_DEG), wait1());

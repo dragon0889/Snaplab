@@ -25,7 +25,7 @@ describe("lessons that follow a maker's manual", () => {
       "lesson-12": "pretty-car-avoid",
       "lesson-13": "rocker-transporter",
       "lesson-14": "pretty-car",
-      "lesson-15": "wom-automatic-door",
+      "lesson-15": "temperature-controlled-fan",
       "lesson-16": "wom-rotating-rangefinder",
       "lesson-17": "wom-interactive-box",
       "lesson-19": "pretty-car-avoid",

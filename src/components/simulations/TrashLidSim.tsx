@@ -34,7 +34,7 @@ const HAND_PX_PER_CM = 5;
 const SLAM_RAD_PER_S = 4.5;
 
 /** Instant jump: the mistake the lesson wants students to notice and fix with a loop. */
-const DEMO = demoProgram(B.b("snaplab_set_servo_angle", { PORT: "SERVO-1" }, { ANGLE: { shadow: B.b("math_number", { NUM: 85 }) } }));
+const DEMO = demoProgram(B.b("snaplab_wom_servo", { PIN: "P1" }, { ANGLE: { shadow: B.b("math_number", { NUM: 85 }) } }));
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
