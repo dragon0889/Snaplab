@@ -526,7 +526,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Cơ cấu tay đòn (Lever Mechanism)', 'Chuyển động mượt (Easing Loop)', 'Tự động hóa vệ sinh'],
     simulationType: 'matter-2d',
     requiresLegoAssembly: true,
-    legoStepCount: 5,
+    legoStepCount: 22,
+    // Build pictures from the WOM Sensor Kit book; the wiring and code stay on the Super:bit.
+    manual: 'wom-flying-penguin',
     hardwarePorts: [
       {
         port: 'PH2.0-1',
@@ -576,7 +578,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Bậc tự do (Degrees of Freedom)', 'Truyền động bánh răng đối xứng', 'Đồng bộ bản sao số (Digital Twin)'],
     simulationType: 'r3f-3d',
     requiresLegoAssembly: true,
-    legoStepCount: 6,
+    legoStepCount: 24,
+    // Build pictures from the WOM Sensor Kit book; the wiring and code stay on the Super:bit.
+    manual: 'wom-ufo-catcher',
     hardwarePorts: [
       {
         port: 'SERVO-1',
@@ -684,7 +688,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Tỷ số truyền bánh răng (Gear Ratio)', 'Mô-men xoắn & Tốc độ góc', 'Tiết kiệm năng lượng nhà thông minh'],
     simulationType: 'matter-2d',
     requiresLegoAssembly: true,
-    legoStepCount: 5,
+    legoStepCount: 20,
+    // Build pictures from the WOM Sensor Kit book; the wiring and code stay on the Super:bit.
+    manual: 'wom-sunflower',
     hardwarePorts: [
       {
         port: 'ONBOARD',
@@ -734,7 +740,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Vòng lặp đếm góc (Sweep Loop)', 'Chùm tia hẹp & bước quét', 'Góc và khoảng cách (tọa độ cực)'],
     simulationType: 'svg-sonar',
     requiresLegoAssembly: true,
-    legoStepCount: 4,
+    legoStepCount: 12,
+    // Build pictures from the WOM Sensor Kit book; the wiring and code stay on the Super:bit.
+    manual: 'wom-rotating-rangefinder',
     hardwarePorts: [
       {
         port: 'PH2.0-1',
@@ -806,7 +814,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Cơ cấu cam – cần đẩy (Cam & Follower)', 'Biến chuyển động xoay thành tịnh tiến', 'Chống nhận lặp (Debounce)'],
     simulationType: 'matter-2d',
     requiresLegoAssembly: true,
-    legoStepCount: 5,
+    legoStepCount: 15,
+    // Build pictures from the WOM Sensor Kit book; the wiring and code stay on the Super:bit.
+    manual: 'wom-interactive-box',
     hardwarePorts: [
       {
         port: 'PH2.0-1',
@@ -1175,7 +1185,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Nhận diện giọng nói (Speech-to-Text)', 'Trích xuất từ khóa ý định (Intent Recognition)', 'Hệ sinh thái IoT & AI'],
     simulationType: 'ai-speech',
     requiresLegoAssembly: true,
-    legoStepCount: 8,
+    legoStepCount: 38,
+    // Build pictures from the WOM Sensor Kit book; the wiring and code stay on the Super:bit.
+    manual: 'wom-automatic-door',
     hardwarePorts: [
       {
         port: 'MIC',

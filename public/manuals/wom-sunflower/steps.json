@@ -1,0 +1,234 @@
+{
+  "model": "wom-sunflower",
+  "source": "Yahboom WOM Sensor Kit",
+  "stepCount": 20,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Gắn servo thứ nhất nằm giữa hai khung trắng bằng 4 chốt đỏ và 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s01-p1.webp",
+        "/manuals/wom-sunflower/s01-p2.webp",
+        "/manuals/wom-sunflower/s01-p3.webp",
+        "/manuals/wom-sunflower/s01-p4.webp",
+        "/manuals/wom-sunflower/s01-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s01-parts.webp"
+    },
+    {
+      "step": 2,
+      "textVi": "Gắn thêm hai khung trắng ở hai bên servo bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s02-p1.webp",
+        "/manuals/wom-sunflower/s02-p2.webp",
+        "/manuals/wom-sunflower/s02-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s02-parts.webp"
+    },
+    {
+      "step": 3,
+      "textVi": "Lắp khối nối đen và trục đỏ lên trục servo để làm khớp xoay.",
+      "panels": [
+        "/manuals/wom-sunflower/s03-p1.webp",
+        "/manuals/wom-sunflower/s03-p2.webp",
+        "/manuals/wom-sunflower/s03-p3.webp",
+        "/manuals/wom-sunflower/s03-p4.webp",
+        "/manuals/wom-sunflower/s03-p5.webp",
+        "/manuals/wom-sunflower/s03-p6.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s03-parts.webp"
+    },
+    {
+      "step": 4,
+      "textVi": "Nối hai khung trắng khác thành một tấm bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s04-p1.webp",
+        "/manuals/wom-sunflower/s04-p2.webp",
+        "/manuals/wom-sunflower/s04-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s04-parts.webp"
+    },
+    {
+      "step": 5,
+      "textVi": "Gắn hai thanh gập trắng dưới tấm khung bằng 4 chốt đen làm chân đế.",
+      "panels": [
+        "/manuals/wom-sunflower/s05-p1.webp",
+        "/manuals/wom-sunflower/s05-p2.webp",
+        "/manuals/wom-sunflower/s05-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s05-parts.webp"
+    },
+    {
+      "step": 6,
+      "textVi": "Đặt tấm khung lên phía trên cụm servo và cố định bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s06-p1.webp",
+        "/manuals/wom-sunflower/s06-p2.webp",
+        "/manuals/wom-sunflower/s06-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s06-parts.webp"
+    },
+    {
+      "step": 7,
+      "textVi": "Lắp tay quay đen lên trục servo bằng một trục đỏ ngắn.",
+      "panels": [
+        "/manuals/wom-sunflower/s07-p1.webp",
+        "/manuals/wom-sunflower/s07-p2.webp",
+        "/manuals/wom-sunflower/s07-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s07-parts.webp"
+    },
+    {
+      "step": 8,
+      "textVi": "Đặt thêm một khung trắng lên trên và cố định bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s08-p1.webp",
+        "/manuals/wom-sunflower/s08-p2.webp",
+        "/manuals/wom-sunflower/s08-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s08-parts.webp"
+    },
+    {
+      "step": 9,
+      "textVi": "Gắn hai thanh trắng 5 lỗ vào hai bên servo thứ hai bằng chốt đen và chốt vàng.",
+      "panels": [
+        "/manuals/wom-sunflower/s09-p1.webp",
+        "/manuals/wom-sunflower/s09-p2.webp",
+        "/manuals/wom-sunflower/s09-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s09-parts.webp"
+    },
+    {
+      "step": 10,
+      "textVi": "Dựng servo thứ hai lên đế bằng hai thanh gập trắng và 8 chốt đen. Servo này làm hoa ngẩng lên cúi xuống.",
+      "panels": [
+        "/manuals/wom-sunflower/s10-p1.webp",
+        "/manuals/wom-sunflower/s10-p2.webp",
+        "/manuals/wom-sunflower/s10-p3.webp",
+        "/manuals/wom-sunflower/s10-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s10-parts.webp"
+    },
+    {
+      "step": 11,
+      "textVi": "Gắn hai thanh gập trắng vào module cảm biến ánh sáng bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s11-p1.webp",
+        "/manuals/wom-sunflower/s11-p2.webp",
+        "/manuals/wom-sunflower/s11-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s11-parts.webp"
+    },
+    {
+      "step": 12,
+      "textVi": "Gắn hai thanh trắng có chốt xanh vào hai bên module để làm cuống hoa.",
+      "panels": [
+        "/manuals/wom-sunflower/s12-p1.webp",
+        "/manuals/wom-sunflower/s12-p2.webp",
+        "/manuals/wom-sunflower/s12-p3.webp",
+        "/manuals/wom-sunflower/s12-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s12-parts.webp"
+    },
+    {
+      "step": 13,
+      "textVi": "Lắp hai cánh xanh vào hai bên đầu hoa.",
+      "panels": [
+        "/manuals/wom-sunflower/s13-p1.webp",
+        "/manuals/wom-sunflower/s13-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s13-parts.webp"
+    },
+    {
+      "step": 14,
+      "textVi": "Gắn đầu hoa lên servo thứ hai bằng trục bạc và hai bạc chặn.",
+      "panels": [
+        "/manuals/wom-sunflower/s14-p1.webp",
+        "/manuals/wom-sunflower/s14-p2.webp",
+        "/manuals/wom-sunflower/s14-p3.webp",
+        "/manuals/wom-sunflower/s14-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s14-parts.webp"
+    },
+    {
+      "step": 15,
+      "textVi": "Đặt module màn hình số lên đỉnh đầu hoa bằng 2 chốt nối.",
+      "panels": [
+        "/manuals/wom-sunflower/s15-p1.webp",
+        "/manuals/wom-sunflower/s15-p2.webp",
+        "/manuals/wom-sunflower/s15-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s15-parts.webp"
+    },
+    {
+      "step": 16,
+      "textVi": "Gắn module cần gạt (joystick) vào cạnh đế bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s16-p1.webp",
+        "/manuals/wom-sunflower/s16-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s16-parts.webp"
+    },
+    {
+      "step": 17,
+      "textVi": "Gắn module nút bấm vào cạnh đế bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-sunflower/s17-p1.webp",
+        "/manuals/wom-sunflower/s17-p2.webp",
+        "/manuals/wom-sunflower/s17-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s17-parts.webp"
+    },
+    {
+      "step": 18,
+      "textVi": "Ghép khối nối đen, trục đỏ và chốt thành một giá nhỏ.",
+      "panels": [
+        "/manuals/wom-sunflower/s18-p1.webp",
+        "/manuals/wom-sunflower/s18-p2.webp",
+        "/manuals/wom-sunflower/s18-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s18-parts.webp"
+    },
+    {
+      "step": 19,
+      "textVi": "Gắn giá vừa ghép vào đế rồi đặt module cần gạt lên đó.",
+      "panels": [
+        "/manuals/wom-sunflower/s19-p1.webp",
+        "/manuals/wom-sunflower/s19-p2.webp",
+        "/manuals/wom-sunflower/s19-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s19-parts.webp"
+    },
+    {
+      "step": 20,
+      "textVi": "Cắm 4 chốt vàng rồi đặt mạch mở rộng micro:bit lên phía sau đế. Xong rồi!",
+      "panels": [
+        "/manuals/wom-sunflower/s20-p1.webp",
+        "/manuals/wom-sunflower/s20-p2.webp",
+        "/manuals/wom-sunflower/s20-p3.webp",
+        "/manuals/wom-sunflower/s20-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-sunflower/s20-parts.webp"
+    }
+  ]
+}

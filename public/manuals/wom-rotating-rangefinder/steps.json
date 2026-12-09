@@ -1,0 +1,146 @@
+{
+  "model": "wom-rotating-rangefinder",
+  "source": "Yahboom WOM Sensor Kit",
+  "stepCount": 12,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Gắn hai khung trắng vào hai bên servo bằng chốt đen và chốt vàng.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s01-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s01-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s01-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s01-parts.webp"
+    },
+    {
+      "step": 2,
+      "textVi": "Cắm 8 chốt đen rồi gắn thêm hai khung trắng ở trước và sau, tạo thành hộp quanh servo.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s02-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s02-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s02-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s02-parts.webp"
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn hai thanh xanh 7 lỗ vào hai bên hộp bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s03-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s03-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s03-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s03-parts.webp"
+    },
+    {
+      "step": 4,
+      "textVi": "Lắp hai khối nối đen và một khung trắng nằm ngang vào chân hộp.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s04-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s04-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s04-p3.webp",
+        "/manuals/wom-rotating-rangefinder/s04-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s04-parts.webp"
+    },
+    {
+      "step": 5,
+      "textVi": "Nối thêm hai khung trắng nằm ngang phía sau bằng 4 chốt đen để làm đế.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s05-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s05-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s05-p3.webp",
+        "/manuals/wom-rotating-rangefinder/s05-p4.webp",
+        "/manuals/wom-rotating-rangefinder/s05-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s05-parts.webp"
+    },
+    {
+      "step": 6,
+      "textVi": "Gắn thanh xanh dài 15 lỗ dọc theo cạnh đế bằng 6 chốt đen.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s06-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s06-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s06-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s06-parts.webp"
+    },
+    {
+      "step": 7,
+      "textVi": "Gắn thanh xanh 9 lỗ ở cạnh còn lại của đế bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s07-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s07-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s07-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s07-parts.webp"
+    },
+    {
+      "step": 8,
+      "textVi": "Cắm 4 chốt vàng vào đế rồi đặt mạch mở rộng micro:bit lên trên.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s08-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s08-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s08-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s08-parts.webp"
+    },
+    {
+      "step": 9,
+      "textVi": "Ghép trục đỏ, các khối nối đen và chốt đen thành giá đỡ nhỏ.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s09-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s09-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s09-p3.webp",
+        "/manuals/wom-rotating-rangefinder/s09-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s09-parts.webp"
+    },
+    {
+      "step": 10,
+      "textVi": "Lắp giá đỡ vừa ghép lên trục servo, rồi gắn module màn hình số vào giá.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s10-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s10-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s10-p3.webp",
+        "/manuals/wom-rotating-rangefinder/s10-p4.webp",
+        "/manuals/wom-rotating-rangefinder/s10-p5.webp",
+        "/manuals/wom-rotating-rangefinder/s10-p6.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s10-parts.webp"
+    },
+    {
+      "step": 11,
+      "textVi": "Gắn cảm biến siêu âm lên trên màn hình số bằng 2 chốt đen. Servo sẽ xoay cả cụm này.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s11-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s11-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s11-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s11-parts.webp"
+    },
+    {
+      "step": 12,
+      "textVi": "Gắn module cần gạt (joystick) vào cạnh đế bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-rotating-rangefinder/s12-p1.webp",
+        "/manuals/wom-rotating-rangefinder/s12-p2.webp",
+        "/manuals/wom-rotating-rangefinder/s12-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-rotating-rangefinder/s12-parts.webp"
+    }
+  ]
+}

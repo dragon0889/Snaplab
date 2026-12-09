@@ -1,0 +1,183 @@
+{
+  "model": "wom-interactive-box",
+  "source": "Yahboom WOM Sensor Kit",
+  "stepCount": 15,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Nối hai khung trắng đứng cạnh nhau bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-interactive-box/s01-p1.webp",
+        "/manuals/wom-interactive-box/s01-p2.webp",
+        "/manuals/wom-interactive-box/s01-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s01-parts.webp"
+    },
+    {
+      "step": 2,
+      "textVi": "Gắn hai thanh trắng 5 lỗ vào mặt sau hai khung bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-interactive-box/s02-p1.webp",
+        "/manuals/wom-interactive-box/s02-p2.webp",
+        "/manuals/wom-interactive-box/s02-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s02-parts.webp"
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn servo vào khung bằng khối nối đen, chốt đen và chốt vàng.",
+      "panels": [
+        "/manuals/wom-interactive-box/s03-p1.webp",
+        "/manuals/wom-interactive-box/s03-p2.webp",
+        "/manuals/wom-interactive-box/s03-p3.webp",
+        "/manuals/wom-interactive-box/s03-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s03-parts.webp"
+    },
+    {
+      "step": 4,
+      "textVi": "Gắn ba thanh xanh 7 lỗ cạnh servo bằng chốt xanh và chốt đỏ.",
+      "panels": [
+        "/manuals/wom-interactive-box/s04-p1.webp",
+        "/manuals/wom-interactive-box/s04-p2.webp",
+        "/manuals/wom-interactive-box/s04-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s04-parts.webp"
+    },
+    {
+      "step": 5,
+      "textVi": "Ghép thanh trắng cong, hai thanh trắng thẳng và khối đen thành cánh tay gạt.",
+      "panels": [
+        "/manuals/wom-interactive-box/s05-p1.webp",
+        "/manuals/wom-interactive-box/s05-p2.webp",
+        "/manuals/wom-interactive-box/s05-p3.webp",
+        "/manuals/wom-interactive-box/s05-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s05-parts.webp"
+    },
+    {
+      "step": 6,
+      "textVi": "Lắp cánh tay gạt lên trục servo bằng một trục đỏ ngắn.",
+      "panels": [
+        "/manuals/wom-interactive-box/s06-p1.webp",
+        "/manuals/wom-interactive-box/s06-p2.webp",
+        "/manuals/wom-interactive-box/s06-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s06-parts.webp"
+    },
+    {
+      "step": 7,
+      "textVi": "Gắn thêm hai khung trắng vào hai bên bằng chốt đen và chốt xanh để thành hộp.",
+      "panels": [
+        "/manuals/wom-interactive-box/s07-p1.webp",
+        "/manuals/wom-interactive-box/s07-p2.webp",
+        "/manuals/wom-interactive-box/s07-p3.webp",
+        "/manuals/wom-interactive-box/s07-p4.webp",
+        "/manuals/wom-interactive-box/s07-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s07-parts.webp"
+    },
+    {
+      "step": 8,
+      "textVi": "Ghép khung trắng, hai thanh trắng và thanh xanh dựng đứng thành cần gạt phía trước.",
+      "panels": [
+        "/manuals/wom-interactive-box/s08-p1.webp",
+        "/manuals/wom-interactive-box/s08-p2.webp",
+        "/manuals/wom-interactive-box/s08-p3.webp",
+        "/manuals/wom-interactive-box/s08-p4.webp",
+        "/manuals/wom-interactive-box/s08-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s08-parts.webp"
+    },
+    {
+      "step": 9,
+      "textVi": "Gắn cụm cần gạt vào giữa hai khung trắng.",
+      "panels": [
+        "/manuals/wom-interactive-box/s09-p1.webp",
+        "/manuals/wom-interactive-box/s09-p2.webp",
+        "/manuals/wom-interactive-box/s09-p3.webp",
+        "/manuals/wom-interactive-box/s09-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s09-parts.webp"
+    },
+    {
+      "step": 10,
+      "textVi": "Đặt cụm hộp lên hai thanh xanh dài làm đế bằng 12 chốt đen.",
+      "panels": [
+        "/manuals/wom-interactive-box/s10-p1.webp",
+        "/manuals/wom-interactive-box/s10-p2.webp",
+        "/manuals/wom-interactive-box/s10-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s10-parts.webp"
+    },
+    {
+      "step": 11,
+      "textVi": "Ghép khung trắng, ba thanh trắng, chốt xanh và 4 chốt đỏ thành nắp hộp.",
+      "panels": [
+        "/manuals/wom-interactive-box/s11-p1.webp",
+        "/manuals/wom-interactive-box/s11-p2.webp",
+        "/manuals/wom-interactive-box/s11-p3.webp",
+        "/manuals/wom-interactive-box/s11-p4.webp",
+        "/manuals/wom-interactive-box/s11-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s11-parts.webp"
+    },
+    {
+      "step": 12,
+      "textVi": "Gắn hai khối nối trắng vào hai đầu nắp bằng chốt vàng.",
+      "panels": [
+        "/manuals/wom-interactive-box/s12-p1.webp",
+        "/manuals/wom-interactive-box/s12-p2.webp",
+        "/manuals/wom-interactive-box/s12-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s12-parts.webp"
+    },
+    {
+      "step": 13,
+      "textVi": "Đặt nắp lên trên hộp và cố định bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-interactive-box/s13-p1.webp",
+        "/manuals/wom-interactive-box/s13-p2.webp",
+        "/manuals/wom-interactive-box/s13-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s13-parts.webp"
+    },
+    {
+      "step": 14,
+      "textVi": "Gắn cảm biến hồng ngoại vào mặt trước hộp bằng giá khối nối đen và trục đỏ.",
+      "panels": [
+        "/manuals/wom-interactive-box/s14-p1.webp",
+        "/manuals/wom-interactive-box/s14-p2.webp",
+        "/manuals/wom-interactive-box/s14-p3.webp",
+        "/manuals/wom-interactive-box/s14-p4.webp",
+        "/manuals/wom-interactive-box/s14-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s14-parts.webp"
+    },
+    {
+      "step": 15,
+      "textVi": "Cắm 4 chốt vàng rồi gắn mạch mở rộng micro:bit vào mặt bên hộp. Xong rồi!",
+      "panels": [
+        "/manuals/wom-interactive-box/s15-p1.webp",
+        "/manuals/wom-interactive-box/s15-p2.webp",
+        "/manuals/wom-interactive-box/s15-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-interactive-box/s15-parts.webp"
+    }
+  ]
+}

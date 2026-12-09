@@ -1,0 +1,428 @@
+{
+  "model": "wom-automatic-door",
+  "source": "Yahboom WOM Sensor Kit",
+  "stepCount": 38,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Gắn bốn khối nối đen, chốt đen và chốt vàng vào servo thứ nhất.",
+      "panels": [
+        "/manuals/wom-automatic-door/s01-p1.webp",
+        "/manuals/wom-automatic-door/s01-p2.webp",
+        "/manuals/wom-automatic-door/s01-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s01-parts.webp"
+    },
+    {
+      "step": 2,
+      "textVi": "Đặt servo thứ nhất lên một khung trắng nằm ngang.",
+      "panels": [
+        "/manuals/wom-automatic-door/s02-p1.webp",
+        "/manuals/wom-automatic-door/s02-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s02-parts.webp"
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn khung và servo vào giữa hai thanh xanh dài bằng 8 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s03-p1.webp",
+        "/manuals/wom-automatic-door/s03-p2.webp",
+        "/manuals/wom-automatic-door/s03-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s03-parts.webp"
+    },
+    {
+      "step": 4,
+      "textVi": "Gắn bốn khối nối đen, chốt đen và chốt vàng vào servo thứ hai.",
+      "panels": [
+        "/manuals/wom-automatic-door/s04-p1.webp",
+        "/manuals/wom-automatic-door/s04-p2.webp",
+        "/manuals/wom-automatic-door/s04-p3.webp",
+        "/manuals/wom-automatic-door/s04-p4.webp",
+        "/manuals/wom-automatic-door/s04-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s04-parts.webp"
+    },
+    {
+      "step": 5,
+      "textVi": "Đặt servo thứ hai cạnh servo thứ nhất, rồi gắn bốn thanh gập trắng bằng 8 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s05-p1.webp",
+        "/manuals/wom-automatic-door/s05-p2.webp",
+        "/manuals/wom-automatic-door/s05-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s05-parts.webp"
+    },
+    {
+      "step": 6,
+      "textVi": "Gắn hai khung trắng đứng ở hai đầu bằng 4 chốt đen. Đây là khung cửa.",
+      "panels": [
+        "/manuals/wom-automatic-door/s06-p1.webp",
+        "/manuals/wom-automatic-door/s06-p2.webp",
+        "/manuals/wom-automatic-door/s06-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s06-parts.webp"
+    },
+    {
+      "step": 7,
+      "textVi": "Ghép hai thanh trắng và hai chốt xanh thành một thanh đôi.",
+      "panels": [
+        "/manuals/wom-automatic-door/s07-p1.webp",
+        "/manuals/wom-automatic-door/s07-p2.webp",
+        "/manuals/wom-automatic-door/s07-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s07-parts.webp"
+    },
+    {
+      "step": 8,
+      "textVi": "Gắn thanh đôi vào một khung trắng bằng 2 chốt xanh.",
+      "panels": [
+        "/manuals/wom-automatic-door/s08-p1.webp",
+        "/manuals/wom-automatic-door/s08-p2.webp",
+        "/manuals/wom-automatic-door/s08-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s08-parts.webp"
+    },
+    {
+      "step": 9,
+      "textVi": "Ghép thêm một thanh đôi trắng giống bước 7.",
+      "panels": [
+        "/manuals/wom-automatic-door/s09-p1.webp",
+        "/manuals/wom-automatic-door/s09-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s09-parts.webp"
+    },
+    {
+      "step": 10,
+      "textVi": "Gắn thanh đôi thứ hai vào một khung trắng khác bằng 2 chốt đỏ.",
+      "panels": [
+        "/manuals/wom-automatic-door/s10-p1.webp",
+        "/manuals/wom-automatic-door/s10-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s10-parts.webp"
+    },
+    {
+      "step": 11,
+      "textVi": "Nối hai khung vừa làm bằng một chốt xanh để thành cánh cửa thứ nhất.",
+      "panels": [
+        "/manuals/wom-automatic-door/s11-p1.webp",
+        "/manuals/wom-automatic-door/s11-p2.webp",
+        "/manuals/wom-automatic-door/s11-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s11-parts.webp"
+    },
+    {
+      "step": 12,
+      "textVi": "Gắn hai thanh trắng và thanh xanh 7 lỗ vào cạnh cánh cửa bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s12-p1.webp",
+        "/manuals/wom-automatic-door/s12-p2.webp",
+        "/manuals/wom-automatic-door/s12-p3.webp",
+        "/manuals/wom-automatic-door/s12-p4.webp",
+        "/manuals/wom-automatic-door/s12-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s12-parts.webp"
+    },
+    {
+      "step": 13,
+      "textVi": "Gắn thanh xanh dài dọc theo mép cánh cửa bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s13-p1.webp",
+        "/manuals/wom-automatic-door/s13-p2.webp",
+        "/manuals/wom-automatic-door/s13-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s13-parts.webp"
+    },
+    {
+      "step": 14,
+      "textVi": "Ghép thêm một thanh đôi trắng cho cánh cửa thứ hai.",
+      "panels": [
+        "/manuals/wom-automatic-door/s14-p1.webp",
+        "/manuals/wom-automatic-door/s14-p2.webp",
+        "/manuals/wom-automatic-door/s14-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s14-parts.webp"
+    },
+    {
+      "step": 15,
+      "textVi": "Gắn thanh đôi vào một khung trắng bằng 2 chốt xanh.",
+      "panels": [
+        "/manuals/wom-automatic-door/s15-p1.webp",
+        "/manuals/wom-automatic-door/s15-p2.webp",
+        "/manuals/wom-automatic-door/s15-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s15-parts.webp"
+    },
+    {
+      "step": 16,
+      "textVi": "Ghép thêm một thanh đôi trắng nữa.",
+      "panels": [
+        "/manuals/wom-automatic-door/s16-p1.webp",
+        "/manuals/wom-automatic-door/s16-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s16-parts.webp"
+    },
+    {
+      "step": 17,
+      "textVi": "Gắn thanh đôi vào một khung trắng bằng 2 chốt đỏ.",
+      "panels": [
+        "/manuals/wom-automatic-door/s17-p1.webp",
+        "/manuals/wom-automatic-door/s17-p2.webp",
+        "/manuals/wom-automatic-door/s17-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s17-parts.webp"
+    },
+    {
+      "step": 18,
+      "textVi": "Nối hai khung vừa làm bằng một chốt xanh để thành cánh cửa thứ hai.",
+      "panels": [
+        "/manuals/wom-automatic-door/s18-p1.webp",
+        "/manuals/wom-automatic-door/s18-p2.webp",
+        "/manuals/wom-automatic-door/s18-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s18-parts.webp"
+    },
+    {
+      "step": 19,
+      "textVi": "Gắn hai thanh trắng và thanh xanh 7 lỗ vào cạnh cánh cửa thứ hai bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s19-p1.webp",
+        "/manuals/wom-automatic-door/s19-p2.webp",
+        "/manuals/wom-automatic-door/s19-p3.webp",
+        "/manuals/wom-automatic-door/s19-p4.webp",
+        "/manuals/wom-automatic-door/s19-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s19-parts.webp"
+    },
+    {
+      "step": 20,
+      "textVi": "Lắp cánh cửa thứ nhất lên trục servo bằng một trục đỏ.",
+      "panels": [
+        "/manuals/wom-automatic-door/s20-p1.webp",
+        "/manuals/wom-automatic-door/s20-p2.webp",
+        "/manuals/wom-automatic-door/s20-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s20-parts.webp"
+    },
+    {
+      "step": 21,
+      "textVi": "Lắp cánh cửa thứ hai lên trục servo còn lại bằng một trục đỏ.",
+      "panels": [
+        "/manuals/wom-automatic-door/s21-p1.webp",
+        "/manuals/wom-automatic-door/s21-p2.webp",
+        "/manuals/wom-automatic-door/s21-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s21-parts.webp"
+    },
+    {
+      "step": 22,
+      "textVi": "Dựng hai thanh xanh dài ở hai bên khung cửa bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s22-p1.webp",
+        "/manuals/wom-automatic-door/s22-p2.webp",
+        "/manuals/wom-automatic-door/s22-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s22-parts.webp"
+    },
+    {
+      "step": 23,
+      "textVi": "Gắn hai khối góc xanh lên đầu hai thanh dựng bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s23-p1.webp",
+        "/manuals/wom-automatic-door/s23-p2.webp",
+        "/manuals/wom-automatic-door/s23-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s23-parts.webp"
+    },
+    {
+      "step": 24,
+      "textVi": "Gắn hai khối nối xám và chốt xanh vào hai khối góc.",
+      "panels": [
+        "/manuals/wom-automatic-door/s24-p1.webp",
+        "/manuals/wom-automatic-door/s24-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s24-parts.webp"
+    },
+    {
+      "step": 25,
+      "textVi": "Đặt hai thanh trắng lên hai khối nối xám.",
+      "panels": [
+        "/manuals/wom-automatic-door/s25-p1.webp",
+        "/manuals/wom-automatic-door/s25-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s25-parts.webp"
+    },
+    {
+      "step": 26,
+      "textVi": "Gắn hai thanh gập trắng lên đỉnh khung cửa bằng 2 chốt xám.",
+      "panels": [
+        "/manuals/wom-automatic-door/s26-p1.webp",
+        "/manuals/wom-automatic-door/s26-p2.webp",
+        "/manuals/wom-automatic-door/s26-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s26-parts.webp"
+    },
+    {
+      "step": 27,
+      "textVi": "Đặt thanh xanh dài ngang trên đỉnh khung cửa bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s27-p1.webp",
+        "/manuals/wom-automatic-door/s27-p2.webp",
+        "/manuals/wom-automatic-door/s27-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s27-parts.webp"
+    },
+    {
+      "step": 28,
+      "textVi": "Ghép khối nối đen, trục đỏ và chốt thành giá đỡ trên đỉnh cửa.",
+      "panels": [
+        "/manuals/wom-automatic-door/s28-p1.webp",
+        "/manuals/wom-automatic-door/s28-p2.webp",
+        "/manuals/wom-automatic-door/s28-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s28-parts.webp"
+    },
+    {
+      "step": 29,
+      "textVi": "Gắn module cảm biến chuyển động (PIR) lên giá đỡ bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s29-p1.webp",
+        "/manuals/wom-automatic-door/s29-p2.webp",
+        "/manuals/wom-automatic-door/s29-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s29-parts.webp"
+    },
+    {
+      "step": 30,
+      "textVi": "Gắn hai miếng ốp xanh hai bên cảm biến bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s30-p1.webp",
+        "/manuals/wom-automatic-door/s30-p2.webp",
+        "/manuals/wom-automatic-door/s30-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s30-parts.webp"
+    },
+    {
+      "step": 31,
+      "textVi": "Ghép thêm một giá khối nối đen và trục đỏ ở chân cửa.",
+      "panels": [
+        "/manuals/wom-automatic-door/s31-p1.webp",
+        "/manuals/wom-automatic-door/s31-p2.webp",
+        "/manuals/wom-automatic-door/s31-p3.webp",
+        "/manuals/wom-automatic-door/s31-p4.webp",
+        "/manuals/wom-automatic-door/s31-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s31-parts.webp"
+    },
+    {
+      "step": 32,
+      "textVi": "Gắn module đèn RGB vào giá ở chân cửa bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s32-p1.webp",
+        "/manuals/wom-automatic-door/s32-p2.webp",
+        "/manuals/wom-automatic-door/s32-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s32-parts.webp"
+    },
+    {
+      "step": 33,
+      "textVi": "Gắn hai thanh trắng và hai chốt xanh vào mặt sau khung.",
+      "panels": [
+        "/manuals/wom-automatic-door/s33-p1.webp",
+        "/manuals/wom-automatic-door/s33-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s33-parts.webp"
+    },
+    {
+      "step": 34,
+      "textVi": "Gắn thêm một giá khối nối đen và trục đỏ ở mặt sau.",
+      "panels": [
+        "/manuals/wom-automatic-door/s34-p1.webp",
+        "/manuals/wom-automatic-door/s34-p2.webp",
+        "/manuals/wom-automatic-door/s34-p3.webp",
+        "/manuals/wom-automatic-door/s34-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s34-parts.webp"
+    },
+    {
+      "step": 35,
+      "textVi": "Nối hai khung trắng nằm ngang bằng 2 chốt đen để làm bệ phía sau.",
+      "panels": [
+        "/manuals/wom-automatic-door/s35-p1.webp",
+        "/manuals/wom-automatic-door/s35-p2.webp",
+        "/manuals/wom-automatic-door/s35-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s35-parts.webp"
+    },
+    {
+      "step": 36,
+      "textVi": "Gắn bệ vào phía sau khung cửa bằng thanh xanh 7 lỗ và 6 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s36-p1.webp",
+        "/manuals/wom-automatic-door/s36-p2.webp",
+        "/manuals/wom-automatic-door/s36-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s36-parts.webp"
+    },
+    {
+      "step": 37,
+      "textVi": "Gắn thêm thanh xanh 7 lỗ dưới bệ bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-automatic-door/s37-p1.webp",
+        "/manuals/wom-automatic-door/s37-p2.webp",
+        "/manuals/wom-automatic-door/s37-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s37-parts.webp"
+    },
+    {
+      "step": 38,
+      "textVi": "Cắm 4 chốt vàng rồi đặt mạch mở rộng micro:bit lên bệ. Xong rồi!",
+      "panels": [
+        "/manuals/wom-automatic-door/s38-p1.webp",
+        "/manuals/wom-automatic-door/s38-p2.webp",
+        "/manuals/wom-automatic-door/s38-p3.webp",
+        "/manuals/wom-automatic-door/s38-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-automatic-door/s38-parts.webp"
+    }
+  ]
+}

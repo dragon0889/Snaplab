@@ -1,0 +1,256 @@
+{
+  "model": "wom-flying-penguin",
+  "source": "Yahboom WOM Sensor Kit",
+  "stepCount": 22,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Nối ba khung trắng thành hình chữ U bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s01-p1.webp",
+        "/manuals/wom-flying-penguin/s01-p2.webp",
+        "/manuals/wom-flying-penguin/s01-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s01-parts.webp"
+    },
+    {
+      "step": 2,
+      "textVi": "Đặt hai thanh xanh 7 lỗ chồng lên đáy chữ U bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s02-p1.webp",
+        "/manuals/wom-flying-penguin/s02-p2.webp",
+        "/manuals/wom-flying-penguin/s02-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s02-parts.webp"
+    },
+    {
+      "step": 3,
+      "textVi": "Ghép thanh đen, hai chốt vàng và hai khối nối trắng thành thanh lắc cánh.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s03-p1.webp",
+        "/manuals/wom-flying-penguin/s03-p2.webp",
+        "/manuals/wom-flying-penguin/s03-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s03-parts.webp"
+    },
+    {
+      "step": 4,
+      "textVi": "Luồn trục xám qua đáy khung rồi lắp thanh lắc cánh lên trên.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s04-p1.webp",
+        "/manuals/wom-flying-penguin/s04-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s04-parts.webp"
+    },
+    {
+      "step": 5,
+      "textVi": "Ghép tay quay xám, trục dài và chốt xanh rồi gắn cánh xanh vào mỗi bên.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s05-p1.webp",
+        "/manuals/wom-flying-penguin/s05-p2.webp",
+        "/manuals/wom-flying-penguin/s05-p3.webp",
+        "/manuals/wom-flying-penguin/s05-p4.webp",
+        "/manuals/wom-flying-penguin/s05-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s05-parts.webp"
+    },
+    {
+      "step": 6,
+      "textVi": "Gắn hai cánh lên hai cạnh khung, rồi lắp khớp nối dưới trục giữa.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s06-p1.webp",
+        "/manuals/wom-flying-penguin/s06-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s06-parts.webp"
+    },
+    {
+      "step": 7,
+      "textVi": "Gắn servo giữa hai thanh xanh và hai khung trắng bằng chốt đen và chốt vàng.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s07-p1.webp",
+        "/manuals/wom-flying-penguin/s07-p2.webp",
+        "/manuals/wom-flying-penguin/s07-p3.webp",
+        "/manuals/wom-flying-penguin/s07-p4.webp",
+        "/manuals/wom-flying-penguin/s07-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s07-parts.webp"
+    },
+    {
+      "step": 8,
+      "textVi": "Lắp bánh răng đen lên trục servo bằng một trục đỏ ngắn.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s08-p1.webp",
+        "/manuals/wom-flying-penguin/s08-p2.webp",
+        "/manuals/wom-flying-penguin/s08-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s08-parts.webp"
+    },
+    {
+      "step": 9,
+      "textVi": "Gắn tay quay đen vào bánh răng bằng một chốt xanh.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s09-p1.webp",
+        "/manuals/wom-flying-penguin/s09-p2.webp",
+        "/manuals/wom-flying-penguin/s09-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s09-parts.webp"
+    },
+    {
+      "step": 10,
+      "textVi": "Đặt cụm cánh lên trên cụm servo và cố định bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s10-p1.webp",
+        "/manuals/wom-flying-penguin/s10-p2.webp",
+        "/manuals/wom-flying-penguin/s10-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s10-parts.webp"
+    },
+    {
+      "step": 11,
+      "textVi": "Gắn hai thanh xanh dài dọc hai bên thân bằng 6 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s11-p1.webp",
+        "/manuals/wom-flying-penguin/s11-p2.webp",
+        "/manuals/wom-flying-penguin/s11-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s11-parts.webp"
+    },
+    {
+      "step": 12,
+      "textVi": "Gắn hai thanh gập trắng dưới thân làm hai bàn chân.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s12-p1.webp",
+        "/manuals/wom-flying-penguin/s12-p2.webp",
+        "/manuals/wom-flying-penguin/s12-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s12-parts.webp"
+    },
+    {
+      "step": 13,
+      "textVi": "Đặt thanh xanh 7 lỗ ngang trên đỉnh thân bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s13-p1.webp",
+        "/manuals/wom-flying-penguin/s13-p2.webp",
+        "/manuals/wom-flying-penguin/s13-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s13-parts.webp"
+    },
+    {
+      "step": 14,
+      "textVi": "Gắn hai thanh trắng và hai chốt đỏ vào một khung trắng để làm bụng.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s14-p1.webp",
+        "/manuals/wom-flying-penguin/s14-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s14-parts.webp"
+    },
+    {
+      "step": 15,
+      "textVi": "Gắn bụng vào mặt trước thân bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s15-p1.webp",
+        "/manuals/wom-flying-penguin/s15-p2.webp",
+        "/manuals/wom-flying-penguin/s15-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s15-parts.webp"
+    },
+    {
+      "step": 16,
+      "textVi": "Gắn một khung trắng vào mặt sau thân bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s16-p1.webp",
+        "/manuals/wom-flying-penguin/s16-p2.webp",
+        "/manuals/wom-flying-penguin/s16-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s16-parts.webp"
+    },
+    {
+      "step": 17,
+      "textVi": "Đặt một khung trắng lên đỉnh thân bằng 4 chốt đen để làm cổ.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s17-p1.webp",
+        "/manuals/wom-flying-penguin/s17-p2.webp",
+        "/manuals/wom-flying-penguin/s17-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s17-parts.webp"
+    },
+    {
+      "step": 18,
+      "textVi": "Ghép hai khối nối đen, trục đỏ và chốt đen thành giá đỡ đầu.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s18-p1.webp",
+        "/manuals/wom-flying-penguin/s18-p2.webp",
+        "/manuals/wom-flying-penguin/s18-p3.webp",
+        "/manuals/wom-flying-penguin/s18-p4.webp",
+        "/manuals/wom-flying-penguin/s18-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s18-parts.webp"
+    },
+    {
+      "step": 19,
+      "textVi": "Lắp giá đỡ lên cổ rồi gắn cảm biến siêu âm làm mắt chim cánh cụt.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s19-p1.webp",
+        "/manuals/wom-flying-penguin/s19-p2.webp",
+        "/manuals/wom-flying-penguin/s19-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s19-parts.webp"
+    },
+    {
+      "step": 20,
+      "textVi": "Gắn thêm một giá khối nối đen vào mặt sau thân.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s20-p1.webp",
+        "/manuals/wom-flying-penguin/s20-p2.webp",
+        "/manuals/wom-flying-penguin/s20-p3.webp",
+        "/manuals/wom-flying-penguin/s20-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s20-parts.webp"
+    },
+    {
+      "step": 21,
+      "textVi": "Gắn hai khung trắng vào lưng bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-flying-penguin/s21-p1.webp",
+        "/manuals/wom-flying-penguin/s21-p2.webp",
+        "/manuals/wom-flying-penguin/s21-p3.webp",
+        "/manuals/wom-flying-penguin/s21-p4.webp",
+        "/manuals/wom-flying-penguin/s21-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s21-parts.webp"
+    },
+    {
+      "step": 22,
+      "textVi": "Cắm 4 chốt vàng rồi gắn mạch mở rộng micro:bit vào lưng. Xong rồi!",
+      "panels": [
+        "/manuals/wom-flying-penguin/s22-p1.webp",
+        "/manuals/wom-flying-penguin/s22-p2.webp",
+        "/manuals/wom-flying-penguin/s22-p3.webp",
+        "/manuals/wom-flying-penguin/s22-p4.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-flying-penguin/s22-parts.webp"
+    }
+  ]
+}

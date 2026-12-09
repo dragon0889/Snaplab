@@ -11,16 +11,22 @@ const load = (model: string) => parseManual(JSON.parse(readFileSync(join(publicD
 describe("lessons that follow a maker's manual", () => {
   const lessons = SNAPLAB_CURRICULUM.filter((l) => l.manual);
 
-  it("the Super:bit lessons with a ready model in the Super Kit book use it", () => {
+  it("every Super:bit lesson except the bulldozer (13) has a ready model from the Super Kit or WOM Sensor Kit book", () => {
     const byId = Object.fromEntries(lessons.map((l) => [l.id, l.manual]));
     expect(byId).toEqual({
       "lesson-04": "ultrasonic-handheld-rangefinder",
       "lesson-05": "auto-door",
+      "lesson-06": "wom-flying-penguin",
+      "lesson-07": "wom-ufo-catcher",
       "lesson-08": "oscillating-fan",
+      "lesson-09": "wom-sunflower",
       "lesson-10": "pretty-car",
       "lesson-11": "pretty-car-avoid",
       "lesson-12": "pretty-car-avoid",
       "lesson-14": "pretty-car",
+      "lesson-15": "wom-automatic-door",
+      "lesson-16": "wom-rotating-rangefinder",
+      "lesson-17": "wom-interactive-box",
       "lesson-19": "pretty-car-avoid",
       "lesson-20": "pretty-car-avoid",
       "superkit-pretty-car": "pretty-car",
@@ -34,7 +40,7 @@ describe("lessons that follow a maker's manual", () => {
       expect(manual.stepCount, lesson.id).toBe(lesson.legoStepCount);
       for (const step of manual.steps) {
         expect(step.textVi.length, `${lesson.id} step ${step.step}`).toBeGreaterThan(0);
-        for (const url of [...step.panels, ...step.parts.map((p) => p.image)]) {
+        for (const url of [...step.panels, ...step.parts.map((p) => p.image), ...(step.partsImage ? [step.partsImage] : [])]) {
           expect(url.startsWith(`/manuals/${lesson.manual}/`), url).toBe(true);
           expect(existsSync(join(publicDir, url)), url).toBe(true);
         }

@@ -1,0 +1,275 @@
+{
+  "model": "wom-ufo-catcher",
+  "source": "Yahboom WOM Sensor Kit",
+  "stepCount": 24,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Nối hai khung trắng đứng thành một tấm bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s01-p1.webp",
+        "/manuals/wom-ufo-catcher/s01-p2.webp",
+        "/manuals/wom-ufo-catcher/s01-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s01-parts.webp"
+    },
+    {
+      "step": 2,
+      "textVi": "Gắn servo thứ nhất vào khung bằng 4 chốt đỏ. Servo này sẽ đóng mở càng gắp.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s02-p1.webp",
+        "/manuals/wom-ufo-catcher/s02-p2.webp",
+        "/manuals/wom-ufo-catcher/s02-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s02-parts.webp"
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn hai thanh xanh 7 lỗ chéo xuống hai bên khung bằng 2 chốt xám.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s03-p1.webp",
+        "/manuals/wom-ufo-catcher/s03-p2.webp",
+        "/manuals/wom-ufo-catcher/s03-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s03-parts.webp"
+    },
+    {
+      "step": 4,
+      "textVi": "Lắp bánh răng xám lên trục servo bằng một trục đỏ ngắn.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s04-p1.webp",
+        "/manuals/wom-ufo-catcher/s04-p2.webp",
+        "/manuals/wom-ufo-catcher/s04-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s04-parts.webp"
+    },
+    {
+      "step": 5,
+      "textVi": "Cắm 4 chốt đen rồi gắn hai thanh trắng 3 lỗ vào đầu hai thanh xanh.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s05-p1.webp",
+        "/manuals/wom-ufo-catcher/s05-p2.webp",
+        "/manuals/wom-ufo-catcher/s05-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s05-parts.webp"
+    },
+    {
+      "step": 6,
+      "textVi": "Ghép các thanh gập trắng và chốt xanh thành hai ngón của càng gắp.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s06-p1.webp",
+        "/manuals/wom-ufo-catcher/s06-p2.webp",
+        "/manuals/wom-ufo-catcher/s06-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s06-parts.webp"
+    },
+    {
+      "step": 7,
+      "textVi": "Bắt đầu làm khung cổng: nối hai khung trắng bằng thanh trắng và 2 chốt xanh.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s07-p1.webp",
+        "/manuals/wom-ufo-catcher/s07-p2.webp",
+        "/manuals/wom-ufo-catcher/s07-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s07-parts.webp"
+    },
+    {
+      "step": 8,
+      "textVi": "Gắn thêm hai khung trắng đứng và hai thanh xanh 7 lỗ ở hai đầu.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s08-p1.webp",
+        "/manuals/wom-ufo-catcher/s08-p2.webp",
+        "/manuals/wom-ufo-catcher/s08-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s08-parts.webp"
+    },
+    {
+      "step": 9,
+      "textVi": "Dựng hai khung trắng nữa ở hai đầu bằng 4 chốt đen để có hai chân cổng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s09-p1.webp",
+        "/manuals/wom-ufo-catcher/s09-p2.webp",
+        "/manuals/wom-ufo-catcher/s09-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s09-parts.webp"
+    },
+    {
+      "step": 10,
+      "textVi": "Đặt hai thanh xanh dài lên đỉnh cổng và cắm hai khối nối xám.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s10-p1.webp",
+        "/manuals/wom-ufo-catcher/s10-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s10-parts.webp"
+    },
+    {
+      "step": 11,
+      "textVi": "Cắm 8 chốt đen rồi gắn hai thanh gập trắng vào hai đầu đỉnh cổng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s11-p1.webp",
+        "/manuals/wom-ufo-catcher/s11-p2.webp",
+        "/manuals/wom-ufo-catcher/s11-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s11-parts.webp"
+    },
+    {
+      "step": 12,
+      "textVi": "Ghép thanh trắng, khối nối xám và chốt đen thành bộ trượt ở giữa cổng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s12-p1.webp",
+        "/manuals/wom-ufo-catcher/s12-p2.webp",
+        "/manuals/wom-ufo-catcher/s12-p3.webp",
+        "/manuals/wom-ufo-catcher/s12-p4.webp",
+        "/manuals/wom-ufo-catcher/s12-p5.webp",
+        "/manuals/wom-ufo-catcher/s12-p6.webp",
+        "/manuals/wom-ufo-catcher/s12-p7.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s12-parts.webp"
+    },
+    {
+      "step": 13,
+      "textVi": "Đặt thêm hai thanh xanh dài song song lên đỉnh cổng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s13-p1.webp",
+        "/manuals/wom-ufo-catcher/s13-p2.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s13-parts.webp"
+    },
+    {
+      "step": 14,
+      "textVi": "Gắn servo thứ hai vào giữa hai khung trắng nhỏ bằng chốt đen và chốt vàng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s14-p1.webp",
+        "/manuals/wom-ufo-catcher/s14-p2.webp",
+        "/manuals/wom-ufo-catcher/s14-p3.webp",
+        "/manuals/wom-ufo-catcher/s14-p4.webp",
+        "/manuals/wom-ufo-catcher/s14-p5.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s14-parts.webp"
+    },
+    {
+      "step": 15,
+      "textVi": "Gắn cụm servo thứ hai vào một bên chân cổng bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s15-p1.webp",
+        "/manuals/wom-ufo-catcher/s15-p2.webp",
+        "/manuals/wom-ufo-catcher/s15-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s15-parts.webp"
+    },
+    {
+      "step": 16,
+      "textVi": "Gắn một thanh xanh dài nằm ngang vào chân cổng để làm bàn chân.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s16-p1.webp",
+        "/manuals/wom-ufo-catcher/s16-p2.webp",
+        "/manuals/wom-ufo-catcher/s16-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s16-parts.webp"
+    },
+    {
+      "step": 17,
+      "textVi": "Lắp bàn chân thứ hai, rồi cắm trục xanh và ống nối vào giữa đỉnh cổng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s17-p1.webp",
+        "/manuals/wom-ufo-catcher/s17-p2.webp",
+        "/manuals/wom-ufo-catcher/s17-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s17-parts.webp"
+    },
+    {
+      "step": 18,
+      "textVi": "Ghép thanh xanh dài, khối trắng và chốt xanh thành tay ngang.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s18-p1.webp",
+        "/manuals/wom-ufo-catcher/s18-p2.webp",
+        "/manuals/wom-ufo-catcher/s18-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s18-parts.webp"
+    },
+    {
+      "step": 19,
+      "textVi": "Đặt tay ngang lên đỉnh cổng và cố định bằng 2 trục đỏ.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s19-p1.webp",
+        "/manuals/wom-ufo-catcher/s19-p2.webp",
+        "/manuals/wom-ufo-catcher/s19-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s19-parts.webp"
+    },
+    {
+      "step": 20,
+      "textVi": "Gắn thanh xanh 7 lỗ đứng vào cạnh chân cổng bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s20-p1.webp",
+        "/manuals/wom-ufo-catcher/s20-p2.webp",
+        "/manuals/wom-ufo-catcher/s20-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s20-parts.webp"
+    },
+    {
+      "step": 21,
+      "textVi": "Cắm 6 chốt đen rồi gắn hai thanh gập trắng vào chân cổng còn lại.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s21-p1.webp",
+        "/manuals/wom-ufo-catcher/s21-p2.webp",
+        "/manuals/wom-ufo-catcher/s21-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s21-parts.webp"
+    },
+    {
+      "step": 22,
+      "textVi": "Cắm 4 chốt vàng rồi gắn mạch mở rộng micro:bit vào mặt bên cổng.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s22-p1.webp",
+        "/manuals/wom-ufo-catcher/s22-p2.webp",
+        "/manuals/wom-ufo-catcher/s22-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s22-parts.webp"
+    },
+    {
+      "step": 23,
+      "textVi": "Nghiêng mô hình, treo càng gắp vào giữa tay ngang bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s23-p1.webp",
+        "/manuals/wom-ufo-catcher/s23-p2.webp",
+        "/manuals/wom-ufo-catcher/s23-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s23-parts.webp"
+    },
+    {
+      "step": 24,
+      "textVi": "Gắn module cần gạt (joystick) vào bàn chân bằng 2 chốt đen. Xong rồi!",
+      "panels": [
+        "/manuals/wom-ufo-catcher/s24-p1.webp",
+        "/manuals/wom-ufo-catcher/s24-p2.webp",
+        "/manuals/wom-ufo-catcher/s24-p3.webp"
+      ],
+      "parts": [],
+      "partsImage": "/manuals/wom-ufo-catcher/s24-parts.webp"
+    }
+  ]
+}

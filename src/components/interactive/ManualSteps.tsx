@@ -103,7 +103,7 @@ export function ManualSteps({ model, initialStep = 1, onStepChange }: Props) {
             />
           ))}
         </div>
-        <p className="pointer-events-none absolute right-3 top-2 text-[10px] font-bold text-ink/40">Hình: sách hướng dẫn Yahboom Super Kit</p>
+        <p className="pointer-events-none absolute right-3 top-2 text-[10px] font-bold text-ink/40">Hình: sách hướng dẫn {manual.source || "Yahboom"}</p>
       </div>
 
       <motion.div
@@ -118,6 +118,10 @@ export function ManualSteps({ model, initialStep = 1, onStepChange }: Props) {
           Bước {step}/{count}
         </p>
         <p className="text-sm text-ink/80">{info.textVi}</p>
+        {info.partsImage && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={info.partsImage} alt="Chi tiết cần dùng ở bước này" className="mt-2 h-12 max-w-full rounded-xl object-contain object-left" />
+        )}
         {info.parts.length > 0 && (
           <ul className="mt-2 flex flex-wrap gap-2" aria-label="Chi tiết cần dùng">
             {info.parts.map((p) => (

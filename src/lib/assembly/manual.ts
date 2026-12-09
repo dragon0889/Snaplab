@@ -17,6 +17,8 @@ export interface ManualStep {
   /** URLs of the step's frames, in order: loose parts, being fitted, fitted. */
   panels: string[];
   parts: ManualPart[];
+  /** Picture of the manual's parts box, for manuals whose parts are not listed one by one (WOM Sensor Kit). */
+  partsImage?: string;
 }
 
 export interface Manual {
@@ -41,6 +43,7 @@ export function parseManual(json: unknown): Manual {
       textVi: typeof s.textVi === "string" ? s.textVi : "",
       panels: s.panels,
       parts: (Array.isArray(s.parts) ? s.parts : []).map((p) => ({ id: String(p.id), nameVi: String(p.nameVi), qty: Number(p.qty) || 1, image: String(p.image) })),
+      ...(typeof s.partsImage === "string" ? { partsImage: s.partsImage } : {}),
     };
   });
   return { model: String(root.model ?? ""), source: String(root.source ?? ""), stepCount: steps.length, steps };
