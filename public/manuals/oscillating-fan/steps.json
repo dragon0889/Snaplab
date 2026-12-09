@@ -1,0 +1,354 @@
+{
+  "model": "oscillating-fan",
+  "source": "Yahboom Building:bit Super Kit",
+  "stepCount": 13,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Lắp động cơ xám vào giữa khung trắng, gắn hai thanh trắng, hai trục dài và bốn bạc trắng, rồi xếp thêm hai khung trắng bằng chốt đen.",
+      "panels": [
+        "/manuals/oscillating-fan/s01-p1.webp",
+        "/manuals/oscillating-fan/s01-p2.webp",
+        "/manuals/oscillating-fan/s01-p3.webp",
+        "/manuals/oscillating-fan/s01-p4.webp",
+        "/manuals/oscillating-fan/s01-p5.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-bush-white",
+          "nameVi": "Ống chặn lỗ trục, trắng",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s01-t1.webp"
+        },
+        {
+          "id": "yb-motor-grey",
+          "nameVi": "Động cơ giảm tốc Building:bit, xám",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s01-t2.webp"
+        },
+        {
+          "id": "yb-axle-silver-7",
+          "nameVi": "Trục dài 7, bạc",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s01-t3.webp"
+        },
+        {
+          "id": "yb-frame-white-5x7",
+          "nameVi": "Khung 5×7 rỗng giữa, trắng",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s01-t4.webp"
+        },
+        {
+          "id": "yb-beam-thin-white-5",
+          "nameVi": "Thanh mỏng trắng 5 lỗ (đầu chữ thập)",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s01-t5.webp"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "textVi": "Dùng 8 chốt đen gắn bốn thanh xanh 7 lỗ vào hai bên khối khung, mỗi bên hai thanh.",
+      "panels": [
+        "/manuals/oscillating-fan/s02-p1.webp",
+        "/manuals/oscillating-fan/s02-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 8,
+          "image": "/manuals/oscillating-fan/s02-t1.webp"
+        },
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s02-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn mạch micro:bit vào bên trên khối, rồi dùng 4 chốt đen cố định hai thanh xanh 9 lỗ ở hai bên.",
+      "panels": [
+        "/manuals/oscillating-fan/s03-p1.webp",
+        "/manuals/oscillating-fan/s03-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s03-t1.webp"
+        },
+        {
+          "id": "yb-beam-azure-9",
+          "nameVi": "Thanh 9 lỗ, xanh nhạt",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s03-t2.webp"
+        },
+        {
+          "id": "yb-board-microbit",
+          "nameVi": "Mạch mở rộng micro:bit có hộp pin",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s03-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "textVi": "Dùng 8 chốt đen gắn hai thanh chữ H màu xám vào hai bên thân quạt.",
+      "panels": [
+        "/manuals/oscillating-fan/s04-p1.webp",
+        "/manuals/oscillating-fan/s04-p2.webp",
+        "/manuals/oscillating-fan/s04-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 8,
+          "image": "/manuals/oscillating-fan/s04-t1.webp"
+        },
+        {
+          "id": "yb-hbeam-grey",
+          "nameVi": "Thanh chữ I dày 3+3 lỗ, xám",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s04-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "textVi": "Kẹp thanh trắng 5 lỗ giữa hai mảnh vỏ xanh bằng hai chốt dài xanh.",
+      "panels": [
+        "/manuals/oscillating-fan/s05-p1.webp",
+        "/manuals/oscillating-fan/s05-p2.webp",
+        "/manuals/oscillating-fan/s05-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s05-t1.webp"
+        },
+        {
+          "id": "yb-beam-white-5",
+          "nameVi": "Thanh 5 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s05-t2.webp"
+        },
+        {
+          "id": "yb-fairing-tlblue-left",
+          "nameVi": "Tấm ốp xanh trong, trái",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s05-t3.webp"
+        },
+        {
+          "id": "yb-fairing-tlblue-right",
+          "nameVi": "Tấm ốp xanh trong, phải",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s05-t4.webp"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "textVi": "Dùng hai chốt đen lắp thanh cong trắng vào dưới cụm vỏ xanh.",
+      "panels": [
+        "/manuals/oscillating-fan/s06-p1.webp",
+        "/manuals/oscillating-fan/s06-p2.webp",
+        "/manuals/oscillating-fan/s06-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-bumper-white",
+          "nameVi": "Tấm cản cong có 3 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s06-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s06-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "textVi": "Gắn cụm vỏ và thanh xanh 7 lỗ vào phía trước thân quạt bằng hai chốt dài xanh.",
+      "panels": [
+        "/manuals/oscillating-fan/s07-p1.webp",
+        "/manuals/oscillating-fan/s07-p2.webp",
+        "/manuals/oscillating-fan/s07-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s07-t1.webp"
+        },
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s07-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "textVi": "Kẹp động cơ đỏ giữa hai khung trắng, giữ bằng bốn chốt đen. Đây là cụm quạt riêng.",
+      "panels": [
+        "/manuals/oscillating-fan/s08-p1.webp",
+        "/manuals/oscillating-fan/s08-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s08-t1.webp"
+        },
+        {
+          "id": "yb-frame-white-5x7",
+          "nameVi": "Khung 5×7 rỗng giữa, trắng",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s08-t2.webp"
+        },
+        {
+          "id": "yb-motor-red",
+          "nameVi": "Động cơ giảm tốc Building:bit, đỏ",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s08-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "textVi": "Đặt hai thanh L xanh lên trên khung, cắm hai chốt đen và hai chốt xanh để giữ chặt.",
+      "panels": [
+        "/manuals/oscillating-fan/s09-p1.webp",
+        "/manuals/oscillating-fan/s09-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s09-t1.webp"
+        },
+        {
+          "id": "yb-lbeam-blue",
+          "nameVi": "Thanh chữ L dày, xanh dương",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s09-t2.webp"
+        },
+        {
+          "id": "yb-axlepin-blue",
+          "nameVi": "Chốt trục có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s09-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "textVi": "Lật cụm khung xuống, rồi gắn bánh răng lớn 40 răng bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/oscillating-fan/s10-p1.webp",
+        "/manuals/oscillating-fan/s10-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s10-t1.webp"
+        },
+        {
+          "id": "yb-gear40-grey",
+          "nameVi": "Bánh răng 40 răng, xám đậm",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s10-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "textVi": "Gắn bánh răng 24 răng ăn khớp với bánh lớn, rồi ghép hai thanh L xanh thành chữ thập bằng chốt đen và chốt dài xanh.",
+      "panels": [
+        "/manuals/oscillating-fan/s11-p1.webp",
+        "/manuals/oscillating-fan/s11-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s11-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s11-t2.webp"
+        },
+        {
+          "id": "yb-lbeam-blue",
+          "nameVi": "Thanh chữ L dày, xanh dương",
+          "qty": 2,
+          "image": "/manuals/oscillating-fan/s11-t3.webp"
+        },
+        {
+          "id": "yb-gear24-grey",
+          "nameVi": "Bánh răng 24 răng xám đậm",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s11-t4.webp"
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "textVi": "Xếp bốn thanh xanh 9 lỗ thành cánh quạt hình chữ thập và gắn vào cụm quạt.",
+      "panels": [
+        "/manuals/oscillating-fan/s12-p1.webp",
+        "/manuals/oscillating-fan/s12-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-azure-9",
+          "nameVi": "Thanh 9 lỗ, xanh nhạt",
+          "qty": 4,
+          "image": "/manuals/oscillating-fan/s12-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "textVi": "Cắm ống nối đen và trục dài 9 vào trục động cơ, rồi đặt cụm quạt lên thân quạt.",
+      "panels": [
+        "/manuals/oscillating-fan/s13-p1.webp",
+        "/manuals/oscillating-fan/s13-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-axleconn-black",
+          "nameVi": "Khối nối trục-chốt vuông góc đôi, đen",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s13-t1.webp"
+        },
+        {
+          "id": "yb-axle-grey-9",
+          "nameVi": "Trục xám 9",
+          "qty": 1,
+          "image": "/manuals/oscillating-fan/s13-t2.webp"
+        }
+      ]
+    }
+  ]
+}

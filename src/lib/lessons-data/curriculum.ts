@@ -155,6 +155,11 @@ export interface LessonConfig {
   legoStepCount?: number;
   /** Present once the lesson has an LDraw build model; until then the 3D step is "coming soon". */
   assembly?: AssemblyConfig;
+  /**
+   * The maker's building manual this lesson follows (a folder under public/manuals, made by tools/manual-kit/publish.mjs),
+   * e.g. 'pretty-car'. Its stepCount must equal `legoStepCount`. Takes precedence over `assembly`.
+   */
+  manual?: string;
   hardwarePorts: PortMapping[];
   defaultBlocklyBlocks: string[];
   winCondition: WinCondition;
@@ -406,7 +411,9 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     estimatedMinutes: 25,
     steamConceptsVi: ['Phản xạ sóng siêu âm', 'Công thức quãng đường d = (v × t) / 2', 'Hiển thị dữ liệu thời gian thực'],
     simulationType: 'svg-sonar',
-    requiresLegoAssembly: false,
+    requiresLegoAssembly: true,
+    legoStepCount: 7,
+    manual: 'ultrasonic-handheld-rangefinder',
     hardwarePorts: [
       {
         port: 'PH2.0-1',
@@ -457,8 +464,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Góc quay động cơ Servo (0°–180°)', 'Cảm biến tiệm cận', 'Lắp ráp khớp nối ngàm 3D'],
     simulationType: 'matter-2d',
     requiresLegoAssembly: true,
-    legoStepCount: 4,
-    assembly: { model: '/models/lesson-05.mpd', steps: '/models/lesson-05.steps.json' },
+    legoStepCount: 23,
+    manual: 'auto-door',
     hardwarePorts: [
       {
         port: 'PH2.0-1',
@@ -619,7 +626,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Điều chế độ rộng xung (PWM 0–255)', 'Lập trình đa nhiệm không chặn (Non-blocking)', 'Chuyển đổi năng lượng'],
     simulationType: 'canvas-wave',
     requiresLegoAssembly: true,
-    legoStepCount: 5,
+    legoStepCount: 13,
+    manual: 'oscillating-fan',
     hardwarePorts: [
       {
         port: 'MOTOR-A',
@@ -867,7 +875,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Lái vi sai 2 bánh (Differential Drive)', 'Đóng gói hàm (Functions)', 'Giao tiếp máy tính và mạch'],
     simulationType: 'ui-motion',
     requiresLegoAssembly: true,
-    legoStepCount: 7,
+    legoStepCount: 10,
+    manual: 'pretty-car',
     hardwarePorts: [
       {
         port: 'MOTOR-A',
@@ -917,7 +926,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Vòng lặp phản hồi cảm biến (Sensor Feedback Loop)', 'Thuật toán tránh vật cản', 'Tư duy không gian'],
     simulationType: 'matter-2d',
     requiresLegoAssembly: true,
-    legoStepCount: 8,
+    legoStepCount: 11,
+    manual: 'pretty-car-avoid',
     hardwarePorts: [
       {
         port: 'MOTOR-A',
@@ -974,7 +984,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Vùng chết điều khiển (Deadband)', 'Ổn định hệ thống (Chống rung giật)', 'Tương tác người - máy'],
     simulationType: 'ui-motion',
     requiresLegoAssembly: true,
-    legoStepCount: 8,
+    legoStepCount: 11,
+    manual: 'pretty-car-avoid',
     hardwarePorts: [
       {
         port: 'MOTOR-A',
@@ -1106,7 +1117,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Thị giác máy tính (Computer Vision)', 'Mô hình điểm mốc bàn tay (Hand Landmarks)', 'Điều khiển không chạm'],
     simulationType: 'ai-vision',
     requiresLegoAssembly: true,
-    legoStepCount: 7,
+    legoStepCount: 10,
+    manual: 'pretty-car',
     hardwarePorts: [
       {
         port: 'WEBCAM',
@@ -1301,7 +1313,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     steamConceptsVi: ['Ưu tiên an toàn (Safety Override)', 'Kết hợp AI và cảm biến', 'Điều kiện lồng nhau'],
     simulationType: 'ai-vision',
     requiresLegoAssembly: true,
-    legoStepCount: 8,
+    legoStepCount: 11,
+    manual: 'pretty-car-avoid',
     hardwarePorts: [
       {
         port: 'WEBCAM',
@@ -1385,7 +1398,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       parkWindowCm: [6, 14],
     },
     requiresLegoAssembly: true,
-    legoStepCount: 6,
+    legoStepCount: 11,
+    manual: 'pretty-car-avoid',
     hardwarePorts: [
       {
         port: 'MOTOR-A',
@@ -1494,8 +1508,8 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     // No `rover` config yet: the simulation step shows "Sắp có" until the Super Kit hardware layer exists.
     simulationType: 'rover-arena',
     requiresLegoAssembly: true,
-    // 10 build steps in the maker's manual (work/pretty-car); the 3D model is not packed yet.
     legoStepCount: 10,
+    manual: 'pretty-car',
     hardwarePorts: [],
     defaultBlocklyBlocks: [],
     winCondition: {

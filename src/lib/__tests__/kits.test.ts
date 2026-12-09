@@ -166,10 +166,15 @@ describe("the draft lesson superkit-pretty-car", () => {
     expect(draft.legoStepCount).toBe(10);
   });
 
-  it("every step except 'Hiểu' is 'Sắp có' and can never be ticked, whatever the student does", () => {
-    for (const step of ["lego3d", "wiring", "blockly", "sim"] as const) {
+  it("wiring, programming and the trial are 'Sắp có' and can never be ticked, whatever the student does", () => {
+    for (const step of ["wiring", "blockly", "sim"] as const) {
       expect(stepStatus(step, draft, nothing), step).toBe("soon");
     }
+  });
+
+  it("the build step is real already: it follows the maker's manual", () => {
+    expect(draft.manual).toBe("pretty-car");
+    expect(stepStatus("lego3d", draft, nothing)).not.toBe("soon");
   });
 
   it("a finished lesson is not a draft: the same lesson without the flag ticks its steps", () => {

@@ -1,0 +1,158 @@
+{
+  "model": "ultrasonic-handheld-rangefinder",
+  "source": "Yahboom Building:bit Super Kit",
+  "stepCount": 7,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Đặt hai khung trắng cạnh nhau, rồi cắm 2 chốt đen để nối hai khung lại.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s01-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s01-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-frame-white-5x7",
+          "nameVi": "Khung 5×7 rỗng giữa, trắng",
+          "qty": 2,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s01-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s01-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "textVi": "Gắn khung trắng thứ ba thẳng đứng vào dưới hai khung bằng 2 chốt đen.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s02-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s02-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-frame-white-5x7",
+          "nameVi": "Khung 5×7 rỗng giữa, trắng",
+          "qty": 1,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s02-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s02-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "textVi": "Cắm 4 chốt trục màu kem vào bốn góc phía trên của hai khung nằm ngang.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s03-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s03-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-axlepin-cream",
+          "nameVi": "Chốt trục kem",
+          "qty": 4,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s03-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "textVi": "Đặt mạch mở rộng micro:bit có hộp pin lên bốn chốt kem rồi ấn xuống cho khít.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s04-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s04-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-board-microbit",
+          "nameVi": "Mạch mở rộng micro:bit có hộp pin",
+          "qty": 1,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s04-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "textVi": "Dùng 2 chốt đen gắn thanh trắng 5 lỗ vào cạnh trước của khung phía dưới mạch.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s05-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s05-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-white-5",
+          "nameVi": "Thanh 5 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s05-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s05-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "textVi": "Cắm 2 chốt đen vào mặt sau cảm biến siêu âm, rồi gắn cảm biến vào đầu thanh trắng.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s06-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s06-p2.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s06-p3.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s06-p4.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-sonar-blue",
+          "nameVi": "Cảm biến siêu âm Building:bit, xanh dương",
+          "qty": 1,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s06-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s06-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "textVi": "Dùng 4 chốt đen gắn hai tấm ốp xanh trong vào hai bên cảm biến siêu âm.",
+      "panels": [
+        "/manuals/ultrasonic-handheld-rangefinder/s07-p1.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s07-p2.webp",
+        "/manuals/ultrasonic-handheld-rangefinder/s07-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-fairing-tlblue-right",
+          "nameVi": "Tấm ốp xanh trong, phải",
+          "qty": 1,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s07-t1.webp"
+        },
+        {
+          "id": "yb-fairing-tlblue-left",
+          "nameVi": "Tấm ốp xanh trong, trái",
+          "qty": 1,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s07-t2.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/ultrasonic-handheld-rangefinder/s07-t3.webp"
+        }
+      ]
+    }
+  ]
+}

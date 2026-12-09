@@ -218,8 +218,8 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
         <p role="alert" className="bg-stop/10 px-4 py-2 text-sm font-bold text-stop">{hw.error}</p>
       )}
 
-      <main className="grid min-h-0 flex-1 gap-4 p-4 lg:grid-cols-[62fr_38fr] lg:grid-rows-[minmax(0,1fr)]">
-        <div className="flex min-h-0 flex-col gap-3">
+      <main className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] gap-4 p-4 lg:grid-cols-[62fr_38fr] lg:grid-rows-[minmax(0,1fr)]">
+        <div className="flex min-h-0 min-w-0 flex-col gap-3">
           <div className="relative min-h-[60vh] flex-1 lg:min-h-0">
             <SimRunContext.Provider value={runChannel}>
               <LessonStage

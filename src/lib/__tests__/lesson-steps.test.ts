@@ -35,10 +35,11 @@ describe("stepStatus: each step ticks only for its own condition (A3)", () => {
   });
 
   it("Lắp 3D: a placeholder model is 'soon' and never ticked, whatever else happens", () => {
-    expect(hasLegoModel(LESSON_11)).toBe(false);
-    expect(stepStatus("lego3d", LESSON_11, NOTHING)).toBe("soon");
+    const noModel = { ...LESSON_11, manual: undefined };
+    expect(hasLegoModel(noModel)).toBe(false);
+    expect(stepStatus("lego3d", noModel, NOTHING)).toBe("soon");
     const everything = progress({ visited: new Set(["intro", "lego3d", "wiring", "blockly", "sim"]), legoStepReached: 99, completed: true });
-    expect(stepStatus("lego3d", LESSON_11, everything)).toBe("soon");
+    expect(stepStatus("lego3d", noModel, everything)).toBe("soon");
   });
 
   it("Nối dây: needs the confirmation button, not just a visit", () => {
@@ -63,7 +64,7 @@ describe("stepStatus: each step ticks only for its own condition (A3)", () => {
     expect(stepStatus("sim", LESSON_11, passedEarly)).toBe("done");
     expect(stepStatus("wiring", LESSON_11, passedEarly)).toBe("todo");
     expect(stepStatus("blockly", LESSON_11, passedEarly)).toBe("todo");
-    expect(stepStatus("lego3d", LESSON_11, passedEarly)).toBe("soon");
+    expect(stepStatus("lego3d", LESSON_11, passedEarly)).toBe("todo");
   });
 
   it("visiting a step does not tick it (except Hiểu)", () => {
@@ -85,7 +86,8 @@ describe("hasLegoModel reads the lesson's assembly (L0)", () => {
 
   it("a lesson without an assembly has none, unless it still uses the old hand-built viewer", () => {
     expect(hasLegoModel({ id: "lesson-11" })).toBe(false);
-    expect(hasLegoModel({ id: "lesson-05" })).toBe(false); // lesson 5 now has an LDraw assembly instead
+    expect(hasLegoModel({ id: "lesson-05" })).toBe(false); // lesson 5 now follows a maker's manual instead
+    expect(hasLegoModel({ id: "lesson-05", manual: "auto-door" })).toBe(true);
     expect(usesLegacyViewer({ id: "lesson-05" })).toBe(false);
   });
 
@@ -96,9 +98,11 @@ describe("hasLegoModel reads the lesson's assembly (L0)", () => {
     expect(stepStatus("lego3d", withModel, progress({ legoStepReached: 5 }))).toBe("done");
   });
 
-  it("only lesson 5 ships an assembly so far", () => {
+  it("lessons 5 and 11 follow the maker's manual instead of an LDraw model", () => {
     expect(LESSON_11.assembly).toBeUndefined();
-    expect(LESSON_5.assembly?.model).toBe("/models/lesson-05.mpd");
+    expect(LESSON_5.assembly).toBeUndefined();
+    expect(LESSON_5.manual).toBe("auto-door");
+    expect(LESSON_11.manual).toBe("pretty-car-avoid");
   });
 });
 

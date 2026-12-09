@@ -38,6 +38,7 @@ import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { isWireFree, usesLegacyViewer } from "@/lib/lesson-steps";
 import type { ComponentType } from "react";
 import { PortDiagram } from "@/components/hardware/PortDiagram";
+import { ManualSteps } from "@/components/interactive/ManualSteps";
 
 const BlocklyWorkspace = dynamic(
   () => import("@/components/interactive/BlocklyWorkspace").then((m) => m.BlocklyWorkspace),
@@ -176,7 +177,13 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
   // Only on the test step: the "Hiểu" step shows the sample car and must not move the real one.
   const boardCommand = step === "sim" && lesson.defaultBlocklyBlocks.some((t) => BROWSER_BLOCKS.includes(t)) ? onCommand : undefined;
   const isSim = step === "intro" || step === "sim";
-  const sceneLabel = isSim ? SIM_LABEL[lesson.simulationType] : step === "wiring" && isWireFree(lesson) ? "Linh kiện" : STEP_SCENE_LABEL[step];
+  const sceneLabel = isSim
+    ? SIM_LABEL[lesson.simulationType]
+    : step === "wiring" && isWireFree(lesson)
+      ? "Linh kiện"
+      : step === "lego3d" && lesson.manual
+        ? "Sách lắp ráp"
+        : STEP_SCENE_LABEL[step];
   const blockSim = BLOCK_SIMS[lesson.id]?.type === lesson.simulationType ? BLOCK_SIMS[lesson.id] : null;
 
   const guard = (node: React.ReactNode) => (
@@ -228,6 +235,7 @@ export function LessonStage({ lesson, step, onSimResult, onSimTelemetry, onSimRu
     }
     if (step === "lego3d") {
       // Lessons with an `assembly` get the LDraw viewer; the old hand-built viewer remains only for lessons without one.
+      if (lesson.manual) return <ManualSteps model={lesson.manual} onStepChange={onLegoStep} />;
       if (lesson.assembly) return guard(<BrickAssembly model={lesson.assembly.model} steps={lesson.assembly.steps} onStepChange={onLegoStep} />);
       return usesLegacyViewer(lesson) ? (
         guard(<LegoViewer3D onStepChange={onLegoStep} />)

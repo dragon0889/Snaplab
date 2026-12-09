@@ -21,7 +21,11 @@ export function getSteps(lesson: LessonConfig): StepInfo[] {
   return [
     { id: "intro", label: "Hiểu", title: lesson.titleVi, hintVi: lesson.subtitleVi },
     ...(lesson.requiresLegoAssembly
-      ? [{ id: "lego3d" as const, label: "Lắp 3D", title: "Lắp ráp 3D", hintVi: "Xoay mô hình rồi lắp từng bước theo hướng dẫn nhé!" }]
+      ? [
+          lesson.manual
+            ? { id: "lego3d" as const, label: "Lắp ráp", title: "Lắp ráp mô hình", hintVi: "Xem từng bước trong sách rồi lắp theo nhé! Bấm “Tiếp” khi con lắp xong một bước." }
+            : { id: "lego3d" as const, label: "Lắp 3D", title: "Lắp ráp 3D", hintVi: "Xoay mô hình rồi lắp từng bước theo hướng dẫn nhé!" },
+        ]
       : []),
     isWireFree(lesson)
       ? { id: "wiring" as const, label: "Linh kiện", title: "Không cần nối dây!", hintVi: "Mọi thứ con cần đã có sẵn trên mạch rồi. Con chỉ cần cắm cáp USB vào máy tính nhé!" }
@@ -48,9 +52,9 @@ export function usesLegacyViewer(lesson: Pick<LessonConfig, "id">): boolean {
   return LEGACY_VIEWER_LESSONS.has(lesson.id);
 }
 
-/** True when the 3D step has real content (an LDraw model, or the old hand-built viewer); otherwise it is "coming soon". */
-export function hasLegoModel(lesson: Pick<LessonConfig, "id" | "assembly">): boolean {
-  return Boolean(lesson.assembly) || usesLegacyViewer(lesson);
+/** True when the build step has real content (a maker's manual, an LDraw model, or the old hand-built viewer); otherwise it is "coming soon". */
+export function hasLegoModel(lesson: Pick<LessonConfig, "id" | "assembly" | "manual">): boolean {
+  return Boolean(lesson.manual) || Boolean(lesson.assembly) || usesLegacyViewer(lesson);
 }
 
 /** What the student has actually done so far; each step reads only its own part. */
@@ -72,7 +76,7 @@ export type StepStatus = "done" | "todo" | "soon";
 
 export function stepStatus(
   step: WorkspaceTab,
-  lesson: Pick<LessonConfig, "id" | "legoStepCount" | "assembly"> & { draft?: boolean },
+  lesson: Pick<LessonConfig, "id" | "legoStepCount" | "assembly" | "manual"> & { draft?: boolean },
   p: StepProgress,
 ): StepStatus {
   // A draft lesson has nothing to wire, program or simulate yet: those steps are placeholders and never tick.

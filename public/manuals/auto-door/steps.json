@@ -1,0 +1,563 @@
+{
+  "model": "auto-door",
+  "source": "Yahboom Building:bit Super Kit",
+  "stepCount": 23,
+  "steps": [
+    {
+      "step": 1,
+      "textVi": "Ghép hai thanh 15 lỗ và hai thanh 9 lỗ thành khung chữ nhật, dùng 16 chốt đen gắn bốn thanh chữ L xanh vào các góc.",
+      "panels": [
+        "/manuals/auto-door/s01-p1.webp",
+        "/manuals/auto-door/s01-p2.webp",
+        "/manuals/auto-door/s01-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-azure-15",
+          "nameVi": "Thanh 15 lỗ, xanh nhạt",
+          "qty": 2,
+          "image": "/manuals/auto-door/s01-t1.webp"
+        },
+        {
+          "id": "yb-lbeam-blue",
+          "nameVi": "Thanh chữ L dày, xanh dương",
+          "qty": 4,
+          "image": "/manuals/auto-door/s01-t2.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 16,
+          "image": "/manuals/auto-door/s01-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "textVi": "Cắm hai chốt dài xanh vào thanh trắng 5 lỗ, rồi kẹp thanh trắng giữa hai thanh xanh 7 lỗ.",
+      "panels": [
+        "/manuals/auto-door/s02-p1.webp",
+        "/manuals/auto-door/s02-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s02-t1.webp"
+        },
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s02-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "textVi": "Gắn hai khối nối trắng vào cạnh hai thanh xanh 9 lỗ, cắm các chốt xanh rồi kẹp bộ ở bước trước vào giữa.",
+      "panels": [
+        "/manuals/auto-door/s03-p1.webp",
+        "/manuals/auto-door/s03-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-azure-9",
+          "nameVi": "Thanh 9 lỗ, xanh nhạt",
+          "qty": 2,
+          "image": "/manuals/auto-door/s03-t1.webp"
+        },
+        {
+          "id": "yb-axlepin-conn-white-2",
+          "nameVi": "Khối nối trục-chốt vuông góc 2 đơn vị, trắng",
+          "qty": 2,
+          "image": "/manuals/auto-door/s03-t2.webp"
+        },
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 4,
+          "image": "/manuals/auto-door/s03-t3.webp"
+        },
+        {
+          "id": "yb-axlepin-blue",
+          "nameVi": "Chốt trục có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s03-t4.webp"
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "textVi": "Gắn hai thanh trắng 11 lỗ hai bên cụm vừa lắp, cố định bằng 4 chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s04-p1.webp",
+        "/manuals/auto-door/s04-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-white-11",
+          "nameVi": "Thanh 11 lỗ, trắng",
+          "qty": 2,
+          "image": "/manuals/auto-door/s04-t1.webp"
+        },
+        {
+          "id": "yb-beam-white-11",
+          "nameVi": "Thanh 11 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/auto-door/s04-t2.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/auto-door/s04-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "textVi": "Lắp thêm năm thanh trắng 5 lỗ và hai thanh xanh 7 lỗ vào hai bên, dùng 8 chốt đen và 2 chốt dài xanh.",
+      "panels": [
+        "/manuals/auto-door/s05-p1.webp",
+        "/manuals/auto-door/s05-p2.webp",
+        "/manuals/auto-door/s05-p3.webp",
+        "/manuals/auto-door/s05-p4.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s05-t1.webp"
+        },
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s05-t2.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 8,
+          "image": "/manuals/auto-door/s05-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "textVi": "Gắn bốn khối nối trắng vào hai đầu cụm bằng 8 chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s06-p1.webp",
+        "/manuals/auto-door/s06-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-axlepin-conn-white",
+          "nameVi": "Khối nối trục-chốt vuông góc, trắng",
+          "qty": 4,
+          "image": "/manuals/auto-door/s06-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 8,
+          "image": "/manuals/auto-door/s06-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "textVi": "Gắn khối nối xám có 4 chốt vào mặt bên của thanh xanh.",
+      "panels": [
+        "/manuals/auto-door/s07-p1.webp",
+        "/manuals/auto-door/s07-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pinconn4-grey",
+          "nameVi": "Khối nối xám 4 chốt",
+          "qty": 1,
+          "image": "/manuals/auto-door/s07-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "textVi": "Luồn bốn trục trắng qua khung rồi chặn đầu trục bằng bốn nút chặn trắng.",
+      "panels": [
+        "/manuals/auto-door/s08-p1.webp",
+        "/manuals/auto-door/s08-p2.webp",
+        "/manuals/auto-door/s08-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-axle-white-3",
+          "nameVi": "Trục trắng 3",
+          "qty": 4,
+          "image": "/manuals/auto-door/s08-t1.webp"
+        },
+        {
+          "id": "yb-bush-white",
+          "nameVi": "Ống chặn lỗ trục, trắng",
+          "qty": 4,
+          "image": "/manuals/auto-door/s08-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "textVi": "Cắm hai chốt xanh vào khung trắng, rồi gắn hai khối đen có lỗ trục lên hai chốt.",
+      "panels": [
+        "/manuals/auto-door/s09-p1.webp",
+        "/manuals/auto-door/s09-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-axlepin-black-2",
+          "nameVi": "Thanh đen 2 lỗ (1 lỗ tròn, 1 lỗ chữ thập)",
+          "qty": 2,
+          "image": "/manuals/auto-door/s09-t1.webp"
+        },
+        {
+          "id": "yb-axlepin-blue",
+          "nameVi": "Chốt trục có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s09-t2.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/auto-door/s09-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "textVi": "Cắm hai chốt dài xanh vào thanh trắng 3 lỗ, rồi lắp thanh xanh dài vào cạnh bên.",
+      "panels": [
+        "/manuals/auto-door/s10-p1.webp",
+        "/manuals/auto-door/s10-p2.webp",
+        "/manuals/auto-door/s10-p3.webp",
+        "/manuals/auto-door/s10-p4.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-white-3",
+          "nameVi": "Thanh 3 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/auto-door/s10-t1.webp"
+        },
+        {
+          "id": "yb-pin-long-blue",
+          "nameVi": "Chốt dài 3L có ma sát, xanh dương",
+          "qty": 2,
+          "image": "/manuals/auto-door/s10-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "textVi": "Dùng 4 chốt đen và 2 chốt vàng lắp thanh xanh 7 lỗ, thanh trắng 5 lỗ và thanh xám mỏng vào cạnh cụm.",
+      "panels": [
+        "/manuals/auto-door/s11-p1.webp",
+        "/manuals/auto-door/s11-p2.webp",
+        "/manuals/auto-door/s11-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 1,
+          "image": "/manuals/auto-door/s11-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/auto-door/s11-t2.webp"
+        },
+        {
+          "id": "yb-axlepin-cream",
+          "nameVi": "Chốt trục kem",
+          "qty": 2,
+          "image": "/manuals/auto-door/s11-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "textVi": "Dùng hai chốt dài xanh gắn thanh trắng 5 lỗ vào giữa hai tấm ốp xanh trái và phải.",
+      "panels": [
+        "/manuals/auto-door/s12-p1.webp",
+        "/manuals/auto-door/s12-p2.webp",
+        "/manuals/auto-door/s12-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-white-5",
+          "nameVi": "Thanh 5 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/auto-door/s12-t1.webp"
+        },
+        {
+          "id": "yb-fairing-tlblue-left",
+          "nameVi": "Tấm ốp xanh trong, trái",
+          "qty": 1,
+          "image": "/manuals/auto-door/s12-t2.webp"
+        },
+        {
+          "id": "yb-fairing-tlblue-right",
+          "nameVi": "Tấm ốp xanh trong, phải",
+          "qty": 1,
+          "image": "/manuals/auto-door/s12-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "textVi": "Lật cụm lên, cắm hai chốt đen vào lỗ để giữ bộ tấm ốp ở phía trên.",
+      "panels": [
+        "/manuals/auto-door/s13-p1.webp",
+        "/manuals/auto-door/s13-p2.webp",
+        "/manuals/auto-door/s13-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/auto-door/s13-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "textVi": "Cắm hai chốt đen, rồi đặt tấm ốp trắng cong lên trên cụm tấm ốp xanh.",
+      "panels": [
+        "/manuals/auto-door/s14-p1.webp",
+        "/manuals/auto-door/s14-p2.webp",
+        "/manuals/auto-door/s14-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-bumper-white",
+          "nameVi": "Tấm cản cong có 3 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/auto-door/s14-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/auto-door/s14-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "textVi": "Gắn thanh trắng 3 lỗ và khối nối xám 4 chốt vào mặt bên của cụm.",
+      "panels": [
+        "/manuals/auto-door/s15-p1.webp",
+        "/manuals/auto-door/s15-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-white-3",
+          "nameVi": "Thanh 3 lỗ, trắng",
+          "qty": 1,
+          "image": "/manuals/auto-door/s15-t1.webp"
+        },
+        {
+          "id": "yb-pinconn4-grey",
+          "nameVi": "Khối nối xám 4 chốt",
+          "qty": 1,
+          "image": "/manuals/auto-door/s15-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "textVi": "Lắp thanh xanh 7 lỗ vào cạnh cụm và cố định bằng hai chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s16-p1.webp",
+        "/manuals/auto-door/s16-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 1,
+          "image": "/manuals/auto-door/s16-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 2,
+          "image": "/manuals/auto-door/s16-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "textVi": "Gắn động cơ servo vào khung bằng 3 chốt, rồi lắp thanh xanh 9 lỗ ra phía ngoài.",
+      "panels": [
+        "/manuals/auto-door/s17-p1.webp",
+        "/manuals/auto-door/s17-p2.webp",
+        "/manuals/auto-door/s17-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-servo-grey",
+          "nameVi": "Động cơ servo",
+          "qty": 1,
+          "image": "/manuals/auto-door/s17-t1.webp"
+        },
+        {
+          "id": "yb-beam-azure-9",
+          "nameVi": "Thanh 9 lỗ, xanh nhạt",
+          "qty": 1,
+          "image": "/manuals/auto-door/s17-t2.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 3,
+          "image": "/manuals/auto-door/s17-t3.webp"
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "textVi": "Gắn thanh xám chữ H lên trục servo và cố định bằng một chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s18-p1.webp",
+        "/manuals/auto-door/s18-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-hbeam-grey",
+          "nameVi": "Thanh chữ I dày 3+3 lỗ, xám",
+          "qty": 1,
+          "image": "/manuals/auto-door/s18-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 1,
+          "image": "/manuals/auto-door/s18-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "textVi": "Nối ba khung trắng thành một dãy bằng 4 chốt đen để làm đế.",
+      "panels": [
+        "/manuals/auto-door/s19-p1.webp",
+        "/manuals/auto-door/s19-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-frame-white-5x7",
+          "nameVi": "Khung 5×7 rỗng giữa, trắng",
+          "qty": 3,
+          "image": "/manuals/auto-door/s19-t1.webp"
+        },
+        {
+          "id": "yb-pin-black",
+          "nameVi": "Chốt Technic có ma sát, đen",
+          "qty": 4,
+          "image": "/manuals/auto-door/s19-t2.webp"
+        }
+      ]
+    },
+    {
+      "step": 20,
+      "textVi": "Đặt cụm cửa lên dãy khung trắng, rồi cố định thanh xanh 15 lỗ bằng 5 chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s20-p1.webp",
+        "/manuals/auto-door/s20-p2.webp",
+        "/manuals/auto-door/s20-p3.webp",
+        "/manuals/auto-door/s20-p4.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-azure-15",
+          "nameVi": "Thanh 15 lỗ, xanh nhạt",
+          "qty": 1,
+          "image": "/manuals/auto-door/s20-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 21,
+      "textVi": "Đặt mạch micro:bit lên đế, rồi giữ hai bên bằng thanh xanh 15 lỗ và 4 chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s21-p1.webp",
+        "/manuals/auto-door/s21-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-board-microbit",
+          "nameVi": "Mạch mở rộng micro:bit có hộp pin",
+          "qty": 1,
+          "image": "/manuals/auto-door/s21-t1.webp"
+        }
+      ]
+    },
+    {
+      "step": 22,
+      "textVi": "Lắp thanh xanh 9 lỗ, chốt xám, chốt vàng và thanh L xanh để tạo tay đẩy cửa.",
+      "panels": [
+        "/manuals/auto-door/s22-p1.webp",
+        "/manuals/auto-door/s22-p2.webp",
+        "/manuals/auto-door/s22-p3.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-azure-9",
+          "nameVi": "Thanh 9 lỗ, xanh nhạt",
+          "qty": 1,
+          "image": "/manuals/auto-door/s22-t1.webp"
+        },
+        {
+          "id": "yb-pin-grey",
+          "nameVi": "Chốt xám",
+          "qty": 1,
+          "image": "/manuals/auto-door/s22-t2.webp"
+        },
+        {
+          "id": "yb-axlepin-cream",
+          "nameVi": "Chốt trục kem",
+          "qty": 1,
+          "image": "/manuals/auto-door/s22-t3.webp"
+        },
+        {
+          "id": "yb-lbeam-blue",
+          "nameVi": "Thanh chữ L dày, xanh dương",
+          "qty": 1,
+          "image": "/manuals/auto-door/s22-t4.webp"
+        }
+      ]
+    },
+    {
+      "step": 23,
+      "textVi": "Gắn thanh xanh 7 lỗ vào cạnh mạch và cố định bằng hai chốt đen.",
+      "panels": [
+        "/manuals/auto-door/s23-p1.webp",
+        "/manuals/auto-door/s23-p2.webp"
+      ],
+      "parts": [
+        {
+          "id": "yb-beam-blue-7",
+          "nameVi": "Thanh 7 lỗ, xanh dương",
+          "qty": 1,
+          "image": "/manuals/auto-door/s23-t1.webp"
+        }
+      ]
+    }
+  ]
+}
