@@ -64,6 +64,16 @@ const TOKEN_LABEL_VI: Record<string, string> = {
   QUIET_SMILE: "Phòng yên tĩnh: hiện ☺",
   LOUD_ALARM: "Ồn quá ngưỡng: hiện ✕ và bíp",
   QUIET_AGAIN: "Yên lại: hiện ☺ trở lại",
+  STEP_1_SHOWN: "Bước 1: đèn hiện số 1",
+  STEP_5_SHOWN: "Bước 5: đèn hiện số 5",
+  STEP_10_SHOWN: "Bước 10: đèn hiện số 10",
+  NIGHT_LAMP_ON: "Phòng tối: đèn ngủ bật",
+  DAY_LAMP_OFF: "Phòng sáng: đèn ngủ tắt",
+  CAESAR_K: "Chữ thứ nhất: K",
+  CAESAR_KH: "Chữ thứ hai: H",
+  CAESAR_KHO: "Chữ thứ ba: O",
+  CAESAR_KHOO: "Chữ thứ tư: O",
+  CAESAR_KHOOR: "Chữ thứ năm: R, đủ mật thư KHOOR",
   RESUME_AFTER_CLEAR: "Hết vật cản: xe tiến tiếp",
 };
 

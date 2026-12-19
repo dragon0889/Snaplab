@@ -170,7 +170,7 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     label: "Hiện hình",
     json: {
       message0: "Hiện hình %1 trên đèn LED",
-      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"]])],
+      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"], ["✊ búa", "ROCK"], ["✋ bao", "PAPER"], ["✌ kéo", "SCISSORS"], ["☀ mặt trời", "SUN"], ["☾ mặt trăng", "MOON"], ["♥ trái tim", "HEART"], ["💡 đèn sáng", "LAMP"], ["▫ tắt hết", "BLANK"], ["▲ núi lửa 1", "VOLCANO_1"], ["▲ núi lửa 2", "VOLCANO_2"], ["▲ núi lửa 3", "VOLCANO_3"], ["▲ núi lửa 4", "VOLCANO_4"]])],
       previousStatement: null, nextStatement: null, colour: 20,
     },
   },
@@ -181,6 +181,18 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
       args0: [{ type: "field_input", name: "TEXT", text: "N" }],
       previousStatement: null, nextStatement: null, colour: 20,
     },
+  },
+  snaplab_show_shifted_letter: {
+    label: "Hiện chữ đã dịch",
+    json: {
+      message0: "Hiện chữ cái %1 dịch đi %2 bước",
+      args0: [
+        dropdown("LETTER", Array.from({ length: 26 }, (_, i) => [String.fromCharCode(65 + i), String.fromCharCode(65 + i)] as [string, string])),
+        { type: "input_value", name: "SHIFT", check: "Number" },
+      ],
+      previousStatement: null, nextStatement: null, colour: 20,
+    },
+    toolbox: { inputs: { SHIFT: numShadow(3) } },
   },
   snaplab_pir_detected: {
     label: "Cảm biến người",
@@ -402,7 +414,7 @@ const CATEGORY_OF: Record<string, CategoryId> = {
   snaplab_on_button_pressed: "sensing", snaplab_on_gamepad_key: "sensing",
   snaplab_on_shake: "sensing", snaplab_on_logo_touched: "sensing", snaplab_read_tilt_x: "sensing",
   snaplab_read_compass_heading: "sensing", snaplab_read_sound_level: "sensing",
-  snaplab_show_number: "action", snaplab_show_icon: "action", snaplab_show_text: "action", snaplab_calibrate_compass: "action",
+  snaplab_show_number: "action", snaplab_show_icon: "action", snaplab_show_text: "action", snaplab_show_shifted_letter: "action", snaplab_calibrate_compass: "action",
   snaplab_random_int: "math",
   snaplab_pir_detected: "sensing", snaplab_ir_blocked: "sensing", snaplab_rocker_is: "sensing",
   snaplab_module_button: "sensing", snaplab_module_light: "sensing",

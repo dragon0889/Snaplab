@@ -102,7 +102,8 @@ const typesIn = (node: BlockNode | undefined, acc = new Set<string>()): Set<stri
   return acc;
 };
 
-const level1 = SNAPLAB_CURRICULUM.filter((l) => l.level === 1);
+// The micro:bit course has its own solutions in course-solvable.test.ts.
+const level1 = SNAPLAB_CURRICULUM.filter((l) => l.level === 1 && l.kit === "snaplab");
 
 describe("level 1 lessons can be solved with the blocks they offer", () => {
   it("has a reference solution for every level 1 lesson", () => {

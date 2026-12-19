@@ -263,6 +263,66 @@ export const AGGREGATES: Record<string, (rows: Row[]) => number> = {
     return buckets.size;
   },
   smooth_servo_steps: smoothServoSteps,
+  /** Different shapes (rock / paper / scissors) the rock-paper-scissors lesson showed. */
+  distinct_rps_icons: (rows) => new Set(rows.map((r) => str(r, "rps")).filter((v) => v === "ROCK" || v === "PAPER" || v === "SCISSORS")).size,
+  /** Different activity numbers drawn; any number outside the 4-row table voids the run. */
+  activity_picker_values: (rows) => {
+    const seen = new Set<number>();
+    for (const r of rows) {
+      const v = num(r, "activity");
+      if (v === null || v < 0) continue;
+      if (!Number.isInteger(v) || v < 1 || v > 4) return 0;
+      seen.add(v);
+    }
+    return seen.size;
+  },
+  /** Flashcards that showed a picture, waited at least a second, then showed a letter; counted per picture. */
+  flashcard_pairs: (rows) => {
+    const pairs = new Set<string>();
+    let pictureValue = "";
+    let pictureAt = -1;
+    for (const r of rows) {
+      const kind = str(r, "card_kind");
+      const value = str(r, "card_value") ?? "";
+      if (kind === "icon") {
+        if (value !== pictureValue) { pictureValue = value; pictureAt = r.t; }
+      } else if (kind === "text" && pictureAt >= 0 && r.t - pictureAt >= 1000) pairs.add(pictureValue);
+    }
+    return pairs.size;
+  },
+  /** Times the four volcano frames were shown in order 1-2-3-4. */
+  volcano_eruptions: (rows) => {
+    let next = 1;
+    let done = 0;
+    let last = "";
+    for (const r of rows) {
+      const frame = str(r, "frame") ?? "";
+      if (frame === last) continue;
+      last = frame;
+      if (frame === "VOLCANO_" + next) {
+        if (next === 4) { done++; next = 1; } else next++;
+      } else next = frame === "VOLCANO_1" ? 2 : 1;
+    }
+    return done;
+  },
+  /** 1 once the display still shows the highest temperature after the thermometer moved to a cooler place. */
+  max_temp_held: (rows) => {
+    const temps = new Set<number>();
+    let max = -Infinity;
+    for (const r of rows) {
+      const t = num(r, "temp_c");
+      if (t === null) continue;
+      temps.add(t);
+      if (t > max) max = t;
+      if (temps.size >= 3 && t < max && num(r, "shown") === max) return 1;
+    }
+    return 0;
+  },
+  /** 1 when the latest PIN has exactly 4 digits, all 0-9, and at least two different PINs were made. */
+  password_generator_ok: (rows) => {
+    const last = [...rows].reverse().find((r) => num(r, "pin_len") !== null);
+    return last && num(last, "pin_len") === 4 && num(last, "pin_bad") === 0 && (num(last, "pins_distinct") ?? 0) >= 2 ? 1 : 0;
+  },
   /** Different faces (1-6) the dice showed; values outside 1-6 do not count. */
   distinct_dice_faces: (rows) => {
     const faces = new Set<number>();
@@ -305,6 +365,12 @@ export function hasField(rows: Row[], key: string): boolean {
 
 export const REQUIRED_FIELDS: Record<string, string[]> = {
   distinct_dice_faces: ["dice_value"],
+  distinct_rps_icons: ["rps"],
+  activity_picker_values: ["activity"],
+  flashcard_pairs: ["card_kind", "card_value"],
+  volcano_eruptions: ["frame"],
+  max_temp_held: ["temp_c", "shown"],
+  password_generator_ok: ["pin_len", "pin_bad", "pins_distinct"],
   traffic_light_sequence: ["rgb"],
   ultrasonic_milestones: ["ultrasonic_cm"],
   barrier_cycle: ["ultrasonic_cm", "servo_deg"],

@@ -6,7 +6,7 @@
  * Everything here is pure so the rules can be tested without a browser; the flag is read in one place only.
  */
 
-export type KitId = "snaplab" | "wom-sensor" | "yahboom-superkit";
+export type KitId = "snaplab" | "wom-sensor" | "yahboom-superkit" | "microbit-course";
 
 export const DEFAULT_KIT: KitId = "snaplab";
 
@@ -14,9 +14,10 @@ export const KIT_LABEL: Record<KitId, string> = {
   snaplab: "SnapLab",
   "wom-sensor": "World of Module",
   "yahboom-superkit": "Super Kit",
+  "microbit-course": "Giáo trình micro:bit",
 };
 
-const ALL_KITS: readonly KitId[] = ["snaplab", "wom-sensor", "yahboom-superkit"];
+const ALL_KITS: readonly KitId[] = ["snaplab", "wom-sensor", "microbit-course", "yahboom-superkit"];
 
 /**
  * Reads the build-time flag. The literal `process.env.NEXT_PUBLIC_...` is required: Next.js only replaces
@@ -55,17 +56,20 @@ export function nextLessonInKit<T extends HasKit & { id: string }>(lessons: read
  * The tabs of the lesson list. They group by the board a student needs:
  * "microbit" = nothing to plug in, "superbit" / "wom-sensor" = extra parts on that board.
  */
-export type LessonTab = "microbit" | "superbit" | "wom-sensor";
+export type LessonTab = "microbit" | "superbit" | "wom-sensor" | "microbit-course";
 
 export const LESSON_TABS: readonly { id: LessonTab; label: string }[] = [
   { id: "microbit", label: "micro:bit" },
   { id: "superbit", label: "Super:bit" },
   { id: "wom-sensor", label: "World of Module" },
+  { id: "microbit-course", label: "Giáo trình micro:bit" },
 ];
 
 /** The one tab a lesson belongs to. `wireFree` = every part is already on the board. */
 export function lessonTabOf(kit: KitId, wireFree: boolean): LessonTab {
   if (kit === "wom-sensor") return "wom-sensor";
+  // The microbit.org-based course needs nothing but the board, but it keeps its own tab.
+  if (kit === "microbit-course") return "microbit-course";
   return wireFree ? "microbit" : "superbit";
 }
 

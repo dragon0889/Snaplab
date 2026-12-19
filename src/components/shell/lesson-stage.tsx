@@ -33,6 +33,16 @@ import { Lesson25Sim } from "@/components/simulations/Lesson25Sim";
 import { Lesson26Sim } from "@/components/simulations/Lesson26Sim";
 import { Lesson27Sim } from "@/components/simulations/Lesson27Sim";
 import { Lesson28Sim } from "@/components/simulations/Lesson28Sim";
+import { Lesson29Sim } from "@/components/simulations/Lesson29Sim";
+import { Lesson30Sim } from "@/components/simulations/Lesson30Sim";
+import { Lesson31Sim } from "@/components/simulations/Lesson31Sim";
+import { Lesson32Sim } from "@/components/simulations/Lesson32Sim";
+import { Lesson33Sim } from "@/components/simulations/Lesson33Sim";
+import { Lesson34Sim } from "@/components/simulations/Lesson34Sim";
+import { Lesson35Sim } from "@/components/simulations/Lesson35Sim";
+import { Lesson36Sim } from "@/components/simulations/Lesson36Sim";
+import { Lesson37Sim } from "@/components/simulations/Lesson37Sim";
+import { Lesson38Sim } from "@/components/simulations/Lesson38Sim";
 import { RoverArenaSim } from "@/components/simulations/RoverArenaSim";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { isWireFree, usesLegacyViewer } from "@/lib/lesson-steps";
@@ -148,6 +158,16 @@ const BLOCK_SIMS: Record<string, { type: SimulationType; Component: ComponentTyp
   "lesson-26": { type: "ui-motion", Component: Lesson26Sim },
   "lesson-27": { type: "ui-motion", Component: Lesson27Sim },
   "lesson-28": { type: "ui-motion", Component: Lesson28Sim },
+  "lesson-29": { type: "ui-motion", Component: Lesson29Sim },
+  "lesson-30": { type: "ui-motion", Component: Lesson30Sim },
+  "lesson-31": { type: "ui-motion", Component: Lesson31Sim },
+  "lesson-32": { type: "ui-motion", Component: Lesson32Sim },
+  "lesson-33": { type: "ui-motion", Component: Lesson33Sim },
+  "lesson-34": { type: "ui-motion", Component: Lesson34Sim },
+  "lesson-35": { type: "ui-motion", Component: Lesson35Sim },
+  "lesson-36": { type: "ui-motion", Component: Lesson36Sim },
+  "lesson-37": { type: "ui-motion", Component: Lesson37Sim },
+  "lesson-38": { type: "ui-motion", Component: Lesson38Sim },
 };
 
 /** Simulations already rebuilt on `ViewportChrome` (they draw their own stage). The rest are wrapped for now. */

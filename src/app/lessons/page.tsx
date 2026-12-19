@@ -18,6 +18,7 @@ const GROUPS = [
   { id: "microbit", title: "micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây." },
   { id: "superbit", title: "Super:bit", note: "Nối thêm cảm biến, servo hoặc động cơ vào mạch mở rộng Super:bit." },
   { id: "wom-sensor", title: "World of Module", note: "Cắm thêm các mô-đun của bộ World of Module." },
+  { id: "microbit-course", title: "Giáo trình micro:bit", note: "Chuỗi bài từ cơ bản đến nâng cao, chỉ cần một mạch micro:bit. Dựa trên giáo án của Micro:bit Educational Foundation." },
 ] as const;
 
 const LEVEL_COLOR: Record<(typeof LEVELS)[number], string> = {

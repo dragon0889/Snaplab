@@ -21,12 +21,12 @@ const lesson = (id: string, kit: KitId) => ({ id, kit });
 const SAMPLE = [lesson("a", "snaplab"), lesson("sk-1", "yahboom-superkit"), lesson("b", "snaplab"), lesson("sk-2", "yahboom-superkit")];
 
 describe("which kits are enabled", () => {
-  it("shows the two released kits while the flag is off", () => {
-    expect(OFF).toEqual(["snaplab", "wom-sensor"]);
+  it("shows the three released kits while the flag is off", () => {
+    expect(OFF).toEqual(["snaplab", "wom-sensor", "microbit-course"]);
   });
 
   it("adds the Super Kit when the flag is on, after the default kit", () => {
-    expect(ON).toEqual(["snaplab", "wom-sensor", "yahboom-superkit"]);
+    expect(ON).toEqual(["snaplab", "wom-sensor", "microbit-course", "yahboom-superkit"]);
   });
 
   it("reads NEXT_PUBLIC_ENABLE_SUPERKIT: only the exact value 1 turns it on", () => {
@@ -83,14 +83,14 @@ describe("visibleLessons", () => {
 });
 
 describe("lessonTabOptions (the chips above the list)", () => {
-  it("offers all lessons, micro:bit, Super:bit and World of Module", () => {
+  it("offers all lessons, micro:bit, Super:bit, World of Module and the micro:bit course", () => {
     const options = lessonTabOptions(null);
-    expect(options.map((o) => o.label)).toEqual(["Tất cả", "micro:bit", "Super:bit", "World of Module"]);
-    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=microbit", "/lessons?kit=superbit", "/lessons?kit=wom-sensor"]);
+    expect(options.map((o) => o.label)).toEqual(["Tất cả", "micro:bit", "Super:bit", "World of Module", "Giáo trình micro:bit"]);
+    expect(options.map((o) => o.href)).toEqual(["/lessons", "/lessons?kit=microbit", "/lessons?kit=superbit", "/lessons?kit=wom-sensor", "/lessons?kit=microbit-course"]);
   });
 
   it("marks exactly the active chip, and every href round-trips", () => {
-    expect(lessonTabOptions("wom-sensor").map((o) => o.active)).toEqual([false, false, false, true]);
+    expect(lessonTabOptions("wom-sensor").map((o) => o.active)).toEqual([false, false, false, true, false]);
     for (const option of lessonTabOptions(null)) {
       expect(parseLessonTab(new URL(option.href, "http://x").searchParams.get("kit"))).toBe(option.tab);
     }
@@ -124,9 +124,9 @@ describe("the real curriculum", () => {
     expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "yahboom-superkit").map((l) => l.id)).toEqual(["superkit-pretty-car"]);
   });
 
-  it("with the flag off, students see exactly lessons 1-28 and the Super Kit lesson is not found", () => {
+  it("with the flag off, students see exactly lessons 1-38 and the Super Kit lesson is not found", () => {
     const visible = visibleLessons(SNAPLAB_CURRICULUM, OFF);
-    expect(visible).toHaveLength(28);
+    expect(visible).toHaveLength(38);
     expect(visible.some((l) => l.id === "superkit-pretty-car")).toBe(false);
     const draft = getLessonById("superkit-pretty-car")!;
     expect(isKitVisible(draft.kit, OFF)).toBe(false);
@@ -141,13 +141,14 @@ describe("the real curriculum", () => {
 });
 
 describe("lessonTabOf (which tab a lesson is listed under)", () => {
-  it("splits the released lessons 8 / 11 / 9", () => {
-    const numbers: Record<string, number[]> = { microbit: [], superbit: [], "wom-sensor": [] };
+  it("splits the released lessons 8 / 11 / 9 / 10", () => {
+    const numbers: Record<string, number[]> = { microbit: [], superbit: [], "wom-sensor": [], "microbit-course": [] };
     for (const l of visibleLessons(SNAPLAB_CURRICULUM, OFF)) numbers[lessonTabOf(l.kit, isWireFree(l))].push(l.lessonNumber);
     for (const list of Object.values(numbers)) list.sort((a, b) => a - b);
     expect(numbers.microbit).toEqual([1, 2, 3, 18, 21, 22, 23, 24]);
     expect(numbers.superbit).toEqual([4, 5, 8, 10, 11, 12, 13, 14, 15, 19, 20]);
     expect(numbers["wom-sensor"]).toEqual([6, 7, 9, 16, 17, 25, 26, 27, 28]);
+    expect(numbers["microbit-course"]).toEqual([29, 30, 31, 32, 33, 34, 35, 36, 37, 38]);
   });
 });
 

@@ -262,6 +262,13 @@ function* execChain(first: BlockNode | undefined, ctx: ExecContext, guard: { ops
         out.display = { kind: "text", value: String(field(node, "TEXT") ?? "") };
         ctx.changed();
         break;
+      case "snaplab_show_shifted_letter": {
+        const base = String(field(node, "LETTER") ?? "A").charCodeAt(0) - 65;
+        const shift = Math.trunc(toNum(evalValue(input(node, "SHIFT"), ctx)));
+        out.display = { kind: "text", value: String.fromCharCode(65 + ((((base + shift) % 26) + 26) % 26)) };
+        ctx.changed();
+        break;
+      }
       case "snaplab_servo360":
         out.servo[String(field(node, "PIN") ?? "P1")] = Math.max(0, Math.min(360, toNum(evalValue(input(node, "ANGLE"), ctx))));
         ctx.changed();

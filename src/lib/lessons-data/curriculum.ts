@@ -7,6 +7,7 @@
 import type { ArenaId, Pose } from '@/lib/rover/types';
 import type { KitId } from '@/lib/lessons-data/kits';
 import type { MicrobitBoard } from '@/lib/hardware/boards';
+import { MICROBIT_COURSE } from '@/lib/lessons-data/microbit-course';
 
 export type { KitId };
 
@@ -2006,6 +2007,7 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
       ],
     },
   },
+  ...MICROBIT_COURSE,
 ];
 
 /**

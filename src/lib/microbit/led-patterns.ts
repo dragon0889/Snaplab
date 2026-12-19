@@ -37,6 +37,19 @@ export const ICON_PATTERN: Record<string, LedPattern> = {
   CHECK: ["00000", "00001", "00010", "10100", "01000"], // Image.YES
   CROSS: SIGNAL_PATTERN.RED, // Image.NO
   ARROW_UP: SIGNAL_PATTERN.GREEN, // Image.ARROW_N
+  // Pictures for the micro:bit course lessons (custom Image strings in the MicroPython helper).
+  ROCK: ["00000", "01110", "01110", "01110", "00000"],
+  PAPER: ["11111", "10001", "10001", "10001", "11111"],
+  SCISSORS: ["10001", "01010", "00100", "01010", "10001"],
+  SUN: ["10101", "01110", "11111", "01110", "10101"],
+  MOON: ["00110", "01100", "01100", "01100", "00110"],
+  LAMP: ["11111", "11111", "11111", "11111", "11111"],
+  BLANK: ["00000", "00000", "00000", "00000", "00000"],
+  HEART: ["01010", "11111", "11111", "01110", "00100"],
+  VOLCANO_1: ["00000", "00000", "00000", "00100", "01110"],
+  VOLCANO_2: ["00000", "00000", "00100", "01110", "11111"],
+  VOLCANO_3: ["00100", "01010", "00100", "01110", "11111"],
+  VOLCANO_4: ["10101", "01010", "10101", "01110", "11111"],
 };
 
 /** Dice faces 1-6 as dots, so a number looks like a real die. */
