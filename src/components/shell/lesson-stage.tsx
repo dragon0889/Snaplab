@@ -33,16 +33,18 @@ import { Lesson25Sim } from "@/components/simulations/Lesson25Sim";
 import { Lesson26Sim } from "@/components/simulations/Lesson26Sim";
 import { Lesson27Sim } from "@/components/simulations/Lesson27Sim";
 import { Lesson28Sim } from "@/components/simulations/Lesson28Sim";
-import { Lesson29Sim } from "@/components/simulations/Lesson29Sim";
-import { Lesson30Sim } from "@/components/simulations/Lesson30Sim";
-import { Lesson31Sim } from "@/components/simulations/Lesson31Sim";
-import { Lesson32Sim } from "@/components/simulations/Lesson32Sim";
-import { Lesson33Sim } from "@/components/simulations/Lesson33Sim";
-import { Lesson34Sim } from "@/components/simulations/Lesson34Sim";
-import { Lesson35Sim } from "@/components/simulations/Lesson35Sim";
-import { Lesson36Sim } from "@/components/simulations/Lesson36Sim";
-import { Lesson37Sim } from "@/components/simulations/Lesson37Sim";
-import { Lesson38Sim } from "@/components/simulations/Lesson38Sim";
+import { Course04Sim } from "@/components/simulations/Course04Sim";
+import { Course05Sim } from "@/components/simulations/Course05Sim";
+import { Course06Sim } from "@/components/simulations/Course06Sim";
+import { Course10Sim } from "@/components/simulations/Course10Sim";
+import { Course11Sim } from "@/components/simulations/Course11Sim";
+import { Course12Sim } from "@/components/simulations/Course12Sim";
+import { Course14Sim } from "@/components/simulations/Course14Sim";
+import { Course16Sim } from "@/components/simulations/Course16Sim";
+import { Course28Sim } from "@/components/simulations/Course28Sim";
+import { Course29Sim } from "@/components/simulations/Course29Sim";
+import { Course01Sim, Course02Sim, Course03Sim, Course07Sim, Course08Sim, Course09Sim, Course13Sim, Course15Sim, Course17Sim, Course18Sim, Course19Sim, Course20Sim, Course21Sim, Course23Sim, Course25Sim, Course26Sim, Course27Sim, Course30Sim, Course32Sim, Course33Sim, Course34Sim } from "@/components/simulations/CourseSims";
+import { Course22Sim, Course24Sim, Course31Sim } from "@/components/simulations/MlSims";
 import { RoverArenaSim } from "@/components/simulations/RoverArenaSim";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { isWireFree, usesLegacyViewer } from "@/lib/lesson-steps";
@@ -158,16 +160,40 @@ const BLOCK_SIMS: Record<string, { type: SimulationType; Component: ComponentTyp
   "lesson-26": { type: "ui-motion", Component: Lesson26Sim },
   "lesson-27": { type: "ui-motion", Component: Lesson27Sim },
   "lesson-28": { type: "ui-motion", Component: Lesson28Sim },
-  "lesson-29": { type: "ui-motion", Component: Lesson29Sim },
-  "lesson-30": { type: "ui-motion", Component: Lesson30Sim },
-  "lesson-31": { type: "ui-motion", Component: Lesson31Sim },
-  "lesson-32": { type: "ui-motion", Component: Lesson32Sim },
-  "lesson-33": { type: "ui-motion", Component: Lesson33Sim },
-  "lesson-34": { type: "ui-motion", Component: Lesson34Sim },
-  "lesson-35": { type: "ui-motion", Component: Lesson35Sim },
-  "lesson-36": { type: "ui-motion", Component: Lesson36Sim },
-  "lesson-37": { type: "ui-motion", Component: Lesson37Sim },
-  "lesson-38": { type: "ui-motion", Component: Lesson38Sim },
+  "course-01": { type: "ui-motion", Component: Course01Sim },
+  "course-02": { type: "ui-motion", Component: Course02Sim },
+  "course-03": { type: "ui-motion", Component: Course03Sim },
+  "course-04": { type: "ui-motion", Component: Course04Sim },
+  "course-05": { type: "ui-motion", Component: Course05Sim },
+  "course-06": { type: "ui-motion", Component: Course06Sim },
+  "course-07": { type: "ui-motion", Component: Course07Sim },
+  "course-08": { type: "ui-motion", Component: Course08Sim },
+  "course-09": { type: "ui-motion", Component: Course09Sim },
+  "course-10": { type: "ui-motion", Component: Course10Sim },
+  "course-11": { type: "ui-motion", Component: Course11Sim },
+  "course-12": { type: "ui-motion", Component: Course12Sim },
+  "course-13": { type: "ui-motion", Component: Course13Sim },
+  "course-14": { type: "ui-motion", Component: Course14Sim },
+  "course-15": { type: "ui-motion", Component: Course15Sim },
+  "course-16": { type: "ui-motion", Component: Course16Sim },
+  "course-17": { type: "ui-motion", Component: Course17Sim },
+  "course-18": { type: "ui-motion", Component: Course18Sim },
+  "course-19": { type: "ui-motion", Component: Course19Sim },
+  "course-20": { type: "ui-motion", Component: Course20Sim },
+  "course-21": { type: "ui-motion", Component: Course21Sim },
+  "course-22": { type: "ui-motion", Component: Course22Sim },
+  "course-23": { type: "ui-motion", Component: Course23Sim },
+  "course-24": { type: "ui-motion", Component: Course24Sim },
+  "course-25": { type: "ui-motion", Component: Course25Sim },
+  "course-26": { type: "ui-motion", Component: Course26Sim },
+  "course-27": { type: "ui-motion", Component: Course27Sim },
+  "course-28": { type: "ui-motion", Component: Course28Sim },
+  "course-29": { type: "ui-motion", Component: Course29Sim },
+  "course-30": { type: "ui-motion", Component: Course30Sim },
+  "course-31": { type: "ui-motion", Component: Course31Sim },
+  "course-32": { type: "ui-motion", Component: Course32Sim },
+  "course-33": { type: "ui-motion", Component: Course33Sim },
+  "course-34": { type: "ui-motion", Component: Course34Sim },
 };
 
 /** Simulations already rebuilt on `ViewportChrome` (they draw their own stage). The rest are wrapped for now. */

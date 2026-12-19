@@ -22,8 +22,8 @@ const LISTEN_MS = 6000;
 
 const DEMO = demoProgram(B.b("snaplab_on_button_pressed", { BTN: "A" }, { DO: { block: B.b("snaplab_show_number", {}, { VALUE: { shadow: B.b("math_number", { NUM: 1 }) } }) } }));
 
-/** Lesson 32: an activity picker. Button A draws one of four activities from the family's table. */
-export function Lesson32Sim({
+/** Course lesson 12: an activity picker. Button A draws one of four activities from the family's table. */
+export function Course12Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

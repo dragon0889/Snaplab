@@ -19,8 +19,8 @@ const NOTES = [
 
 const DEMO = demoProgram(B.b("snaplab_play_tone_hz", {}, { FREQ: { shadow: B.b("math_number", { NUM: 262 }) } }));
 
-/** Lesson 33: a tilt piano. The student tilts the micro:bit; the notes they chose for each tilt light up on the keys. */
-export function Lesson33Sim({
+/** Course lesson 14: a tilt piano. The student tilts the micro:bit; the notes they chose for each tilt light up on the keys. */
+export function Course14Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

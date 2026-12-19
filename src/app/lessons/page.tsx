@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Danh sách bài học STEAM tương tác cùng mạch điện thật",
 };
 
-const LEVELS = [1, 2, 3, 4] as const;
+const LEVELS = [1, 2, 3, 4, 5] as const;
 /** One section per tab, in tab order: no wiring first, then one per expansion board. */
 const GROUPS = [
   { id: "microbit", title: "micro:bit", note: "Dùng đèn, nút, cảm biến và còi có sẵn trên mạch. Không cần nối dây." },
@@ -26,6 +26,7 @@ const LEVEL_COLOR: Record<(typeof LEVELS)[number], string> = {
   2: "bg-sky/20",
   3: "bg-sun/30",
   4: "bg-grape/30",
+  5: "bg-coral/25",
 };
 
 function LessonCard({ lesson }: { lesson: LessonConfig }) {

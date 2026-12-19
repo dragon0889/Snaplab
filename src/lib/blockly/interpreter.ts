@@ -36,6 +36,8 @@ export interface Inputs {
   heading?: number;
   /** Microphone level, 0..255 (micro:bit V2). */
   sound?: number;
+  /** What the lesson's AI model answers for the movement right now: "STILL" | "WAVE" | "SHAKE". */
+  mlLabel?: string;
   /** True while the touch logo is pressed (micro:bit V2). */
   logoTouched?: boolean;
   /** World of Module kit: the human body (PIR) sensor sees someone. */
@@ -111,7 +113,7 @@ const SENSOR_BLOCKS = new Set([
   "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_on_shake", "snaplab_on_logo_touched",
   "snaplab_pir_detected", "snaplab_ir_blocked", "snaplab_rocker_is", "snaplab_module_button",
-  "snaplab_module_ultrasonic_cm",
+  "snaplab_module_ultrasonic_cm", "snaplab_ml_label_is",
 ]);
 
 export class ProgramTooFastError extends Error {
@@ -185,6 +187,7 @@ function evalValue(node: BlockNode | undefined, ctx: ExecContext): Value {
     case "snaplab_read_tilt_x": return Math.round(ctx.inputs().tiltX ?? 0);
     case "snaplab_read_compass_heading": return Math.round(ctx.inputs().heading ?? 0) % 360;
     case "snaplab_read_sound_level": return Math.round(ctx.inputs().sound ?? 0);
+    case "snaplab_ml_label_is": return (ctx.inputs().mlLabel ?? "STILL") === String(field(node, "LABEL") ?? "STILL");
     case "snaplab_pir_detected": return Boolean(ctx.inputs().pir);
     case "snaplab_ir_blocked": return Boolean(ctx.inputs().irBlocked);
     case "snaplab_rocker_is": return (ctx.inputs().rocker ?? "NONE") === String(field(node, "DIR") ?? "LEFT");

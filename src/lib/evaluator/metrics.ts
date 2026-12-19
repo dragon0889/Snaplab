@@ -251,7 +251,17 @@ export function motorLevelsBeforeStop(rows: Row[]): { levels: number; stopped: b
   return { levels: seen.size, stopped: false };
 }
 
+/** Course lessons whose simulation already counts the achievement: the metric is the highest value it ever reported. */
+const COURSE_MAX_FIELDS = ["name_text_len","heart_beats","emotion_icons","fish_swims","melody_notes","spaced_beeps","net_blinks","relax_pattern","flowchart_ok","species_total_ok","python_badge_ok","energy_ok","ml_model_ready","ml_icons","weakest_ok"];
+/** Same, but the metric is the latest value (it can drop again, e.g. an accuracy). */
+const COURSE_LAST_FIELDS = ["times_table_products","ml_fair_accuracy"];
+
+const maxOf = (key: string) => (rows: Row[]) => rows.reduce((m, r) => Math.max(m, num(r, key) ?? 0), 0);
+const lastOf = (key: string) => (rows: Row[]) => [...rows].reverse().map((r) => num(r, key)).find((v) => v !== null) ?? 0;
+
 export const AGGREGATES: Record<string, (rows: Row[]) => number> = {
+  ...Object.fromEntries(COURSE_MAX_FIELDS.map((k) => [k, maxOf(k)])),
+  ...Object.fromEntries(COURSE_LAST_FIELDS.map((k) => [k, lastOf(k)])),
   distinct_motor_speeds_before_stop: (rows) => motorLevelsBeforeStop(rows).levels,
   /** Different musical tones (10 Hz buckets) inside 262–523 Hz. */
   distinct_tones_played: (rows) => {
@@ -364,6 +374,7 @@ export function hasField(rows: Row[], key: string): boolean {
 }
 
 export const REQUIRED_FIELDS: Record<string, string[]> = {
+  ...Object.fromEntries([...COURSE_MAX_FIELDS, ...COURSE_LAST_FIELDS].map((k) => [k, [k]])),
   distinct_dice_faces: ["dice_value"],
   distinct_rps_icons: ["rps"],
   activity_picker_values: ["activity"],

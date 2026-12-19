@@ -17,8 +17,8 @@ const BRIGHT = 500;
 
 const DEMO = demoProgram(B.b("snaplab_show_icon", { ICON: "LAMP" }));
 
-/** Lesson 31: a night light. The student dims the room; the micro:bit measures it and decides about the lamp. */
-export function Lesson31Sim({
+/** Course lesson 5: a night light. The student dims the room; the micro:bit measures it and decides about the lamp. */
+export function Course05Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

@@ -17,8 +17,8 @@ const MILESTONES = [1, 5, 10] as const;
 const addOne = { ...B.b("snaplab_memory_add", {}, { VALUE: { shadow: B.b("math_number", { NUM: 1 }) } }), next: { block: B.b("snaplab_show_number", {}, { VALUE: { block: B.b("snaplab_memory_get") } }) } };
 const DEMO = demoProgram(B.b("snaplab_on_shake", {}, { DO: { block: addOne } }));
 
-/** Lesson 29: a pedometer. Each press of "Bước" is a step, which the micro:bit feels as one shake. */
-export function Lesson29Sim({
+/** Course lesson 4: a pedometer. Each press of "Bước" is a step, which the micro:bit feels as one shake. */
+export function Course04Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

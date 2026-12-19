@@ -170,7 +170,7 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     label: "Hiện hình",
     json: {
       message0: "Hiện hình %1 trên đèn LED",
-      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"], ["✊ búa", "ROCK"], ["✋ bao", "PAPER"], ["✌ kéo", "SCISSORS"], ["☀ mặt trời", "SUN"], ["☾ mặt trăng", "MOON"], ["♥ trái tim", "HEART"], ["💡 đèn sáng", "LAMP"], ["▫ tắt hết", "BLANK"], ["▲ núi lửa 1", "VOLCANO_1"], ["▲ núi lửa 2", "VOLCANO_2"], ["▲ núi lửa 3", "VOLCANO_3"], ["▲ núi lửa 4", "VOLCANO_4"]])],
+      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"], ["✊ búa", "ROCK"], ["✋ bao", "PAPER"], ["✌ kéo", "SCISSORS"], ["☀ mặt trời", "SUN"], ["☾ mặt trăng", "MOON"], ["♥ trái tim", "HEART"], ["♡ tim nhỏ", "HEART_SMALL"], ["🐟 cá 1", "FISH_1"], ["🐟 cá 2", "FISH_2"], ["💡 đèn sáng", "LAMP"], ["▫ tắt hết", "BLANK"], ["▲ núi lửa 1", "VOLCANO_1"], ["▲ núi lửa 2", "VOLCANO_2"], ["▲ núi lửa 3", "VOLCANO_3"], ["▲ núi lửa 4", "VOLCANO_4"]])],
       previousStatement: null, nextStatement: null, colour: 20,
     },
   },
@@ -193,6 +193,14 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
       previousStatement: null, nextStatement: null, colour: 20,
     },
     toolbox: { inputs: { SHIFT: numShadow(3) } },
+  },
+  snaplab_ml_label_is: {
+    label: "Mô hình AI nhận ra",
+    json: {
+      message0: "Mô hình AI nhận ra cử chỉ %1 ?",
+      args0: [dropdown("LABEL", [["đứng yên", "STILL"], ["vẫy tay", "WAVE"], ["lắc mạnh", "SHAKE"]])],
+      output: "Boolean", colour: 120,
+    },
   },
   snaplab_pir_detected: {
     label: "Cảm biến người",
@@ -361,6 +369,7 @@ const BUILTIN_TOOLBOX: Record<string, { label: string; extra?: Record<string, un
   controls_whileUntil: { label: "Lặp khi …" },
   logic_compare: { label: "So sánh", extra: { inputs: { B: numShadow(10) } } },
   logic_operation: { label: "Và / Hoặc" },
+  math_arithmetic: { label: "Phép tính", extra: { inputs: { A: numShadow(1), B: numShadow(1) } } },
   procedures_defnoreturn: { label: "Định nghĩa hàm" },
 };
 
@@ -412,7 +421,7 @@ const CATEGORY_OF: Record<string, CategoryId> = {
   snaplab_forever: "control", logic_compare: "control", logic_operation: "control", snaplab_wait_seconds: "control", snaplab_wait_ms: "control",
   snaplab_read_light: "sensing", snaplab_read_temp: "sensing", snaplab_read_ultrasonic_cm: "sensing",
   snaplab_on_button_pressed: "sensing", snaplab_on_gamepad_key: "sensing",
-  snaplab_on_shake: "sensing", snaplab_on_logo_touched: "sensing", snaplab_read_tilt_x: "sensing",
+  snaplab_on_shake: "sensing", snaplab_on_logo_touched: "sensing", snaplab_read_tilt_x: "sensing", snaplab_ml_label_is: "sensing",
   snaplab_read_compass_heading: "sensing", snaplab_read_sound_level: "sensing",
   snaplab_show_number: "action", snaplab_show_icon: "action", snaplab_show_text: "action", snaplab_show_shifted_letter: "action", snaplab_calibrate_compass: "action",
   snaplab_random_int: "math",
@@ -450,7 +459,7 @@ export function buildToolbox(
   // The loop variable can only be used if its getter is in the toolbox.
   if (blockTypes.includes("controls_for")) {
     items.push({ kind: "block", type: "variables_get", fields: { VAR: { name: "i" } } });
-    items.push({ kind: "block", type: "math_arithmetic", inputs: { A: numShadow(1), B: numShadow(1) } });
+    if (!blockTypes.includes("math_arithmetic")) items.push({ kind: "block", type: "math_arithmetic", inputs: { A: numShadow(1), B: numShadow(1) } });
   }
 
   const contents = CATEGORIES.map((category) => ({

@@ -10,8 +10,8 @@ import { ProgramBar } from "./ProgramBar";
 
 const DEMO = demoProgram(B.b("snaplab_show_icon", { ICON: "VOLCANO_1" }));
 
-/** Lesson 35: a volcano animation. The four frames in the right order and at the right pace make it erupt. */
-export function Lesson35Sim({
+/** Course lesson 11: a volcano animation. The four frames in the right order and at the right pace make it erupt. */
+export function Course11Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

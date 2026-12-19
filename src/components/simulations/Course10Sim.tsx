@@ -19,8 +19,8 @@ const LISTEN_MS = 8000;
 
 const DEMO = demoProgram(B.b("snaplab_on_button_pressed", { BTN: "A" }, { DO: { block: B.b("snaplab_show_icon", { ICON: "SUN" }) } }));
 
-/** Lesson 34: digital flashcards. A button shows a picture, then after a pause the first letter of the word. */
-export function Lesson34Sim({
+/** Course lesson 10: digital flashcards. A button shows a picture, then after a pause the first letter of the word. */
+export function Course10Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

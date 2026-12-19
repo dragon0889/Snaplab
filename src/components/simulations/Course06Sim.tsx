@@ -22,8 +22,8 @@ const BEATS: Record<string, string> = { ROCK: "SCISSORS", PAPER: "ROCK", SCISSOR
 // Sample program: a shake shows a fixed paper, so students see where the pictures go before they add the dice.
 const DEMO = demoProgram(B.b("snaplab_on_shake", {}, { DO: { block: B.b("snaplab_show_icon", { ICON: "PAPER" }) } }));
 
-/** Lesson 30: rock-paper-scissors. The student shakes the micro:bit; a friend picks a shape and the result is shown. */
-export function Lesson30Sim({
+/** Course lesson 6: rock-paper-scissors. The student shakes the micro:bit; a friend picks a shape and the result is shown. */
+export function Course06Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

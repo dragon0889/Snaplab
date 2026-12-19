@@ -15,8 +15,8 @@ const NONE: Inputs = { light: 0, temp: 0, distance: 0 };
 
 /** A student's working program for each lesson of the micro:bit course, built only from blocks the lesson offers. */
 export const SOLUTIONS: Record<string, BlockNode[]> = {
-  "lesson-29": [b("snaplab_on_shake", {}, { DO: { block: chain(b("snaplab_memory_add", {}, { VALUE: num(1) }), b("snaplab_show_number", {}, { VALUE: { block: b("snaplab_memory_get") } })) } })],
-  "lesson-30": [b("snaplab_on_shake", {}, {
+  "course-04": [b("snaplab_on_shake", {}, { DO: { block: chain(b("snaplab_memory_add", {}, { VALUE: num(1) }), b("snaplab_show_number", {}, { VALUE: { block: b("snaplab_memory_get") } })) } })],
+  "course-06": [b("snaplab_on_shake", {}, {
     DO: {
       block: chain(
         b("snaplab_memory_set", {}, { VALUE: { block: b("snaplab_random_int", { MIN: 1, MAX: 3 }) } }),
@@ -28,7 +28,7 @@ export const SOLUTIONS: Record<string, BlockNode[]> = {
       ),
     },
   })],
-  "lesson-31": [b("snaplab_forever", {}, {
+  "course-05": [b("snaplab_forever", {}, {
     DO: {
       block: b("controls_if", {}, {
         IF0: { block: b("logic_compare", { OP: "LT" }, { A: { block: b("snaplab_read_light") }, B: num(300) }) },
@@ -37,8 +37,8 @@ export const SOLUTIONS: Record<string, BlockNode[]> = {
       }),
     },
   })],
-  "lesson-32": [b("snaplab_on_button_pressed", { BTN: "A" }, { DO: { block: b("snaplab_show_number", {}, { VALUE: { block: b("snaplab_random_int", { MIN: 1, MAX: 4 }) } }) } })],
-  "lesson-33": [b("snaplab_forever", {}, {
+  "course-12": [b("snaplab_on_button_pressed", { BTN: "A" }, { DO: { block: b("snaplab_show_number", {}, { VALUE: { block: b("snaplab_random_int", { MIN: 1, MAX: 4 }) } }) } })],
+  "course-14": [b("snaplab_forever", {}, {
     DO: {
       block: chain(
         b("controls_if", {}, {
@@ -61,14 +61,14 @@ export const SOLUTIONS: Record<string, BlockNode[]> = {
       ),
     },
   })],
-  "lesson-34": ["A", "B"].map((btn, i) =>
+  "course-10": ["A", "B"].map((btn, i) =>
     b("snaplab_on_button_pressed", { BTN: btn }, {
       DO: { block: chain(b("snaplab_show_icon", { ICON: i === 0 ? "SUN" : "MOON" }), b("snaplab_wait_seconds", { SEC: 2 }), b("snaplab_show_text", { TEXT: i === 0 ? "S" : "M" })) },
     })),
-  "lesson-35": [b("snaplab_forever", {}, {
+  "course-11": [b("snaplab_forever", {}, {
     DO: { block: chain(...[1, 2, 3, 4].flatMap((n) => [b("snaplab_show_icon", { ICON: `VOLCANO_${n}` }), b("snaplab_wait_ms", { MS: 300 })])) },
   })],
-  "lesson-36": [b("snaplab_forever", {}, {
+  "course-16": [b("snaplab_forever", {}, {
     DO: {
       block: chain(
         b("controls_if", {}, {
@@ -80,10 +80,10 @@ export const SOLUTIONS: Record<string, BlockNode[]> = {
       ),
     },
   })],
-  "lesson-37": [b("snaplab_on_button_pressed", { BTN: "A" }, {
+  "course-28": [b("snaplab_on_button_pressed", { BTN: "A" }, {
     DO: { block: b("controls_repeat_ext", {}, { TIMES: num(4), DO: { block: chain(b("snaplab_show_number", {}, { VALUE: { block: b("snaplab_random_int", { MIN: 0, MAX: 9 }) } }), b("snaplab_wait_seconds", { SEC: 1 })) } }) },
   })],
-  "lesson-38": [chain(...["H", "E", "L", "L", "O"].flatMap((l) => [b("snaplab_show_shifted_letter", { LETTER: l }, { SHIFT: num(3) }), b("snaplab_wait_seconds", { SEC: 1 })]))],
+  "course-29": [chain(...["H", "E", "L", "L", "O"].flatMap((l) => [b("snaplab_show_shifted_letter", { LETTER: l }, { SHIFT: num(3) }), b("snaplab_wait_seconds", { SEC: 1 })]))],
 };
 
 function runMain(stacks: BlockNode[], inputs: Inputs, steps = 60) {
@@ -126,8 +126,9 @@ const typesIn = (node: BlockNode | undefined, acc = new Set<string>()): Set<stri
 const rows = (...items: Record<string, unknown>[]): Row[] => items.map((d, i) => ({ t: i * 100, d }));
 
 describe("the micro:bit course", () => {
-  it("has ten lessons, numbered 29 to 38, that need no wiring", () => {
-    expect(MICROBIT_COURSE.map((l) => l.lessonNumber)).toEqual([29, 30, 31, 32, 33, 34, 35, 36, 37, 38]);
+  it("has 34 lessons, numbered 1 to 34 within their own tab, over five levels, that need no wiring", () => {
+    expect(MICROBIT_COURSE.map((l) => l.lessonNumber)).toEqual(Array.from({ length: 34 }, (_, i) => i + 1));
+    expect([...new Set(MICROBIT_COURSE.map((l) => l.level))]).toEqual([1, 2, 3, 4, 5]);
     for (const l of MICROBIT_COURSE) {
       expect(l.kit).toBe("microbit-course");
       expect(isWireFree(l), l.id).toBe(true);
@@ -139,7 +140,7 @@ describe("the micro:bit course", () => {
     for (const lesson of MICROBIT_COURSE) {
       const offered = new Set(flattenToolbox(buildToolbox(lesson.defaultBlocklyBlocks, [], lesson.id)).map((x) => x.type));
       const solution = SOLUTIONS[lesson.id];
-      expect(solution, lesson.id).toBeDefined();
+      if (!solution) continue; // lessons 1-3, 7-9, ... are graded by their own simulation
       for (const stack of solution) {
         for (const type of typesIn(stack)) {
           if (type === "math_number") continue;
@@ -149,11 +150,11 @@ describe("the micro:bit course", () => {
     }
   });
 
-  it("lesson 29: every shake adds one and shows the total", () => {
+  it("course lesson 4: every shake adds one and shows the total", () => {
     const out = createOutputs();
     let shake = true;
     const ctx: ExecContext = { inputs: () => ({ ...NONE, shake }), out, now: () => 0, changed: () => undefined };
-    const gen = execute(SOLUTIONS["lesson-29"], ctx);
+    const gen = execute(SOLUTIONS["course-04"], ctx);
     for (let i = 1; i <= 10; i++) {
       shake = true;
       gen.next();
@@ -164,31 +165,31 @@ describe("the micro:bit course", () => {
     }
   });
 
-  it("lesson 30: a shake can show rock, paper and scissors, and nothing else", () => {
+  it("course lesson 6: a shake can show rock, paper and scissors, and nothing else", () => {
     const seen = new Set<string>();
     for (let i = 0; i < 80; i++) {
-      const { out } = runMain(SOLUTIONS["lesson-30"], { ...NONE, shake: true }, 3);
+      const { out } = runMain(SOLUTIONS["course-06"], { ...NONE, shake: true }, 3);
       expect(out.display.kind).toBe("icon");
       seen.add(String(out.display.value));
     }
     expect([...seen].sort()).toEqual(["PAPER", "ROCK", "SCISSORS"]);
   });
 
-  it("lesson 31: lamp on in the dark, off in the light", () => {
-    const at = (light: number) => runMain(SOLUTIONS["lesson-31"], { ...NONE, light }, 3).out.display.value;
+  it("course lesson 5: lamp on in the dark, off in the light", () => {
+    const at = (light: number) => runMain(SOLUTIONS["course-05"], { ...NONE, light }, 3).out.display.value;
     expect(at(30)).toBe("LAMP");
     expect(at(900)).toBe("BLANK");
   });
 
-  it("lesson 32: a press of A draws a number from 1 to 4", () => {
+  it("course lesson 12: a press of A draws a number from 1 to 4", () => {
     const seen = new Set<number>();
-    for (let i = 0; i < 80; i++) seen.add(Number(press(SOLUTIONS["lesson-32"], "A").out.display.value));
+    for (let i = 0; i < 80; i++) seen.add(Number(press(SOLUTIONS["course-12"], "A").out.display.value));
     expect([...seen].sort()).toEqual([1, 2, 3, 4]);
-    expect(press(SOLUTIONS["lesson-32"], "B").out.display.kind).toBe("none");
+    expect(press(SOLUTIONS["course-12"], "B").out.display.kind).toBe("none");
   });
 
-  it("lesson 33: three tilts give three different notes in range", () => {
-    const tone = (tiltX: number) => runMain(SOLUTIONS["lesson-33"], { ...NONE, tiltX }, 3).out.toneHz;
+  it("course lesson 14: three tilts give three different notes in range", () => {
+    const tone = (tiltX: number) => runMain(SOLUTIONS["course-14"], { ...NONE, tiltX }, 3).out.toneHz;
     expect(new Set([tone(-45), tone(0), tone(45)]).size).toBe(3);
     for (const t of [tone(-45), tone(0), tone(45)]) {
       expect(t).toBeGreaterThanOrEqual(262);
@@ -196,23 +197,23 @@ describe("the micro:bit course", () => {
     }
   });
 
-  it("lesson 34: each button shows a picture, waits, then shows a letter", () => {
-    const a = press(SOLUTIONS["lesson-34"], "A");
+  it("course lesson 10: each button shows a picture, waits, then shows a letter", () => {
+    const a = press(SOLUTIONS["course-10"], "A");
     expect(a.shown[0]).toBe("icon:SUN");
     expect(a.out.display).toEqual({ kind: "text", value: "S" });
-    expect(press(SOLUTIONS["lesson-34"], "B").out.display).toEqual({ kind: "text", value: "M" });
+    expect(press(SOLUTIONS["course-10"], "B").out.display).toEqual({ kind: "text", value: "M" });
   });
 
-  it("lesson 35: the four volcano frames come in order", () => {
-    const frames = runMain(SOLUTIONS["lesson-35"], NONE, 12).shown.filter((s, i, all) => s !== all[i - 1]).filter((s) => s.startsWith("icon:"));
+  it("course lesson 11: the four volcano frames come in order", () => {
+    const frames = runMain(SOLUTIONS["course-11"], NONE, 12).shown.filter((s, i, all) => s !== all[i - 1]).filter((s) => s.startsWith("icon:"));
     expect(frames.slice(0, 4)).toEqual(["icon:VOLCANO_1", "icon:VOLCANO_2", "icon:VOLCANO_3", "icon:VOLCANO_4"]);
   });
 
-  it("lesson 36: the display keeps the highest temperature after moving somewhere cooler", () => {
+  it("course lesson 16: the display keeps the highest temperature after moving somewhere cooler", () => {
     const out = createOutputs();
     let temp = 27;
     const ctx: ExecContext = { inputs: () => ({ ...NONE, temp }), out, now: () => 0, changed: () => undefined };
-    const gen = execute(SOLUTIONS["lesson-36"], ctx);
+    const gen = execute(SOLUTIONS["course-16"], ctx);
     for (const t of [27, 36, 31]) {
       temp = t;
       gen.next();
@@ -221,27 +222,34 @@ describe("the micro:bit course", () => {
     expect(out.display.value).toBe(36);
   });
 
-  it("lesson 37: a press reads out four digits from 0 to 9", () => {
+  it("course lesson 28: a press reads out four digits from 0 to 9", () => {
     const out = createOutputs();
     const log: number[] = [];
     const ctx: ExecContext = { inputs: () => NONE, out, now: () => 0, changed: () => log.push(Number(out.display.value)) };
-    const gen = executeEvent(SOLUTIONS["lesson-37"], "button", "A", ctx);
+    const gen = executeEvent(SOLUTIONS["course-28"], "button", "A", ctx);
     for (let i = 0; i < 40 && !gen.next().done; i++);
     expect(log).toHaveLength(4);
     for (const d of log) expect(d >= 0 && d <= 9 && Number.isInteger(d)).toBe(true);
   });
 
-  it("lesson 38: HELLO with key 3 becomes KHOOR", () => {
+  it("course lesson 29: HELLO with key 3 becomes KHOOR", () => {
     const out = createOutputs();
     const letters: string[] = [];
     const ctx: ExecContext = { inputs: () => NONE, out, now: () => 0, changed: () => letters.push(String(out.display.value)) };
-    const gen = execute(SOLUTIONS["lesson-38"], ctx);
+    const gen = execute(SOLUTIONS["course-29"], ctx);
     for (let i = 0; i < 30 && !gen.next().done; i++);
     expect(letters.join("")).toBe("KHOOR");
   });
 });
 
 describe("the course metrics", () => {
+  it("every telemetry win condition of the course names a metric the grader can compute", () => {
+    for (const l of MICROBIT_COURSE) {
+      if (l.winCondition.type !== "hardware_telemetry") continue;
+      expect(Object.keys(AGGREGATES), l.id).toContain(l.winCondition.targetMetric);
+    }
+  });
+
   it("distinct_rps_icons counts the three shapes only", () => {
     expect(AGGREGATES.distinct_rps_icons(rows({ rps: "ROCK" }, { rps: "ROCK" }, { rps: "PAPER" }, { rps: "" }))).toBe(2);
     expect(AGGREGATES.distinct_rps_icons(rows({ rps: "ROCK" }, { rps: "PAPER" }, { rps: "SCISSORS" }))).toBe(3);

@@ -3,7 +3,7 @@ import { BOARD_FEATURES } from "@/lib/hardware/boards";
 import { SNAPLAB_CURRICULUM } from "@/lib/lessons-data/curriculum";
 
 /** Lessons that need the built-in speaker even though their level would put them on V1. */
-const NEEDS_V2_EARLY = new Set(["lesson-02", "lesson-33"]);
+const NEEDS_V2_EARLY = new Set(["lesson-02", "course-14", "course-15", "course-18"]);
 
 describe("lesson boards", () => {
   it("puts levels 1-2 on micro:bit V1 and levels 3-4 on V2, except the lessons that need sound", () => {

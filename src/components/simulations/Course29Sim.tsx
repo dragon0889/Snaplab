@@ -16,8 +16,8 @@ const TOKENS = ["CAESAR_K", "CAESAR_KH", "CAESAR_KHO", "CAESAR_KHOO", "CAESAR_KH
 
 const DEMO = demoProgram(B.b("snaplab_show_shifted_letter", { LETTER: "H" }, { SHIFT: { shadow: B.b("math_number", { NUM: KEY }) } }));
 
-/** Lesson 38: a Caesar cipher. The student encodes HELLO with key 3; each letter the micro:bit shows is collected. */
-export function Lesson38Sim({
+/** Course lesson 29: a Caesar cipher. The student encodes HELLO with key 3; each letter the micro:bit shows is collected. */
+export function Course29Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

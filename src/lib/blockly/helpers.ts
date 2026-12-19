@@ -212,7 +212,7 @@ def gamepad_pressed(key):
 
 
 def show_icon(name):
-    icons = {"HAPPY": Image.HAPPY, "SAD": Image.SAD, "CHECK": Image.YES, "CROSS": Image.NO, "ARROW_UP": Image.ARROW_N, "ROCK": Image("00000:09990:09990:09990:00000"), "PAPER": Image("99999:90009:90009:90009:99999"), "SCISSORS": Image("90009:09090:00900:09090:90009"), "SUN": Image("90909:09990:99999:09990:90909"), "MOON": Image("00990:09900:09900:09900:00990"), "LAMP": Image("99999:99999:99999:99999:99999"), "BLANK": Image("00000:00000:00000:00000:00000"), "HEART": Image("09090:99999:99999:09990:00900"), "VOLCANO_1": Image("00000:00000:00000:00900:09990"), "VOLCANO_2": Image("00000:00000:00900:09990:99999"), "VOLCANO_3": Image("00900:09090:00900:09990:99999"), "VOLCANO_4": Image("90909:09090:90909:09990:99999")}
+    icons = {"HAPPY": Image.HAPPY, "SAD": Image.SAD, "CHECK": Image.YES, "CROSS": Image.NO, "ARROW_UP": Image.ARROW_N, "ROCK": Image("00000:09990:09990:09990:00000"), "PAPER": Image("99999:90009:90009:90009:99999"), "SCISSORS": Image("90009:09090:00900:09090:90009"), "SUN": Image("90909:09990:99999:09990:90909"), "MOON": Image("00990:09900:09900:09900:00990"), "HEART_SMALL": Image("00000:09090:09990:00900:00000"), "FISH_1": Image("00000:09900:90999:09900:00000"), "FISH_2": Image("00000:00990:09999:00990:00000"), "LAMP": Image("99999:99999:99999:99999:99999"), "BLANK": Image("00000:00000:00000:00000:00000"), "HEART": Image("09090:99999:99999:09990:00900"), "VOLCANO_1": Image("00000:00000:00000:00900:09990"), "VOLCANO_2": Image("00000:00000:00900:09990:99999"), "VOLCANO_3": Image("00900:09090:00900:09990:99999"), "VOLCANO_4": Image("90909:09090:90909:09990:99999")}
     display.show(icons.get(name, Image.HAPPY))
 
 
@@ -223,6 +223,18 @@ def show_text(text):
 def show_shifted_letter(letter, shift):
     # Caesar cipher: move the letter along the alphabet and wrap around after Z
     display.show(chr((ord(letter) - 65 + int(shift)) % 26 + 65))
+`,
+  },
+
+  ml: {
+    microbit: `def ml_label_is(label):
+    # Stand-in for a CreateAI model: decide from how strongly the board moves
+    if label == "SHAKE":
+        return accelerometer.was_gesture("shake")
+    strength = abs(accelerometer.get_x()) + abs(accelerometer.get_y()) + abs(accelerometer.get_z() - 1024)
+    if label == "WAVE":
+        return 250 < strength and not accelerometer.was_gesture("shake")
+    return strength <= 250
 `,
   },
 
@@ -447,6 +459,7 @@ export const NEEDS: Record<string, string[]> = {
   snaplab_show_number: ["display"],
   snaplab_show_icon: ["display"],
   snaplab_show_text: ["display"],
+  snaplab_ml_label_is: ["ml"],
   snaplab_show_shifted_letter: ["display"],
   snaplab_read_tilt_x: ["accel"],
   snaplab_on_shake: ["accel"],
@@ -479,7 +492,7 @@ export const LOOP_TRIGGERS = new Set([
   "snaplab_read_tilt_x", "snaplab_read_compass_heading", "snaplab_read_sound_level",
   "snaplab_ai_hand_gesture_is", "snaplab_ai_speech_contains",
   "snaplab_pir_detected", "snaplab_ir_blocked", "snaplab_rocker_is", "snaplab_module_button",
-  "snaplab_module_ultrasonic_cm",
+  "snaplab_module_ultrasonic_cm", "snaplab_ml_label_is",
 ]);
 
 /** Blocks that have no working implementation on a board yet. */

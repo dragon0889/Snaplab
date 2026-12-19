@@ -57,7 +57,7 @@ export default function LicensesPage() {
       <Surface as="section" className="flex flex-col gap-3 p-6">
         <SectionLabel>Giáo trình micro:bit</SectionLabel>
         <p className="text-[15px]">
-          Các bài từ 29 đến 38 (nhóm “Giáo trình micro:bit”) được SnapLab viết lại bằng tiếng Việt, dựa trên ý tưởng của giáo án trên{" "}
+          Các bài trong nhóm “Giáo trình micro:bit” được SnapLab viết lại bằng tiếng Việt, dựa trên ý tưởng của giáo án trên{" "}
           <a className={LINK} href="https://microbit.org/teach/lessons/" target="_blank" rel="noopener noreferrer">microbit.org</a>
           {" "}của Micro:bit Educational Foundation.
         </p>

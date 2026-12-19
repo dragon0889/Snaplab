@@ -124,9 +124,9 @@ describe("the real curriculum", () => {
     expect(SNAPLAB_CURRICULUM.filter((l) => l.kit === "yahboom-superkit").map((l) => l.id)).toEqual(["superkit-pretty-car"]);
   });
 
-  it("with the flag off, students see exactly lessons 1-38 and the Super Kit lesson is not found", () => {
+  it("with the flag off, students see exactly the 28 SnapLab lessons and the 34 course lessons and the Super Kit lesson is not found", () => {
     const visible = visibleLessons(SNAPLAB_CURRICULUM, OFF);
-    expect(visible).toHaveLength(38);
+    expect(visible).toHaveLength(62);
     expect(visible.some((l) => l.id === "superkit-pretty-car")).toBe(false);
     const draft = getLessonById("superkit-pretty-car")!;
     expect(isKitVisible(draft.kit, OFF)).toBe(false);
@@ -148,7 +148,7 @@ describe("lessonTabOf (which tab a lesson is listed under)", () => {
     expect(numbers.microbit).toEqual([1, 2, 3, 18, 21, 22, 23, 24]);
     expect(numbers.superbit).toEqual([4, 5, 8, 10, 11, 12, 13, 14, 15, 19, 20]);
     expect(numbers["wom-sensor"]).toEqual([6, 7, 9, 16, 17, 25, 26, 27, 28]);
-    expect(numbers["microbit-course"]).toEqual([29, 30, 31, 32, 33, 34, 35, 36, 37, 38]);
+    expect(numbers["microbit-course"]).toEqual(Array.from({ length: 34 }, (_, i) => i + 1));
   });
 });
 

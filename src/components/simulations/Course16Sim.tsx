@@ -18,8 +18,8 @@ const PLACES = [
 
 const DEMO = demoProgram(B.b("snaplab_forever", {}, { DO: { block: B.b("snaplab_show_number", {}, { VALUE: { block: B.b("snaplab_read_temp") } }) } }));
 
-/** Lesson 36: the hottest place. The student carries the micro:bit around and asks it to remember the highest temperature. */
-export function Lesson36Sim({
+/** Course lesson 16: the hottest place. The student carries the micro:bit around and asks it to remember the highest temperature. */
+export function Course16Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

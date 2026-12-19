@@ -14,8 +14,8 @@ const LISTEN_MS = 8000;
 
 const DEMO = demoProgram(B.b("snaplab_on_button_pressed", { BTN: "A" }, { DO: { block: B.b("snaplab_show_number", {}, { VALUE: { shadow: B.b("math_number", { NUM: 1 }) } }) } }));
 
-/** Lesson 37: a PIN generator. Every press of A starts a new code; the digits the micro:bit reads out are collected here. */
-export function Lesson37Sim({
+/** Course lesson 28: a PIN generator. Every press of A starts a new code; the digits the micro:bit reads out are collected here. */
+export function Course28Sim({
   program: workspace,
   onTelemetry,
   onRunStart,

@@ -143,7 +143,7 @@ export interface LessonConfig {
    * Remove the flag once the lesson is real.
    */
   draft?: boolean;
-  level: 1 | 2 | 3 | 4;
+  level: 1 | 2 | 3 | 4 | 5;
   levelTitleVi: string;
   titleVi: string;
   subtitleVi: string;
@@ -2020,6 +2020,6 @@ export function getLessonById(id: string): LessonConfig | undefined {
 /**
  * Helper: Retrieve all lessons belonging to a specific difficulty level (1..4)
  */
-export function getLessonsByLevel(level: 1 | 2 | 3 | 4): LessonConfig[] {
+export function getLessonsByLevel(level: 1 | 2 | 3 | 4 | 5): LessonConfig[] {
   return SNAPLAB_CURRICULUM.filter((lesson) => lesson.level === level);
 }
