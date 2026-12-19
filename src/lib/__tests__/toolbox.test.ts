@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { buildToolbox, flattenToolbox } from "@/lib/blockly/blocks";
 import { SNAPLAB_CURRICULUM } from "@/lib/lessons-data/curriculum";
 
-type Category = { kind: string; name: string; contents: unknown[] };
+type Category = { kind: string; name: string; contents?: unknown[]; custom?: string };
 
 describe("toolbox categories", () => {
   it("is a category toolbox, so the flyout closes after a drag and keeps the workspace wide", () => {
@@ -10,7 +10,8 @@ describe("toolbox categories", () => {
       const toolbox = buildToolbox(lesson.defaultBlocklyBlocks, [], lesson.id) as unknown as { kind: string; contents: Category[] };
       expect(toolbox.kind, lesson.id).toBe("categoryToolbox");
       expect(toolbox.contents.length, lesson.id).toBeGreaterThan(0);
-      for (const category of toolbox.contents) expect(category.contents.length, `${lesson.id} ${category.name}`).toBeGreaterThan(0);
+      // Blockly fills a custom category (the Variables drawer) itself.
+      for (const category of toolbox.contents) if (!category.custom) expect(category.contents?.length, `${lesson.id} ${category.name}`).toBeGreaterThan(0);
     }
   });
 

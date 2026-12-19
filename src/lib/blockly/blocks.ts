@@ -100,7 +100,7 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     label: "Khi nhấn nút",
     json: {
       message0: "Khi nhấn nút %1",
-      args0: [dropdown("BTN", [["A", "A"], ["B", "B"]])],
+      args0: [dropdown("BTN", [["A", "A"], ["B", "B"], ["A+B", "AB"]])],
       message1: "thì %1",
       args1: [{ type: "input_statement", name: "DO" }],
       previousStatement: null, nextStatement: null, colour: 40,
@@ -170,7 +170,7 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
     label: "Hiện hình",
     json: {
       message0: "Hiện hình %1 trên đèn LED",
-      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"], ["✊ búa", "ROCK"], ["✋ bao", "PAPER"], ["✌ kéo", "SCISSORS"], ["☀ mặt trời", "SUN"], ["☾ mặt trăng", "MOON"], ["♥ trái tim", "HEART"], ["♡ tim nhỏ", "HEART_SMALL"], ["🐟 cá 1", "FISH_1"], ["🐟 cá 2", "FISH_2"], ["💡 đèn sáng", "LAMP"], ["▫ tắt hết", "BLANK"], ["▲ núi lửa 1", "VOLCANO_1"], ["▲ núi lửa 2", "VOLCANO_2"], ["▲ núi lửa 3", "VOLCANO_3"], ["▲ núi lửa 4", "VOLCANO_4"]])],
+      args0: [dropdown("ICON", [["☺ cười", "HAPPY"], ["☹ buồn", "SAD"], ["✓ đúng", "CHECK"], ["✕ sai", "CROSS"], ["↑ mũi tên", "ARROW_UP"], ["✊ búa", "ROCK"], ["✋ bao", "PAPER"], ["✌ kéo", "SCISSORS"], ["☀ mặt trời", "SUN"], ["☾ mặt trăng", "MOON"], ["♥ trái tim", "HEART"], ["♡ tim nhỏ", "HEART_SMALL"], ["🐟 cá 1", "FISH_1"], ["🐟 cá 2", "FISH_2"], ["💡 đèn sáng", "LAMP"], ["▫ tắt hết", "BLANK"], ["▲ núi lửa 1", "VOLCANO_1"], ["▲ núi lửa 2", "VOLCANO_2"], ["▲ núi lửa 3", "VOLCANO_3"], ["▲ núi lửa 4", "VOLCANO_4"], ["□ hình vuông", "SQUARE"], ["▫ vuông nhỏ", "SMALL_SQUARE"], ["◇ kim cương nhỏ", "SMALL_DIAMOND"], ["△ tam giác", "TRIANGLE"], ["☂ cái ô", "UMBRELLA"], ["▦ bàn cờ", "CHESSBOARD"], ["🏃 người que", "STICK_FIGURE"], ["🗡 thanh kiếm", "SWORD"]])],
       previousStatement: null, nextStatement: null, colour: 20,
     },
   },
@@ -353,6 +353,205 @@ const CUSTOM_BLOCKS: Record<string, { json: BlockJson; label: string; toolbox?: 
       output: "Boolean", colour: 330,
     },
   },
+  // ---- MakeCode-style blocks for the "Các dự án với microbit" lessons (names and shapes follow MakeCode) ----
+  snaplab_on_start: {
+    label: "Khi bắt đầu",
+    json: {
+      message0: "khi bắt đầu",
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 200,
+    },
+  },
+  snaplab_on_pin_pressed: {
+    label: "Khi chân được chạm",
+    json: {
+      message0: "khi chân %1 được chạm",
+      args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]])],
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 290,
+    },
+  },
+  snaplab_on_gesture: {
+    label: "Khi có cử chỉ",
+    json: {
+      message0: "khi %1",
+      args0: [dropdown("GESTURE", [["lắc", "SHAKE"], ["logo hướng lên", "LOGO_UP"], ["logo hướng xuống", "LOGO_DOWN"], ["nghiêng trái", "TILT_LEFT"], ["nghiêng phải", "TILT_RIGHT"], ["màn hình hướng lên", "SCREEN_UP"], ["màn hình úp xuống", "SCREEN_DOWN"]])],
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 290,
+    },
+  },
+  snaplab_on_logo_pressed: {
+    label: "Khi chạm logo",
+    json: {
+      message0: "khi chạm logo",
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 290,
+    },
+  },
+  snaplab_on_radio_number: {
+    label: "Khi radio nhận được số",
+    json: {
+      message0: "khi radio nhận được số",
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 330,
+    },
+  },
+  snaplab_on_radio_string: {
+    label: "Khi radio nhận được chuỗi",
+    json: {
+      message0: "khi radio nhận được chuỗi",
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 330,
+    },
+  },
+  snaplab_on_ml_start: {
+    label: "Khi AI nhận ra",
+    json: {
+      message0: "khi AI nhận ra %1",
+      args0: [dropdown("ACTION", [["đứng yên", "STILL"], ["ném bóng", "TOSS"], ["đá bóng", "KICK"]])],
+      message1: "%1",
+      args1: [{ type: "input_statement", name: "DO" }],
+      colour: 330,
+    },
+  },
+  snaplab_light_level: {
+    label: "Mức ánh sáng",
+    json: { message0: "mức ánh sáng", output: "Number", colour: 290 },
+  },
+  snaplab_analog_read_pin: {
+    label: "Đọc analog chân",
+    json: { message0: "đọc analog chân %1", args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]])], output: "Number", colour: 0 },
+  },
+  snaplab_pin_is_pressed: {
+    label: "Chân đang được chạm",
+    json: { message0: "chân %1 đang được chạm", args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]])], output: "Boolean", colour: 290 },
+  },
+  snaplab_logo_is_pressed: {
+    label: "Logo đang được chạm",
+    json: { message0: "logo đang được chạm", output: "Boolean", colour: 290 },
+  },
+  snaplab_button_is_pressed: {
+    label: "Nút đang được nhấn",
+    json: { message0: "nút %1 đang được nhấn", args0: [dropdown("BTN", [["A", "A"], ["B", "B"], ["A+B", "AB"]])], output: "Boolean", colour: 290 },
+  },
+  snaplab_running_time: {
+    label: "Thời gian chạy (ms)",
+    json: { message0: "thời gian chạy (ms)", output: "Number", colour: 290 },
+  },
+  snaplab_servo_write_pin: {
+    label: "Servo ghi chân",
+    json: {
+      message0: "servo ghi chân %1 góc %2",
+      args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]]), { type: "input_value", name: "ANGLE", check: "Number" }],
+      inputsInline: true, previousStatement: null, nextStatement: null, colour: 0,
+    },
+    toolbox: { inputs: { ANGLE: numShadow(180) } },
+  },
+  snaplab_servo_run_pin: {
+    label: "Servo 360° chạy",
+    json: {
+      message0: "servo 360° chân %1 chạy tốc độ %2 %%",
+      args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]]), { type: "input_value", name: "SPEED", check: "Number" }],
+      inputsInline: true, previousStatement: null, nextStatement: null, colour: 0,
+    },
+    toolbox: { inputs: { SPEED: numShadow(100) } },
+  },
+  snaplab_servo_stop_pin: {
+    label: "Dừng servo 360°",
+    json: { message0: "dừng servo 360° chân %1", args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]])], previousStatement: null, nextStatement: null, colour: 0 },
+  },
+  snaplab_digital_write_pin: {
+    label: "Ghi digital chân",
+    json: {
+      message0: "ghi digital chân %1 thành %2",
+      args0: [dropdown("PIN", [["P0", "P0"], ["P1", "P1"], ["P2", "P2"]]), { type: "input_value", name: "VALUE", check: "Number" }],
+      inputsInline: true, previousStatement: null, nextStatement: null, colour: 0,
+    },
+    toolbox: { inputs: { VALUE: numShadow(1) } },
+  },
+  snaplab_show_leds: {
+    label: "Hiện đèn LED",
+    json: {
+      message0: "hiện đèn LED",
+      message1: "%1 %2 %3 %4 %5",
+      args1: [{ type: "field_checkbox", name: "L0", checked: false }, { type: "field_checkbox", name: "L1", checked: false }, { type: "field_checkbox", name: "L2", checked: false }, { type: "field_checkbox", name: "L3", checked: false }, { type: "field_checkbox", name: "L4", checked: false }],
+      message2: "%1 %2 %3 %4 %5",
+      args2: [{ type: "field_checkbox", name: "L5", checked: false }, { type: "field_checkbox", name: "L6", checked: false }, { type: "field_checkbox", name: "L7", checked: false }, { type: "field_checkbox", name: "L8", checked: false }, { type: "field_checkbox", name: "L9", checked: false }],
+      message3: "%1 %2 %3 %4 %5",
+      args3: [{ type: "field_checkbox", name: "L10", checked: false }, { type: "field_checkbox", name: "L11", checked: false }, { type: "field_checkbox", name: "L12", checked: false }, { type: "field_checkbox", name: "L13", checked: false }, { type: "field_checkbox", name: "L14", checked: false }],
+      message4: "%1 %2 %3 %4 %5",
+      args4: [{ type: "field_checkbox", name: "L15", checked: false }, { type: "field_checkbox", name: "L16", checked: false }, { type: "field_checkbox", name: "L17", checked: false }, { type: "field_checkbox", name: "L18", checked: false }, { type: "field_checkbox", name: "L19", checked: false }],
+      message5: "%1 %2 %3 %4 %5",
+      args5: [{ type: "field_checkbox", name: "L20", checked: false }, { type: "field_checkbox", name: "L21", checked: false }, { type: "field_checkbox", name: "L22", checked: false }, { type: "field_checkbox", name: "L23", checked: false }, { type: "field_checkbox", name: "L24", checked: false }],
+      previousStatement: null, nextStatement: null, colour: 230,
+    },
+  },
+  snaplab_plot: {
+    label: "Bật đèn",
+    json: {
+      message0: "bật đèn x %1 y %2",
+      args0: [{ type: "input_value", name: "X", check: "Number" }, { type: "input_value", name: "Y", check: "Number" }],
+      inputsInline: true, previousStatement: null, nextStatement: null, colour: 260,
+    },
+    toolbox: { inputs: { X: numShadow(0), Y: numShadow(0) } },
+  },
+  snaplab_unplot: {
+    label: "Tắt đèn",
+    json: {
+      message0: "tắt đèn x %1 y %2",
+      args0: [{ type: "input_value", name: "X", check: "Number" }, { type: "input_value", name: "Y", check: "Number" }],
+      inputsInline: true, previousStatement: null, nextStatement: null, colour: 260,
+    },
+    toolbox: { inputs: { X: numShadow(0), Y: numShadow(0) } },
+  },
+  snaplab_plot_bar_graph: {
+    label: "Vẽ biểu đồ cột",
+    json: {
+      message0: "vẽ biểu đồ cột %1 tối đa %2",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }, { type: "input_value", name: "HIGH", check: "Number" }],
+      inputsInline: true, previousStatement: null, nextStatement: null, colour: 260,
+    },
+    toolbox: { inputs: { VALUE: numShadow(0), HIGH: numShadow(1023) } },
+  },
+  snaplab_clear_screen: {
+    label: "Xóa màn hình",
+    json: { message0: "xóa màn hình", previousStatement: null, nextStatement: null, colour: 230 },
+  },
+  snaplab_radio_set_group: {
+    label: "Radio đặt nhóm",
+    json: {
+      message0: "radio đặt nhóm %1",
+      args0: [{ type: "field_number", name: "GROUP", value: 1, min: 0, max: 255, precision: 1 }],
+      previousStatement: null, nextStatement: null, colour: 330,
+    },
+  },
+  snaplab_radio_send_number: {
+    label: "Radio gửi số",
+    json: {
+      message0: "radio gửi số %1",
+      args0: [{ type: "input_value", name: "VALUE", check: "Number" }],
+      previousStatement: null, nextStatement: null, colour: 330,
+    },
+    toolbox: { inputs: { VALUE: numShadow(0) } },
+  },
+  snaplab_radio_send_string: {
+    label: "Radio gửi chuỗi",
+    json: {
+      message0: "radio gửi chuỗi %1",
+      args0: [{ type: "field_input", name: "TEXT", text: "ném bóng" }],
+      previousStatement: null, nextStatement: null, colour: 330,
+    },
+  },
+  snaplab_radio_received_number: {
+    label: "Số nhận được",
+    json: { message0: "số nhận được", output: "Number", colour: 330 },
+  },
 };
 
 /** Built-in Blockly blocks the curriculum references, with friendly toolbox defaults. */
@@ -371,6 +570,7 @@ const BUILTIN_TOOLBOX: Record<string, { label: string; extra?: Record<string, un
   logic_operation: { label: "Và / Hoặc" },
   math_arithmetic: { label: "Phép tính", extra: { inputs: { A: numShadow(1), B: numShadow(1) } } },
   procedures_defnoreturn: { label: "Định nghĩa hàm" },
+  math_modulo: { label: "Số dư", extra: { inputs: { DIVIDEND: numShadow(7), DIVISOR: numShadow(2) } } },
 };
 
 /**
@@ -380,6 +580,8 @@ const BUILTIN_TOOLBOX: Record<string, { label: string; extra?: Record<string, un
 const LESSON_BLOCK_PRESETS: Record<string, Record<string, Record<string, unknown>>> = {
   "lesson-20": { controls_if: { extraState: { elseIfCount: 1, hasElse: true } } },
   "lesson-25": { controls_if: { extraState: { hasElse: true } } },
+  // States of matter: "if colder than 0 … else if colder than 100 … else …".
+  "project-08": { controls_if: { extraState: { elseIfCount: 1, hasElse: true } } },
 };
 
 export const BLOCK_LABELS: Record<string, string> = {
@@ -387,6 +589,8 @@ export const BLOCK_LABELS: Record<string, string> = {
   ...Object.fromEntries(Object.entries(BUILTIN_TOOLBOX).map(([k, v]) => [k, v.label])),
   math_number: "Số",
   variables_get: "Biến đếm",
+  variables_set: "Đặt biến",
+  math_change: "Đổi biến",
   math_arithmetic: "Phép tính",
 };
 
@@ -412,7 +616,12 @@ const CATEGORIES = [
   { id: "action", name: "Hành động", colour: "#ff8c1a" },
   { id: "math", name: "Số", colour: "#6c63d9" },
   { id: "functions", name: "Hàm", colour: "#e0467c" },
+  { id: "pins", name: "Chân cắm", colour: "#c0392b" },
+  { id: "radio", name: "Radio", colour: "#e3008c" },
 ] as const;
+
+/** Lessons that list "variables_set" get MakeCode's Variables drawer: "make a variable", set, change and get. */
+const VARIABLE_BLOCKS = ["variables_set", "math_change", "variables_get"];
 
 type CategoryId = (typeof CATEGORIES)[number]["id"];
 
@@ -436,6 +645,15 @@ const CATEGORY_OF: Record<string, CategoryId> = {
   snaplab_set_dc_motor_speed: "action", snaplab_drive_motors: "action", snaplab_display_dashboard_value: "action",
   snaplab_map_value: "math", math_number: "math", math_arithmetic: "math", variables_get: "math",
   procedures_defnoreturn: "functions", procedures_callnoreturn: "functions",
+  snaplab_on_start: "control", math_modulo: "math",
+  snaplab_on_pin_pressed: "sensing", snaplab_on_gesture: "sensing", snaplab_on_logo_pressed: "sensing", snaplab_on_ml_start: "sensing",
+  snaplab_light_level: "sensing", snaplab_pin_is_pressed: "sensing", snaplab_logo_is_pressed: "sensing",
+  snaplab_button_is_pressed: "sensing", snaplab_running_time: "sensing",
+  snaplab_show_leds: "action", snaplab_plot: "action", snaplab_unplot: "action", snaplab_plot_bar_graph: "action", snaplab_clear_screen: "action",
+  snaplab_servo_write_pin: "pins", snaplab_servo_run_pin: "pins", snaplab_servo_stop_pin: "pins",
+  snaplab_digital_write_pin: "pins", snaplab_analog_read_pin: "pins",
+  snaplab_radio_set_group: "radio", snaplab_radio_send_number: "radio", snaplab_radio_send_string: "radio",
+  snaplab_on_radio_number: "radio", snaplab_on_radio_string: "radio", snaplab_radio_received_number: "radio",
 };
 
 /** Builds the toolbox from a lesson's `defaultBlocklyBlocks`. Unknown ids are skipped; empty categories are left out. */
@@ -468,13 +686,18 @@ export function buildToolbox(
     colour: category.colour,
     contents: items.filter((item) => CATEGORY_OF[String(item.type)] === category.id),
   })).filter((category) => category.contents.length > 0);
+  if (blockTypes.includes("variables_set")) {
+    // Blockly fills this drawer itself, with a "Tạo biến..." button and the blocks for each variable.
+    (contents as Record<string, unknown>[]).push({ kind: "category", name: "Biến", colour: "#dc143c", custom: "VARIABLE" });
+  }
   return { kind: "categoryToolbox", contents } as unknown as Blockly.utils.toolbox.ToolboxDefinition;
 }
 
 /** Every block of a toolbox in one list, whichever category it sits in (for tests and checks). */
 export function flattenToolbox(toolbox: Blockly.utils.toolbox.ToolboxDefinition): Record<string, unknown>[] {
-  const { contents } = toolbox as unknown as { contents: { contents: Record<string, unknown>[] }[] };
-  return contents.flatMap((category) => category.contents);
+  const { contents } = toolbox as unknown as { contents: { contents?: Record<string, unknown>[]; custom?: string }[] };
+  return contents.flatMap((category) =>
+    category.custom === "VARIABLE" ? VARIABLE_BLOCKS.map((type) => ({ kind: "block", type })) : (category.contents ?? []));
 }
 
 export function isCustomBlock(type: string) {

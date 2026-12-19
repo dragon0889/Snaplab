@@ -3,8 +3,11 @@
 import { motion } from "motion/react";
 import { Cable, CheckCircle2 } from "lucide-react";
 import {
+  EDGE_PORT_REFERENCE,
   SNAPLAB_PORT_REFERENCE,
   WOM_PORT_REFERENCE,
+  type EdgePortType,
+  type HardwareComponentType,
   type HardwarePortType,
   type PortMapping,
   type WomPortType,
@@ -13,7 +16,7 @@ import { BOARD_LABEL, type MicrobitBoard } from "@/lib/hardware/boards";
 import { isWireFree } from "@/lib/lesson-steps";
 
 
-type Socket = { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC">; x: number; y: number; short: string };
+type Socket = { port: Exclude<HardwarePortType, "ONBOARD" | "WEBCAM" | "MIC" | EdgePortType>; x: number; y: number; short: string };
 
 /** The sockets the lessons use on the Yahboom Super:bit board, named as printed on it. */
 const SOCKETS: Socket[] = [
@@ -43,6 +46,7 @@ const CABLE_COLOR: Record<PortMapping["cableType"], string> = {
   "Motor-2Pin": "#ff6b6b",
   "Built-in": "#2fd6a0",
   "Browser-Media": "#ff8fd0",
+  "Croc-Clip": "#ff8c1a",
 };
 
 const CABLE_LABEL: Record<PortMapping["cableType"], string> = {
@@ -51,6 +55,7 @@ const CABLE_LABEL: Record<PortMapping["cableType"], string> = {
   "Motor-2Pin": "Dây động cơ 2 chân",
   "Built-in": "Có sẵn trên mạch",
   "Browser-Media": "Dùng thiết bị của trình duyệt",
+  "Croc-Clip": "Dây kẹp cá sấu",
 };
 
 const HEART = ["01010", "11111", "11111", "01110", "00100"];
@@ -112,8 +117,124 @@ function WireFreeCard({ ports, board }: { ports: PortMapping[]; board: MicrobitB
   );
 }
 
+/** The five big rings on the micro:bit's edge, left to right as printed on the board. */
+const EDGE_RINGS = [
+  { id: "P0", x: 78 },
+  { id: "P1", x: 139 },
+  { id: "P2", x: 200 },
+  { id: "3V", x: 261 },
+  { id: "GND", x: 322 },
+] as const;
+type Ring = (typeof EDGE_RINGS)[number]["id"];
+
+/** Crocodile clip colours, the way the MakeCode project pictures use them: red for 3V, black for GND. */
+const CLIP_COLOR: Record<Ring, string> = { P0: "#ffc83d", P1: "#ff8c1a", P2: "#2fd6a0", "3V": "#ff5a5f", GND: "#1d2b4f" };
+
+/** The power rings a clipped-on part needs next to its signal pin. */
+const POWER_OF: Partial<Record<HardwareComponentType, Ring[]>> = {
+  servo_sg90: ["3V", "GND"],
+  servo_360: ["3V", "GND"],
+  led_red: ["GND"],
+  foil_touch: ["GND"],
+  nail_probe: ["3V"],
+};
+
+const PART_SHORT: Partial<Record<HardwareComponentType, string>> = {
+  servo_sg90: "Servo",
+  servo_360: "Servo 360°",
+  led_red: "Đèn LED",
+  foil_touch: "Giấy bạc",
+  nail_probe: "Đinh",
+};
+
+/** MakeCode-style projects: parts clipped straight onto the rings of the micro:bit with crocodile clips. */
+function EdgeClipDiagram({ ports, board }: { ports: PortMapping[]; board: MicrobitBoard }) {
+  const clipped = ports.filter((p): p is PortMapping & { port: EdgePortType } => p.port in EDGE_PORT_REFERENCE);
+  const partOn = new Map<Ring, string>();
+  const used = new Set<Ring>();
+  for (const p of clipped) {
+    const ring = EDGE_PORT_REFERENCE[p.port].short as Ring;
+    used.add(ring);
+    partOn.set(ring, PART_SHORT[p.component] ?? p.component);
+    for (const power of POWER_OF[p.component] ?? []) used.add(power);
+  }
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center justify-between gap-2">
+        <p className="flex items-center gap-2 font-extrabold">
+          <Cable className="h-5 w-5 text-sky" aria-hidden /> Kẹp dây vào các vòng của micro:bit
+        </p>
+        <span className="rounded-full bg-ink/5 px-3 py-1 text-sm font-bold">{BOARD_LABEL[board]}</span>
+      </div>
+
+      <svg
+        viewBox="0 0 400 330"
+        className="w-full rounded-2xl bg-sky/10"
+        role="img"
+        aria-label={`Mạch micro:bit với dây kẹp cá sấu ở các vòng ${[...used].join(", ")}`}
+      >
+        <rect x="30" y="12" width="340" height="236" rx="22" fill="#1d2b4f" />
+        {Array.from({ length: 25 }, (_, i) => (
+          <circle key={i} cx={164 + (i % 5) * 18} cy={44 + Math.floor(i / 5) * 18} r="5" fill="#3a4a77" />
+        ))}
+        {(["A", "B"] as const).map((name) => (
+          <g key={name}>
+            <circle cx={name === "A" ? 92 : 308} cy="80" r="15" fill="#e6ecf5" />
+            <text x={name === "A" ? 92 : 308} y="86" textAnchor="middle" fontSize="15" fontWeight="800" fill="#1d2b4f">{name}</text>
+          </g>
+        ))}
+        {EDGE_RINGS.map((ring) => {
+          const on = used.has(ring.id);
+          const color = CLIP_COLOR[ring.id];
+          return (
+            <g key={ring.id}>
+              <circle cx={ring.x} cy="200" r="24" fill="#ffc83d" stroke={on ? color : "#d9a416"} strokeWidth={on ? 5 : 2} />
+              <circle cx={ring.x} cy="200" r="10" fill="#e6f4ff" />
+              <text x={ring.x} y="166" textAnchor="middle" fontSize="13" fontWeight="800" fill="#fffaf0">{ring.id}</text>
+              {on && (
+                <>
+                  <motion.path
+                    d={`M${ring.x} 214 C${ring.x} 250, ${ring.x} 262, ${ring.x} 288`}
+                    stroke={color}
+                    strokeWidth="7"
+                    strokeLinecap="round"
+                    fill="none"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.8 }}
+                  />
+                  <rect x={ring.x - 9} y="206" width="18" height="22" rx="5" fill={color} stroke="#fffaf0" strokeWidth="2" />
+                  <text x={ring.x} y="310" textAnchor="middle" fontSize="12" fontWeight="800" fill="#1d2b4f">
+                    {partOn.get(ring.id) ?? (ring.id === "3V" ? "Nguồn +" : "Nối đất")}
+                  </text>
+                </>
+              )}
+            </g>
+          );
+        })}
+      </svg>
+
+      <ul className="flex flex-col gap-2">
+        {ports.map((p, i) => (
+          <li key={`${p.port}-${p.component}-${i}`} className="flex items-start gap-3 rounded-2xl border-2 p-3" style={{ borderColor: CABLE_COLOR[p.cableType] }}>
+            <span className="mt-1 h-4 w-4 shrink-0 rounded-full" style={{ background: CABLE_COLOR[p.cableType] }} aria-hidden />
+            <div className="min-w-0 text-sm">
+              <p className="font-extrabold">
+                {p.port === "ONBOARD" ? "Trên mạch" : p.port in EDGE_PORT_REFERENCE ? `Vòng ${EDGE_PORT_REFERENCE[p.port as EdgePortType].short}` : p.port}: {p.labelVi}
+              </p>
+              <p className="text-ink/70">{CABLE_LABEL[p.cableType]}</p>
+              <p className="font-mono text-xs text-ink/70">{p.pinInfo.microbit}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export function PortDiagram({ ports, board }: { ports: PortMapping[]; board: MicrobitBoard }) {
   if (isWireFree({ hardwarePorts: ports })) return <WireFreeCard ports={ports} board={board} />;
+  if (ports.some((p) => p.port in EDGE_PORT_REFERENCE)) return <EdgeClipDiagram ports={ports} board={board} />;
   const isWom = ports.some((p) => p.port in WOM_PORT_REFERENCE);
   const reference: Record<string, { voltage: string }> = isWom ? WOM_PORT_REFERENCE : SNAPLAB_PORT_REFERENCE;
   const sockets = isWom ? womSockets(new Set(ports.map((p) => p.port))) : SOCKETS;

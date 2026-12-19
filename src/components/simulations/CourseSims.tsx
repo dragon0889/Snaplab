@@ -21,6 +21,19 @@ const onButton = (btn: string, ...nodes: BlockNode[]) => b("snaplab_on_button_pr
 
 const nums = (s: JudgeState) => s.displayLog.filter((e) => e.kind === "number").map((e) => Number(e.value));
 const icons = (s: JudgeState) => s.displayLog.filter((e) => e.kind === "icon").map((e) => String(e.value));
+/** The longest word the program spelled: letters that followed each other without a pause (the board shows one letter at a time). */
+const longestWord = (s: JudgeState) => {
+  let best = 0;
+  let run = 0;
+  let lastT = -Infinity;
+  for (const e of s.displayLog) {
+    if (e.kind !== 'text') { run = 0; continue; }
+    run = e.t - lastT <= 700 ? run + 1 : 1;
+    lastT = e.t;
+    best = Math.max(best, run);
+  }
+  return best;
+};
 const shown = (s: JudgeState) => (s.display.kind === "number" ? Number(s.display.value) : null);
 const isIcon = (s: JudgeState, name: string) => s.display.kind === "icon" && s.display.value === name;
 const tokenAt = (tokens: string[], progress: number): Record<string, string> => (progress > 0 ? { event: tokens[progress - 1] } : {});
@@ -30,8 +43,8 @@ const st = (s: JudgeState, key: string, fallback = 0) => (typeof s.store[key] ==
 
 const SPEC_01: CourseSpec = {
   demo: demoProgram(b("snaplab_show_text", { TEXT: "SNAP" })),
-  note: "Bấm “Chạy chương trình của con” để xem tên hiện lên.",
-  judge: (s) => ({ name_text_len: Math.max(0, ...s.displayLog.filter((e) => e.kind === "text").map((e) => String(e.value).length)) }),
+  note: "Bấm “Chạy chương trình của con”: màn hình sẽ hiện từng chữ cái của tên, mỗi chữ một nhịp.",
+  judge: (s) => ({ name_text_len: longestWord(s) }),
 };
 
 const SPEC_02: CourseSpec = {
@@ -268,7 +281,7 @@ const SPEC_26: CourseSpec = {
   note: "Sau khi chạy, mở “Xem code MicroPython” ở bước Lập trình, rồi chọn dòng lệnh làm chữ hiện lên màn hình.",
   tint: "bg-grape/10",
   judge: (s) => {
-    const len = Math.max(0, ...s.displayLog.filter((e) => e.kind === "text").map((e) => String(e.value).length));
+    const len = longestWord(s);
     return { text_len: len, quiz: s.choice, python_badge_ok: len >= 3 && s.choice === 0 ? 1 : 0 };
   },
 };

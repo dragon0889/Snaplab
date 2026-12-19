@@ -144,6 +144,8 @@ set_motor("MOTOR-B", 0)
 
   button: {
     microbit: `def button_pressed(name):
+    if name == "AB":
+        return button_a.is_pressed() and button_b.is_pressed()
     return button_a.is_pressed() if name == "A" else button_b.is_pressed()
 `,
   },
@@ -235,6 +237,17 @@ def show_shifted_letter(letter, shift):
     if label == "WAVE":
         return 250 < strength and not accelerometer.was_gesture("shake")
     return strength <= 250
+
+
+def ml_label():
+    # Stand-in for a CreateAI sports model: a strong up-down swing is a toss, a strong forward kick is a kick.
+    # On a real board, train the model on createai.microbit.org and open it in MakeCode.
+    x, y, z = accelerometer.get_x(), accelerometer.get_y(), accelerometer.get_z()
+    if abs(y) > 1500:
+        return "TOSS"
+    if abs(x) + abs(z) > 2500:
+        return "KICK"
+    return "STILL"
 `,
   },
 
@@ -430,11 +443,158 @@ def best_angle():
 `,
   },
 
+  // --- MakeCode-style pins: a servo or LED clipped straight onto P0, P1 or P2 with crocodile clips ---
+  pinservo: {
+    microbit: `def servo_write(pin, angle):
+    # Like MakeCode's "servo write pin": 0-180 degrees is a 0.5-2.5 ms pulse every 20 ms
+    angle = max(0, min(180, angle))
+    pin.set_analog_period(20)
+    pin.write_analog(round((500 + angle * 2000 / 180) * 1023 / 20000))
+
+
+def servo_run(pin, speed):
+    # A 360-degree servo: 90 degrees stands still, further away turns faster (MakeCode's servos.run)
+    servo_write(pin, 90 + max(-100, min(100, speed)) * 0.9)
+
+
+def servo_stop(pin):
+    pin.write_digital(0)
+`,
+  },
+
+  bargraph: {
+    microbit: `def plot_bar_graph(value, high):
+    # MakeCode's "plot bar graph": 15 steps from the bottom row up, from the middle out
+    high = high if high > 0 else 1023
+    v = abs(value) * 15 / high
+    k = 0
+    for y in range(4, -1, -1):
+        for x in range(3):
+            level = 9 if k <= v else 0
+            display.set_pixel(2 - x, y, level)
+            display.set_pixel(2 + x, y, level)
+            k += 1
+`,
+  },
+
+  radio: {
+    microbit: `import radio
+
+radio.on()
+
+
+def radio_send_number(n):
+    radio.send("n:" + str(n))
+
+
+def radio_send_string(s):
+    radio.send("s:" + s)
+`,
+  },
+
   mapping: {
     microbit: `def map_value(x, in_min, in_max, out_min, out_max):
     if in_max == in_min:
         return out_min
     return (x - in_min) * (out_max - out_min) / (in_max - in_min) + out_min
+`,
+  },
+
+  // The MakeCode way of running: "on start", every forever loop in turn, and event handlers checked during every
+  // pause (wait_ms is replaced so a long pause does not miss a button or a radio message). Handlers do not nest.
+  events: {
+    microbit: `_handlers = []
+_keys = set()
+_forevers = []
+_busy = False
+_touch = {}
+_bstate = [False, False]
+_combo = False
+_rx_number = 0
+_rx_string = ""
+_ml_last = "STILL"
+
+
+def _on(key, handler):
+    _handlers.append((key, handler))
+    _keys.add(key)
+
+
+def _events():
+    global _combo, _rx_number, _rx_string, _ml_last
+    found = set()
+    if any(k.startswith("btn:") for k in _keys):
+        # Like MakeCode, a button counts when it is let go; A+B counts once both are let go
+        a, b = button_a.is_pressed(), button_b.is_pressed()
+        if a and b:
+            _combo = True
+        for i, now in ((0, a), (1, b)):
+            if _bstate[i] and not now and not _combo:
+                found.add("btn:" + "AB"[i])
+            _bstate[i] = now
+        if _combo and not a and not b:
+            _combo = False
+            found.add("btn:AB")
+    if any(k.startswith("gesture:") for k in _keys):
+        for g in accelerometer.get_gestures():
+            found.add("gesture:" + g)
+    for name, pin in (("P0", pin0), ("P1", pin1), ("P2", pin2)):
+        if "pin:" + name in _keys:
+            now = pin.is_touched()
+            if now and not _touch.get(name):
+                found.add("pin:" + name)
+            _touch[name] = now
+    if "logo" in _keys:
+        now = pin_logo.is_touched()
+        if now and not _touch.get("LOGO"):
+            found.add("logo")
+        _touch["LOGO"] = now
+    if "radio:n" in _keys or "radio:s" in _keys:
+        msg = radio.receive()
+        if msg and msg.startswith("n:"):
+            v = float(msg[2:])
+            _rx_number = int(v) if v == int(v) else v
+            found.add("radio:n")
+        elif msg and msg.startswith("s:"):
+            _rx_string = msg[2:]
+            found.add("radio:s")
+    if any(k.startswith("ml:") for k in _keys):
+        label = ml_label()
+        if label != _ml_last:
+            _ml_last = label
+            found.add("ml:" + label)
+    return found
+
+
+def _poll():
+    global _busy
+    if _busy:
+        return
+    _busy = True
+    try:
+        found = _events()
+        for key, handler in _handlers:
+            if key in found:
+                handler()
+    finally:
+        _busy = False
+
+
+def wait_ms(ms):
+    end = utime.ticks_add(utime.ticks_ms(), int(ms))
+    while True:
+        _poll()
+        left = utime.ticks_diff(end, utime.ticks_ms())
+        if left <= 0:
+            break
+        sleep(min(10, left))
+
+
+def _run_forever():
+    while True:
+        for loop in _forevers:
+            loop()
+        wait_ms(20)
 `,
   },
 };
@@ -483,6 +643,21 @@ export const NEEDS: Record<string, string[]> = {
   snaplab_memory_get: ["memory"],
   snaplab_keep_brightest: ["brightest"],
   snaplab_best_angle: ["brightest"],
+  snaplab_servo_write_pin: ["pinservo"],
+  snaplab_servo_run_pin: ["pinservo"],
+  snaplab_servo_stop_pin: ["pinservo"],
+  snaplab_plot_bar_graph: ["bargraph"],
+  snaplab_radio_set_group: ["radio"],
+  snaplab_radio_send_number: ["radio"],
+  snaplab_radio_send_string: ["radio"],
+  snaplab_on_radio_number: ["radio", "events"],
+  snaplab_on_radio_string: ["radio", "events"],
+  snaplab_radio_received_number: ["radio", "events"],
+  snaplab_on_ml_start: ["ml", "events"],
+  snaplab_on_pin_pressed: ["events"],
+  snaplab_on_gesture: ["events"],
+  snaplab_on_logo_pressed: ["events"],
+  snaplab_on_start: ["events"],
 };
 
 /** Blocks that only make sense inside a repeating program. */
@@ -498,7 +673,7 @@ export const LOOP_TRIGGERS = new Set([
 /** Blocks that have no working implementation on a board yet. */
 export const UNSUPPORTED: Record<Board, Set<string>> = {
   // The microphone and the touch logo only exist on the V2 board.
-  v1: new Set(["snaplab_read_sound_level", "snaplab_on_logo_touched"]),
+  v1: new Set(["snaplab_read_sound_level", "snaplab_on_logo_touched", "snaplab_on_logo_pressed", "snaplab_logo_is_pressed"]),
   v2: new Set<string>(),
 };
 

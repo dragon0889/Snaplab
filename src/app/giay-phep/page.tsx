@@ -55,9 +55,9 @@ export default function LicensesPage() {
       </Surface>
 
       <Surface as="section" className="flex flex-col gap-3 p-6">
-        <SectionLabel>Giáo trình micro:bit</SectionLabel>
+        <SectionLabel>Hướng dẫn cơ bản</SectionLabel>
         <p className="text-[15px]">
-          Các bài trong nhóm “Giáo trình micro:bit” được SnapLab viết lại bằng tiếng Việt, dựa trên ý tưởng của giáo án trên{" "}
+          Các bài trong nhóm “Hướng dẫn cơ bản” được SnapLab viết lại bằng tiếng Việt, dựa trên ý tưởng của giáo án trên{" "}
           <a className={LINK} href="https://microbit.org/teach/lessons/" target="_blank" rel="noopener noreferrer">microbit.org</a>
           {" "}của Micro:bit Educational Foundation.
         </p>
@@ -71,12 +71,54 @@ export default function LicensesPage() {
       </Surface>
 
       <Surface as="section" className="flex flex-col gap-3 p-6">
+        <SectionLabel>Các dự án với microbit</SectionLabel>
+        <p className="text-[15px]">
+          Phần lớn các dự án được SnapLab viết lại bằng tiếng Việt từ mục Projects, Science và CreateAI của{" "}
+          <a className={LINK} href="https://makecode.microbit.org/projects" target="_blank" rel="noopener noreferrer">
+            Microsoft MakeCode cho micro:bit
+          </a>
+          : sâu đo, robot hộp sữa, kỳ lân robot, quái vật uống sữa, thanh chắn tàu hỏa, cổng bấm giờ, máy đo độ ẩm đất, máy
+          tưới cây, ba thể của nước và huấn luyện viên thể thao AI. Tài liệu gốc nằm trong kho{" "}
+          <a className={LINK} href="https://github.com/microsoft/pxt-microbit" target="_blank" rel="noopener noreferrer">
+            microsoft/pxt-microbit
+          </a>
+          , cấp phép theo The MIT License, Copyright (c) Microsoft Corporation.
+        </p>
+        <p className="text-[15px]">
+          Dự án “Robot cù lét Ticklebot” dựa trên{" "}
+          <a className={LINK} href="https://www.jasmineflorentine.com/ticklebot" target="_blank" rel="noopener noreferrer">
+            Ticklebot
+          </a>{" "}
+          của Jasmine Florentine, cấp phép theo{" "}
+          <a className={LINK} href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">
+            Creative Commons Attribution-NonCommercial-ShareAlike 4.0
+          </a>
+          . Bài này chỉ dùng cho mục đích phi thương mại và được chia sẻ lại theo cùng giấy phép.
+        </p>
+        <p className="text-[15px]">
+          Dự án “Bạch tuộc Octobot nhảy múa” dựa trên hướng dẫn{" "}
+          <a className={LINK} href="https://learn.browndoggadgets.com/Guide/Octobot/306" target="_blank" rel="noopener noreferrer">
+            Octobot
+          </a>{" "}
+          của Jasmine Florentine trên trang học liệu của Brown Dog Gadgets.
+        </p>
+        <p className="text-[15px] text-ink-soft">
+          Thay đổi của SnapLab: viết lại nội dung, đổi cách nối dây cho phù hợp, thêm mô phỏng tương tác, điều kiện hoàn
+          thành và gợi ý riêng. Ở bài huấn luyện viên AI, mô phỏng thay mô hình CreateAI bằng các nút chọn động tác.
+        </p>
+      </Surface>
+
+      <Surface as="section" className="flex flex-col gap-3 p-6">
         <SectionLabel>Nhãn hiệu</SectionLabel>
         <p className="text-[15px]">
           LEGO® là nhãn hiệu của LEGO Group. SnapLab là dự án độc lập, không liên kết với, không được tài trợ hay xác nhận
           bởi LEGO Group.
         </p>
         <p className="text-[15px]">LDraw™ là nhãn hiệu thuộc quyền sở hữu và được cấp phép bởi Estate of James Jessiman.</p>
+        <p className="text-[15px]">
+          Microsoft MakeCode là nhãn hiệu của Microsoft Corporation. micro:bit là nhãn hiệu của Micro:bit Educational
+          Foundation. Crazy Circuits là nhãn hiệu của Brown Dog Gadgets. SnapLab không liên kết với các tổ chức này.
+        </p>
       </Surface>
     </main>
   );

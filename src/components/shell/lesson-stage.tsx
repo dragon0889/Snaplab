@@ -45,6 +45,7 @@ import { Course28Sim } from "@/components/simulations/Course28Sim";
 import { Course29Sim } from "@/components/simulations/Course29Sim";
 import { Course01Sim, Course02Sim, Course03Sim, Course07Sim, Course08Sim, Course09Sim, Course13Sim, Course15Sim, Course17Sim, Course18Sim, Course19Sim, Course20Sim, Course21Sim, Course23Sim, Course25Sim, Course26Sim, Course27Sim, Course30Sim, Course32Sim, Course33Sim, Course34Sim } from "@/components/simulations/CourseSims";
 import { Course22Sim, Course24Sim, Course31Sim } from "@/components/simulations/MlSims";
+import { PROJECT_SIMS } from "@/components/simulations/ProjectSims";
 import { RoverArenaSim } from "@/components/simulations/RoverArenaSim";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { isWireFree, usesLegacyViewer } from "@/lib/lesson-steps";
@@ -194,6 +195,8 @@ const BLOCK_SIMS: Record<string, { type: SimulationType; Component: ComponentTyp
   "course-32": { type: "ui-motion", Component: Course32Sim },
   "course-33": { type: "ui-motion", Component: Course33Sim },
   "course-34": { type: "ui-motion", Component: Course34Sim },
+  // "Các dự án với microbit": the MakeCode projects, all on the shared ProjectSim.
+  ...Object.fromEntries(Object.entries(PROJECT_SIMS).map(([id, Component]) => [id, { type: "ui-motion" as const, Component }])),
 };
 
 /** Simulations already rebuilt on `ViewportChrome` (they draw their own stage). The rest are wrapped for now. */

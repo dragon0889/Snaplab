@@ -19,7 +19,8 @@ import { emptyLessonState, type LessonState, type SimTelemetry, type WorkspaceTa
 import { useLessonEvaluator } from "@/hooks/use-lesson-evaluator";
 import type { SerializedWorkspace } from "@/lib/blockly/interpreter";
 import { SNAPLAB_CURRICULUM, type LessonConfig } from "@/lib/lessons-data/curriculum";
-import { DEFAULT_KIT, KIT_LABEL, enabledKits, nextLessonInKit } from "@/lib/lessons-data/kits";
+import { LESSON_TABS, enabledKits } from "@/lib/lessons-data/kits";
+import { nextLessonInTab, tabOfLesson } from "@/lib/lessons-data/numbering";
 import { getSteps, parseStep, stepStatus, type StepProgress } from "@/lib/lesson-steps";
 import { CompletionCard } from "./completion-card";
 import { LessonStage } from "./lesson-stage";
@@ -189,7 +190,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
   };
 
   // "Bài tiếp" stays inside the lesson's own kit, and never leads to a kit that is switched off.
-  const nextLesson = nextLessonInKit(SNAPLAB_CURRICULUM, lesson, enabledKits());
+  const nextLesson = nextLessonInTab(SNAPLAB_CURRICULUM, lesson, enabledKits());
 
   return (
     <div className="flex min-h-dvh flex-col lg:h-dvh lg:overflow-hidden">
@@ -203,7 +204,7 @@ export function LessonWorkspace({ lesson }: { lesson: LessonConfig }) {
             <span className="font-display text-2xl font-extrabold tracking-tight">SnapLab</span>
           </Link>
           <p className="hidden min-w-0 truncate rounded-full border border-line bg-surface px-4 py-1.5 text-sm font-bold md:block">
-            {lesson.kit !== DEFAULT_KIT && `${KIT_LABEL[lesson.kit]} · `}Bài {lesson.lessonNumber} · {lesson.titleVi}
+            {`${LESSON_TABS.find((t) => t.id === tabOfLesson(lesson))?.label} · `}Bài {lesson.lessonNumber} · {lesson.titleVi}
           </p>
         </div>
         <HardwareConnectionBar

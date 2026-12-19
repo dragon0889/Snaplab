@@ -8,6 +8,8 @@ import type { ArenaId, Pose } from '@/lib/rover/types';
 import type { KitId } from '@/lib/lessons-data/kits';
 import type { MicrobitBoard } from '@/lib/hardware/boards';
 import { MICROBIT_COURSE } from '@/lib/lessons-data/microbit-course';
+import { MICROBIT_PROJECTS } from '@/lib/lessons-data/microbit-projects';
+import { renumberByTab } from '@/lib/lessons-data/numbering';
 
 export type { KitId };
 
@@ -23,10 +25,14 @@ export type HardwarePortType =
   | 'ONBOARD'
   | 'WEBCAM'
   | 'MIC'
-  | WomPortType;
+  | WomPortType
+  | EdgePortType;
 
 /** Sockets of the Yahboom "World of Module" sensor expansion board, named after the pins they reach. */
 export type WomPortType = 'WOM-P0' | 'WOM-P2' | 'WOM-P2P3' | 'WOM-P10' | 'WOM-RGB' | 'WOM-I2C' | 'WOM-SERVO-P1' | 'WOM-SERVO-P2';
+
+/** The big rings on the micro:bit's own edge, reached with crocodile clips (the MakeCode projects: servo, foil, nails, LEDs). */
+export type EdgePortType = 'EDGE-P0' | 'EDGE-P1' | 'EDGE-P2';
 
 export type HardwareComponentType =
   | 'ultrasonic_hcsr04p'
@@ -51,13 +57,17 @@ export type HardwareComponentType =
   | 'tube_4digit'
   | 'servo_360'
   | 'browser_webcam_hand'
-  | 'browser_mic_speech';
+  | 'browser_mic_speech'
+  | 'foil_touch'
+  | 'nail_probe'
+  | 'led_red'
+  | 'onboard_radio';
 
 export interface PortMapping {
   port: HardwarePortType;
   component: HardwareComponentType;
   labelVi: string;
-  cableType: 'PH2.0-4Pin' | 'Servo-3Pin' | 'Motor-2Pin' | 'Built-in' | 'Browser-Media';
+  cableType: 'PH2.0-4Pin' | 'Servo-3Pin' | 'Motor-2Pin' | 'Built-in' | 'Browser-Media' | 'Croc-Clip';
   /** Pins on the lesson's micro:bit (see `board`). */
   pinInfo: {
     microbit: string;
@@ -171,7 +181,7 @@ export interface LessonConfig {
  * Ports of the Yahboom Super:bit board. The ids are internal names; PH2.0-2..4 are not used by any lesson.
  */
 export const SNAPLAB_PORT_REFERENCE: Record<
-  Exclude<HardwarePortType, 'ONBOARD' | 'WEBCAM' | 'MIC' | WomPortType>,
+  Exclude<HardwarePortType, 'ONBOARD' | 'WEBCAM' | 'MIC' | WomPortType | EdgePortType>,
   { labelVi: string; microbitPins: string; voltage: string }
 > = {
   'PH2.0-1': {
@@ -227,10 +237,16 @@ export const WOM_PORT_REFERENCE: Record<WomPortType, { short: string; microbitPi
   'WOM-SERVO-P2': { short: 'Servo P2', microbitPins: 'P2', voltage: '5V' },
 };
 
+export const EDGE_PORT_REFERENCE: Record<EdgePortType, { short: string; microbitPins: string; voltage: string }> = {
+  'EDGE-P0': { short: 'P0', microbitPins: 'Vòng P0', voltage: '3V' },
+  'EDGE-P1': { short: 'P1', microbitPins: 'Vòng P1', voltage: '3V' },
+  'EDGE-P2': { short: 'P2', microbitPins: 'Vòng P2', voltage: '3V' },
+};
+
 /**
  * Complete 17-Lesson SnapLab Curriculum
  */
-export const SNAPLAB_CURRICULUM: LessonConfig[] = [
+const RAW_CURRICULUM: LessonConfig[] = [
   // =========================================================================
   // LEVEL 1: LÀM QUEN TÍN HIỆU & CẢM BIẾN (KHÔNG CẦN LẮP RÁP CƠ KHÍ)
   // =========================================================================
@@ -2008,7 +2024,11 @@ export const SNAPLAB_CURRICULUM: LessonConfig[] = [
     },
   },
   ...MICROBIT_COURSE,
+  ...MICROBIT_PROJECTS,
 ];
+
+/** Every lesson, numbered from 1 inside its own tab (the ids do not change). */
+export const SNAPLAB_CURRICULUM: LessonConfig[] = renumberByTab(RAW_CURRICULUM);
 
 /**
  * Helper: Retrieve a single lesson by its slug ID

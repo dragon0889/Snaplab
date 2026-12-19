@@ -8,7 +8,7 @@ import { PARTS, atLeast, course, inOrder } from './course-factory';
 export const MICROBIT_COURSE_EXTRA: LessonConfig[] = [
   // ---- Level 1: MakeCode basics ----
   course({
-    n: 1, titleVi: 'Bảng tên cuộn chữ', subtitleVi: 'Cho micro:bit hiện tên của con trên màn hình LED',
+    n: 1, titleVi: 'Bảng tên nhảy chữ', subtitleVi: 'Gõ tên của con, micro:bit sẽ hiện từng chữ cái một trên màn hình LED',
     minutes: 15, concepts: ['Chương trình đầu tiên', 'Đầu ra: màn hình LED', 'Chuỗi chữ'],
     hardware: [PARTS.led('hiện tên của con')], blocks: ['snaplab_show_text'],
     win: atLeast('name_text_len', 3, 'Cho micro:bit hiện một cái tên có ít nhất 3 chữ cái (ví dụ tên của con).'),

@@ -150,11 +150,14 @@ export function CourseSim({ spec, program: workspace, onTelemetry, onRunStart }:
   const shake = () => {
     bump("shake");
     shakeRef.current = true;
+    // A program written the MakeCode way handles the shake as an event (see usesEventRuntime).
+    program.fire("gesture", "SHAKE");
     void controls.start({ rotate: [0, -14, 12, -10, 8, 0], transition: { duration: 0.45 } });
   };
   const touchLogo = () => {
     bump("logo");
     logoRef.current = true;
+    program.fire("logo", "");
     setTimeout(() => (logoRef.current = false), 300);
   };
   const setValue = (key: string, v: number) => {

@@ -256,12 +256,18 @@ const COURSE_MAX_FIELDS = ["name_text_len","heart_beats","emotion_icons","fish_s
 /** Same, but the metric is the latest value (it can drop again, e.g. an accuracy). */
 const COURSE_LAST_FIELDS = ["times_table_products","ml_fair_accuracy"];
 
+/** The MakeCode projects ("Các dự án với microbit"): the simulation counts, the metric is the best count reported. */
+const PROJECT_MAX_FIELDS = ["inchworm_steps","carton_mouth_ok","soil_readings","gate_times_ok","matter_states","monster_gulps","unicorn_moves","trainer_count"];
+/** Projects graded as an ordered checklist: the sim reports its step count under this name next to the `event` tokens. */
+const PROJECT_STEP_FIELDS = ["ticklebot_steps","railway_steps","plant_steps","octobot_steps"];
+
 const maxOf = (key: string) => (rows: Row[]) => rows.reduce((m, r) => Math.max(m, num(r, key) ?? 0), 0);
 const lastOf = (key: string) => (rows: Row[]) => [...rows].reverse().map((r) => num(r, key)).find((v) => v !== null) ?? 0;
 
 export const AGGREGATES: Record<string, (rows: Row[]) => number> = {
   ...Object.fromEntries(COURSE_MAX_FIELDS.map((k) => [k, maxOf(k)])),
   ...Object.fromEntries(COURSE_LAST_FIELDS.map((k) => [k, lastOf(k)])),
+  ...Object.fromEntries(PROJECT_MAX_FIELDS.map((k) => [k, maxOf(k)])),
   distinct_motor_speeds_before_stop: (rows) => motorLevelsBeforeStop(rows).levels,
   /** Different musical tones (10 Hz buckets) inside 262–523 Hz. */
   distinct_tones_played: (rows) => {
@@ -374,7 +380,7 @@ export function hasField(rows: Row[], key: string): boolean {
 }
 
 export const REQUIRED_FIELDS: Record<string, string[]> = {
-  ...Object.fromEntries([...COURSE_MAX_FIELDS, ...COURSE_LAST_FIELDS].map((k) => [k, [k]])),
+  ...Object.fromEntries([...COURSE_MAX_FIELDS, ...COURSE_LAST_FIELDS, ...PROJECT_MAX_FIELDS, ...PROJECT_STEP_FIELDS].map((k) => [k, [k]])),
   distinct_dice_faces: ["dice_value"],
   distinct_rps_icons: ["rps"],
   activity_picker_values: ["activity"],

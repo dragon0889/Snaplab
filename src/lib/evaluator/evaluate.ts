@@ -91,6 +91,17 @@ const TOKEN_LABEL_VI: Record<string, string> = {
   WIND_IGNORED: "Gió thổi nhẹ: không báo động",
   CHOP_ALARM: "Bị chặt liên tiếp: hiện ✕ và bíp",
   RESUME_AFTER_CLEAR: "Hết vật cản: xe tiến tiếp",
+  TICKLE_WIGGLE: "Chạm giấy bạc: hai tay robot vẫy qua lại",
+  TICKLE_REST: "Buông tay: robot đứng yên",
+  CROSSING_OPEN: "Chưa có tàu: thanh chắn mở, đèn tắt",
+  TRAIN_WARNING: "Tàu đến: đèn nháy luân phiên, thanh chắn đóng",
+  CROSSING_REOPEN: "Tàu qua: thanh chắn mở lại, đèn tắt",
+  PLANT_DRY_WATERED: "Đất khô: máy tự tưới",
+  PLANT_WATER_STOPPED: "Tưới đủ: dựng chai lên",
+  PLANT_WATERED_AGAIN: "Đất khô lần nữa: lại tự tưới",
+  OCTO_FORWARD: "Giữ A: xúc tu quay thuận, buông ra thì dừng",
+  OCTO_BACKWARD: "Giữ B: xúc tu quay ngược, buông ra thì dừng",
+  OCTO_DANCE: "Chạm logo và vỗ tay: bạch tuộc múa",
 };
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));

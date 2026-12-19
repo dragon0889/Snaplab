@@ -7,12 +7,16 @@ import { SNAPLAB_CURRICULUM } from "@/lib/lessons-data/curriculum";
 
 const SENSING = /^snaplab_(read_|on_|ai_)/;
 const REPEATING = new Set(["snaplab_forever", "controls_repeat_ext", "controls_for"]);
+/** MakeCode hat blocks: the board waits for the event itself, no loop needed. */
+const HATS = new Set(["snaplab_on_start", "snaplab_on_pin_pressed", "snaplab_on_gesture", "snaplab_on_logo_pressed", "snaplab_on_radio_number", "snaplab_on_radio_string", "snaplab_on_ml_start"]);
 
 describe("every lesson can repeat", () => {
   it("a lesson that reads a sensor or waits for an event offers forever, repeat or count", () => {
     for (const lesson of SNAPLAB_CURRICULUM) {
       const blocks = lesson.defaultBlocklyBlocks;
-      if (!blocks.some((t) => SENSING.test(t))) continue;
+      // In a MakeCode-style lesson (it offers hat blocks) "when button pressed" is an event handler too.
+      const makecode = blocks.some((t) => HATS.has(t));
+      if (!blocks.some((t) => SENSING.test(t) && !HATS.has(t) && !(makecode && t === "snaplab_on_button_pressed"))) continue;
       expect(blocks.some((t) => REPEATING.has(t)), lesson.id).toBe(true);
     }
   });
